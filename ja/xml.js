@@ -6,6 +6,7 @@
    Japanese text. */
 
 import { formatTime, formatSize } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* When a document was last changed (files.js): "just now", "5 min ago", "Oct 25, 2026" … */
 
@@ -13,6 +14,7 @@ import { formatTime, formatSize } from './format.js';
 
 export default {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': 'サイドパネルを表示または非表示',
         'Examples': 'サンプル',
         'Template': 'テンプレート',
@@ -317,7 +319,6 @@ export default {
         'Replace': '置き換え',
 
         /* ---------- Problems (xml.js) ---------- */
-        'The document is empty - an XML document needs one root element': 'ドキュメントは空です。XML ドキュメントにはルート要素が 1 つ必要です',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written': 'DTD は読み込まれません。エディターは外部の DTD や実体を読まず、実体参照は書かれたまま残ります',
         'Entities of the DTD are not expanded: references to them stay as written': 'DTD の実体は展開されません。それらへの参照は書かれたまま残ります',
 
@@ -366,6 +367,7 @@ export default {
             '行をコメント化 / 解除 (<code>&lt;!-- --&gt;</code>)',
     },
     patterns: [
+        ...XML_CHECK.patterns,
         /* ---------- Status lines ---------- */
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', '要素の入れ子が $1 階層を超えています - エディターが読み込むのは最大 $2 階層です'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$', (m, l, kb, e) => `${l} 行 · ${kb}${e ? ` · ${e} 要素` : ''}`],
@@ -382,16 +384,10 @@ export default {
         ['^ZIP downloaded with (\\d+) files$', '$1 ファイルの ZIP をダウンロードしました'],
 
         /* Problems above the code */
-        ['^(\\d+) (?:error|errors)$', '$1 件のエラー'],
-        ['^· (\\d+) (?:note|notes)$', '· $1 件の注意'],
-        ['^(\\d+) (?:note|notes)$', '$1 件の注意'],
         ['^Line (\\d+):(\\d+)$', '行 $1:$2'],
-        ['^Not well-formed: (.*)$', '整形式ではありません: $1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$', '名前空間接頭辞「$1」が宣言されていません。$2 を追加してください'],
         ['^The id "(.*)" is used twice$', 'id「$1」が 2 回使われています'],
 
         /* ---------- Tree ---------- */
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$', '「$1」は有効な XML 名ではありません。名前は文字か _ で始まり、空白を含みません'],
         ['^The element already has an attribute "(.+)"$', '要素にはすでに属性「$1」があります'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', '属性「$1」を削除しました。「元に戻す」で復元できます'],
         ['^<(.+)> removed - "Undo" brings it back$', '<$1> を削除しました。「元に戻す」で復元できます'],

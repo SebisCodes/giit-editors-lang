@@ -384,10 +384,10 @@ export default {
             'Wartości zaczynające się lub kończące spacjami je tracą (a spacje na początku zmieniają wcięcie).',
 
         /* ---------- Problems in the code ---------- */
-        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name':
-            'Tabulator we wcięciu - SHLS liczy tylko spacje, więc ten wiersz jest czytany jako nazwa sekcji',
-        'SHLS readers ignore this line - its indentation does not fit the key block':
-            'Czytniki SHLS ignorują ten wiersz - jego wcięcie nie pasuje do bloku kluczy',
+        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name; indent it with spaces': 'Tabulator we wcięciu - SHLS liczy tylko spacje, więc ten wiersz jest czytany jako nazwa sekcji; zrób wcięcie spacjami',
+        'A tab in the indentation - SHLS counts spaces only, so the tab is passed over; indent with spaces': 'Tabulator we wcięciu - SHLS liczy tylko spacje, więc tabulator jest pomijany; zrób wcięcie spacjami',
+        'The first line is read as a section name, as SHLS strips the text - remove its indentation': 'Pierwszy wiersz jest czytany jako nazwa sekcji, bo SHLS usuwa białe znaki z początku tekstu - usuń jego wcięcie',
+        'SHLS readers ignore this line - its indentation differs from the values of its record; indent it like them': 'Czytniki SHLS ignorują ten wiersz - jego wcięcie różni się od wcięcia wartości jego rekordu; wyrównaj go do nich',
 
         /* ---------- The same in English and German, not in Polish ---------- */
         'Code': 'Kod',
@@ -458,9 +458,7 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'błąd', 'błędy', 'błędów')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
-        ['^Line (\\d+)$', 'Wiersz $1'],
-        ['^Indented by (\\d+) (?:space|spaces) - not a whole level \\((\\d+) (?:space|spaces) per level\\)$',
-            (m, k, p) => `Wcięcie o ${k} ${getPlural(k, 'spację', 'spacje', 'spacji')} - to nie pełny poziom (${p} ${getPlural(p, 'spacja', 'spacje', 'spacji')} na poziom)`],
+        ['^Indented by (\\d+) (?:space|spaces) - not a whole level of (\\d+) spaces; indent by a multiple of (\\d+)$', (m, a, b, c) => `Wcięcie o ${a} ${getPlural(a, 'spację', 'spacje', 'spacji')} - to nie pełny poziom ${b} spacji; użyj wielokrotności ${c}`],
         ['^Indented (\\d+) levels deeper than the line above - one level at a time$',
             (m, k) => `Wcięcie o ${k} ${getPlural(k, 'poziom', 'poziomy', 'poziomów')} głębiej niż w wierszu powyżej - tylko jeden poziom naraz`],
         ['^"(.+)" has no key block yet - these lines are read as its keys \\(the key block follows the section name directly\\)$',
@@ -471,7 +469,8 @@ export default {
             '„$1” wygląda jak wartość, ale stoi w bloku kluczy - rekordy następują po bloku kluczy po dokładnie jednym pustym wierszu'],
         ['^(\\d+) blank lines after the key block of "(.+)" - exactly one belongs there$',
             (m, k, s) => `${k} ${getPlural(k, 'pusty wiersz', 'puste wiersze', 'pustych wierszy')} po bloku kluczy „${s}” - powinien tam być dokładnie jeden`],
-        ['^This record of "(.+)" has (\\d+) of (\\d+) values - its last keys are missing in the data$', 'Ten rekord „$1” ma $2 z $3 wartości - w danych brakuje jego ostatnich kluczy'],
+        ['^This record of "(.+)" has (\\d+) of (\\d+) values - add the values of its last keys \\(- for an empty one\\)$', 'Ten rekord „$1” ma $2 z $3 wartości - dodaj wartości jego ostatnich kluczy (- dla pustej wartości)'],
+        ['^The section "(.+)" has no key block - put its keys on the lines below it, indented, or indent this line if it is a value$', 'Sekcja „$1” nie ma bloku kluczy - wpisz jej klucze z wcięciem w wierszach poniżej albo zrób wcięcie tego wiersza, jeśli to wartość'],
         ['^No blank line before this record of "(.+)" while the others have one - the record above may have more values than the key block \\((\\d+)\\)$',
             'Brak pustego wiersza przed tym rekordem „$1”, choć pozostałe go mają - rekord powyżej ma być może więcej wartości niż blok kluczy ($2)'],
         ['^A blank line inside a record of "(.+)" - the record may have fewer values than the key block \\((\\d+)\\)$',

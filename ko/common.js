@@ -1,6 +1,6 @@
 /* Korean texts that all giit editors share: the links to giit.ch in the bar,
    saving on a server and inside a page (sync.js), the AI status (aistatus.js),
-   the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js). The editor's own texts are in the Korean
+   the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js), the place of a problem (problem-marks.js). The editor's own texts are in the Korean
    pack; how they are used is described in i18n.js. The same file serves every
    giit editor. */
 
@@ -106,6 +106,8 @@ export default {
         'AI in this session: nothing received yet - copy the prompt for your AI': '이 세션의 AI: 아직 받은 것이 없습니다 - AI용 프롬프트를 복사하세요',
     },
     patterns: [
+        /* The place of a problem in the list above the code (problem-marks.js). */
+        ['^Line (\\d+), column (\\d+)$', '줄 $1, 열 $2'],
         ['^Saved on (.+) at (\\d{1,2}):(\\d{2})\\s?(AM|PM)?$', (x, host, h, m, ap) => `${host}에 저장됨 (${formatHourMinute(h, m, ap)})`],
         ['^Saved on (.+)$', '$1에 저장됨'],
         ['^Not saved on (.+?): no connection, or the server does not allow it \\(CORS\\)$', '$1에 저장하지 못했습니다: 연결이 없거나 서버가 허용하지 않습니다(CORS)'],

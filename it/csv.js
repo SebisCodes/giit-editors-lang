@@ -22,6 +22,11 @@ const SEPS = { comma: 'virgola', semicolon: 'punto e virgola', tab: 'tabulazione
 
 const dict = {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "Questa virgoletta non viene mai chiusa - il resto del file viene letto come un unico campo; aggiungi la virgoletta di chiusura dove finisce il campo",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "Testo dopo la virgoletta di chiusura di un campo - una virgoletta dentro un campo tra virgolette si scrive due volte (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "Una virgoletta in un campo che non inizia con una virgoletta - metti il campo tra virgolette e scrivi questa virgoletta due volte (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "Una riga vuota viene letta come una riga con un campo vuoto - rimuovila",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'Mostra o nascondi il pannello laterale',
         'Examples': 'Esempi',
@@ -358,10 +363,6 @@ const dict = {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP scaricato: CSV, TSV, JSON, Markdown, HTML e XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field': 'Questa virgoletta non viene mai chiusa - il resto del file è un unico campo',
-        'Text after the closing quote of a field': 'Testo dopo la virgoletta di chiusura di un campo',
-        'A quote inside a field that does not start with a quote': 'Una virgoletta dentro un campo che non inizia con una virgoletta',
-        'Empty line': 'Riga vuota',
     },
 
     html: {
@@ -406,7 +407,6 @@ const dict = {
         ['^([\\d,]+) (?:row|rows)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'riga', 'righe')}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'errore', 'errori')}`],
         ['^([\\d,]+) (?:note|notes)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'nota', 'note')}`],
-        ['^Line (\\d+)$', 'Riga $1'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'campo', 'campi')} - l'intestazione ne ha ${h}`],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'campo', 'campi')} - la maggior parte delle righe ne ha ${h}`],
         ['^Column (\\S+) has no name$', 'La colonna $1 non ha un nome'],

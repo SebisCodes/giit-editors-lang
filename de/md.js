@@ -333,6 +333,8 @@ export default {
 
         /* ---------- Problems the preview finds (markdown.js) ---------- */
         '$$ is never closed - add a line with $$ after the formula': '$$ wird nie geschlossen - füge nach der Formel eine Zeile mit $$ hinzu',
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        "The comment <!-- is never closed - add -->": "Der Kommentar <!-- wird nie geschlossen - füge --> hinzu",
     },
 
     html: {
@@ -381,6 +383,23 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        ["^The tag <(\\S+) is not ended with > before the next < - add >$", "Das Tag <$1 wird vor dem nächsten < nicht mit > beendet - füge > hinzu"],
+        ["^The quote of (\\S+)=([\"\\'])… is never closed - add ([\"\\']) after the value$", "Das Anführungszeichen von $1=$2… wird nie geschlossen - füge nach dem Wert $3 hinzu"],
+        ["^Text right after the closing quote of (\\S+) - add a space before the next attribute or remove a quote$", "Text direkt nach dem schliessenden Anführungszeichen von $1 - füge vor dem nächsten Attribut ein Leerzeichen ein oder entferne ein Anführungszeichen"],
+        ["^The tag <(\\S+) is never closed with >$", "Das Tag <$1 wird nie mit > geschlossen"],
+        ["^The attribute (\\S+) is given twice in <(\\S+)> - the browser uses the first one$", "Das Attribut $1 steht zweimal in <$2> - der Browser nimmt das erste"],
+        ["^<(\\S+)\\/> - in HTML only void elements \\(like <br>\\) close themselves; add <\\/(\\S+)>$", "<$1/> - in HTML schliessen sich nur leere Elemente (wie <br>) selbst; füge </$2> hinzu"],
+        ["^<(\\S+)> is never closed - add <\\/(\\S+)>$", "<$1> wird nie geschlossen - füge </$2> hinzu"],
+        ["^<\\/(\\S+)> - <(\\S+)> has no end tag$", "</$1> - <$2> hat kein End-Tag"],
+        ["^<\\/(\\S+)> without an opening <(\\S+)>$", "</$1> ohne öffnendes <$2>"],
+        ["^<(\\S+)> is not closed before <\\/(\\S+)> - add <\\/(\\S+)> first$", "<$1> wird vor </$2> nicht geschlossen - füge zuerst </$3> hinzu"],
+        ["^The (link|picture) (.+) is never closed - add \\) after the address$", (m, what, code) => `${what === 'link' ? 'Der Link' : 'Das Bild'} ${code} wird nie geschlossen - füge nach der Adresse ) hinzu`],
+        ["^This (link|picture) is shown as text - write the address without spaces \\(a space as %20\\) or in <…>$", (m, what) => `${what === 'link' ? 'Dieser Link' : 'Dieses Bild'} wird als Text angezeigt - schreibe die Adresse ohne Leerzeichen (ein Leerzeichen als %20) oder in <…>`],
+        ["^The reference \\[(.+)\\] has no definition - add a line \\[(.+)\\]: address$", "Der Verweis [$1] hat keine Definition - füge eine Zeile [$2]: Adresse hinzu"],
+        ["^This (\\$\\$?) starts math that is never closed - add (\\$\\$?) after the formula \\(or write \\\\\\$ for a dollar sign\\)$", (m, marker) => `Dieses ${marker} beginnt eine Formel, die nie geschlossen wird - füge nach der Formel ${marker} hinzu (oder schreibe \\$ für ein Dollarzeichen)`],
+        ["^Add a space after (#+) to make this line a heading$", "Füge nach $1 ein Leerzeichen ein, damit diese Zeile eine Überschrift wird"],
+        ["^The separator line has (\\d+) (?:cell|cells), the header has (\\d+) - the table is shown as text; write one --- per column$", (m, k, h) => `Die Trennzeile hat ${k} ${getPlural(k, 'Zelle', 'Zellen')}, die Kopfzeile hat ${h} - die Tabelle wird als Text angezeigt; schreibe pro Spalte ein ---`],
         /* ---------- Status lines ---------- */
         ['^(\\d+) lines · ([\\d.]+ K?B) · (\\d+) (?:word|words)$', (m, l, kb, w) => `${l} ${getPlural(l, 'Zeile', 'Zeilen')} · ${kb} · ${w} ${getPlural(w, 'Wort', 'Wörter')}`],
         ['^\\.md and (\\d+) (?:picture|pictures)$', (m, k) => `.md und ${k} ${getPlural(k, 'Bild', 'Bilder')}`],
@@ -391,7 +410,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'Fehler', 'Fehler')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'Hinweis', 'Hinweise')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'Hinweis', 'Hinweise')}`],
-        ['^Line (\\d+)$', 'Zeile $1'],
         ['^The preview failed: (.*)$', 'Die Vorschau ist fehlgeschlagen: $1'],
         ['^The preview stopped at an unexpected problem: (.*)$', 'Die Vorschau hat bei einem unerwarteten Problem angehalten: $1'],
         ['^Picture "(.+)" not found - drag the picture into the editor \\(or add it in the Pictures tab\\)$', 'Bild «$1» nicht gefunden - zieh das Bild in den Editor (oder füge es im Tab «Bilder» hinzu)'],

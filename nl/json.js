@@ -24,6 +24,8 @@ const translateFound = s => (s === 'the end of the text' ? 'het einde van de tek
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "Hier ontbreekt een waarde",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Het zijpaneel tonen of verbergen',
         'Examples': 'Voorbeelden',
@@ -408,7 +410,6 @@ export default {
         'A string continued on the next line with \\ is JSON5, not plain JSON': 'Een tekst die met \\ op de volgende regel doorloopt, is JSON5, geen gewone JSON',
         'This comment /* is never closed with */': 'Dit commentaar /* wordt nooit gesloten met */',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u heeft vier hexadecimale cijfers nodig, bijv. \\u00e9',
-        'A line break inside a string must be written as \\n': 'Een regeleinde in een tekst moet als \\n worden geschreven',
         'A tab inside a string must be written as \\t': 'Een tab in een tekst moet als \\t worden geschreven',
         'A control character inside a string must be written as \\u0000 … \\u001f': 'Een stuurteken in een tekst moet als \\u0000 … \\u001f worden geschreven',
         'A value is missing': 'Er ontbreekt een waarde',
@@ -463,6 +464,13 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "Deze tekst wordt niet vóór het einde van de regel gesloten - voeg de sluitende $1 toe (een regeleinde in een tekst schrijf je als \\n)"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON schrijft $1 in kleine letters - verander \"$2\" in \"$1\""],
+        ["^\"(.*)\" is not a JSON value - write null$", "\"$1\" is geen JSON-waarde - schrijf null"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "Er ontbreekt een \"$1\" vóór deze \"$2\" - de \"$3\" op regel $4 wordt nooit gesloten"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "Bij deze \"$1\" hoort geen openende \"$2\" - verwijder hem"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "Na de sleutel \"$1\" ontbreken een \":\" en een waarde"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$', (m, l, kb, jl, d) => `${l} ${getPlural(l, 'regel', 'regels')} · ${formatSize(kb)}${jl ? ' · JSON Lines' : ''}${d === ' · JSON with comments' ? ' · JSON met commentaar' : d || ''}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} bytes`],
@@ -483,11 +491,9 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'schemaprobleem', 'schemaproblemen')} · ${j} ${getPlural(j, 'opmerking', 'opmerkingen')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Regel $1, kolom $2'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$', 'De sleutel "$1" staat twee keer in dit object - de meeste programma\'s bewaren alleen de laatste'],
         ['^This string is never closed - a (.) is missing$', 'Deze tekst wordt nooit gesloten - er ontbreekt een $1'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Onbekende escape $1 in een tekst - schrijf \\\\ voor een backslash'],
-        ['^The text ends here - a value and a (.) are missing$', 'De tekst eindigt hier - er ontbreken een waarde en een $1'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$', 'Onverwacht: "$1" - een tekst heeft aanhalingstekens nodig; andere waarden zijn getallen, true, false of null'],
         ['^A value is expected here - found (.*)$', (m, f) => `Hier wordt een waarde verwacht - gevonden: ${translateFound(f)}`],
         ['^This (.) is never closed - a (.) is missing$', 'Deze $1 wordt nooit gesloten - er ontbreekt een $2'],

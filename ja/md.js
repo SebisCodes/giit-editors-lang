@@ -333,6 +333,8 @@ export default {
         'Name': '名前',
         'Token': 'トークン',
         'online': 'オンライン',
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        "The comment <!-- is never closed - add -->": "コメント <!-- が閉じられていません。--> を追加してください",
     },
     html: {
         '<b>Export</b> also has <b>Open in another editor</b>: it converts the document and opens it as a new document there. Anything the other format cannot hold is listed first.':
@@ -378,6 +380,23 @@ export default {
             'リスト内で <kbd>Enter</kbd> を押すと次の項目が始まります (<code>-</code>、<code>1.</code>、<code>- [ ]</code>、<code>&gt;</code>)。空の項目で押すとリストが終わります。<code>* _ ` ~ $ [ (</code> は選択範囲を自動で囲みます。',
     },
     patterns: [
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        ["^The tag <(\\S+) is not ended with > before the next < - add >$", "タグ <$1 が次の < の前に > で終わっていません。> を追加してください"],
+        ["^The quote of (\\S+)=([\"\\'])… is never closed - add ([\"\\']) after the value$", "$1=$2… の引用符が閉じられていません。値の後に $3 を追加してください"],
+        ["^Text right after the closing quote of (\\S+) - add a space before the next attribute or remove a quote$", "$1 の閉じ引用符の直後にテキストがあります。次の属性の前にスペースを入れるか、引用符を 1 つ削除してください"],
+        ["^The tag <(\\S+) is never closed with >$", "タグ <$1 が > で閉じられていません"],
+        ["^The attribute (\\S+) is given twice in <(\\S+)> - the browser uses the first one$", "属性 $1 が <$2> に 2 回指定されています。ブラウザーは最初のものを使います"],
+        ["^<(\\S+)\\/> - in HTML only void elements \\(like <br>\\) close themselves; add <\\/(\\S+)>$", "<$1/> - HTML で自分自身を閉じられるのは空要素 (<br> など) だけです。</$2> を追加してください"],
+        ["^<(\\S+)> is never closed - add <\\/(\\S+)>$", "<$1> が閉じられていません。</$2> を追加してください"],
+        ["^<\\/(\\S+)> - <(\\S+)> has no end tag$", "</$1> - <$2> には終了タグがありません"],
+        ["^<\\/(\\S+)> without an opening <(\\S+)>$", "</$1> に対応する開始タグ <$2> がありません"],
+        ["^<(\\S+)> is not closed before <\\/(\\S+)> - add <\\/(\\S+)> first$", "<$1> が </$2> の前に閉じられていません。先に </$3> を追加してください"],
+        ["^The (link|picture) (.+) is never closed - add \\) after the address$", (m, what, code) => `${what === 'link' ? 'リンク' : '画像'} ${code} が閉じられていません。アドレスの後に ) を追加してください`],
+        ["^This (link|picture) is shown as text - write the address without spaces \\(a space as %20\\) or in <…>$", (m, what) => `この${what === 'link' ? 'リンク' : '画像'}はテキストとして表示されます。アドレスをスペースなし (スペースは %20) で書くか、<…> で囲んでください`],
+        ["^The reference \\[(.+)\\] has no definition - add a line \\[(.+)\\]: address$", "参照 [$1] に定義がありません。[$2]: アドレス という行を追加してください"],
+        ["^This (\\$\\$?) starts math that is never closed - add (\\$\\$?) after the formula \\(or write \\\\\\$ for a dollar sign\\)$", (m, marker) => `この ${marker} で始まる数式が閉じられていません。数式の後に ${marker} を追加してください (ドル記号は \\$ と書きます)`],
+        ["^Add a space after (#+) to make this line a heading$", "この行を見出しにするには、$1 の後にスペースを入れてください"],
+        ["^The separator line has (\\d+) (?:cell|cells), the header has (\\d+) - the table is shown as text; write one --- per column$", "区切り行のセルは $1 個ですが、ヘッダーは $2 個です。表はテキストとして表示されます。列ごとに --- を 1 つ書いてください"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) lines · ([\\d.]+ K?B) · (\\d+) (?:word|words)$', '$1 行 · $2 · $3 語'],
         ['^\\.md and (\\d+) (?:picture|pictures)$', '.md と画像 $1 枚'],
@@ -388,7 +407,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', '$1 件のエラー'],
         ['^· (\\d+) (?:note|notes)$', '· $1 件の注意'],
         ['^(\\d+) (?:note|notes)$', '$1 件の注意'],
-        ['^Line (\\d+)$', '$1 行目'],
         ['^The preview failed: (.*)$', 'プレビューに失敗しました: $1'],
         ['^The preview stopped at an unexpected problem: (.*)$', '予期しない問題でプレビューが止まりました: $1'],
         ['^Picture "(.+)" not found - drag the picture into the editor \\(or add it in the Pictures tab\\)$', '画像「$1」が見つかりません。画像をエディターにドラッグしてください (または画像タブで追加してください)'],

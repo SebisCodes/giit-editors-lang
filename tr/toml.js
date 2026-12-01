@@ -30,6 +30,26 @@ const translateFound = s => (s === 'the end of the text' ? 'metnin sonu' : s ===
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "Bu yönerge (%…) bilinmiyor veya yanlış yazılmış - çoğu dosyanın buna ihtiyacı yoktur",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "Bir çapa veya etiket “-” ya da “?” işaretinden önce duruyor - onu sonrasına koyun",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "Blok biçimli bir liste veya eşleme [ ] ya da { } içinde duramaz - orada akış biçiminde yazın",
+        "A key that is a list or mapping becomes text in most programs": "Liste veya eşleme olan bir anahtar çoğu programda metne dönüşür",
+        "The aliases expand to too many values": "Takma adlar çok fazla değere açılıyor",
+        "A \",\" or \":\" is missing between the entries": "Girdiler arasında bir “,” veya “:” eksik",
+        "A space is missing after \":\" - write \"key: value\"": "“:” işaretinden sonra bir boşluk eksik - “anahtar: değer” yazın",
+        "A space is missing before # - a comment starts after a space": "# işaretinden önce bir boşluk eksik - yorum bir boşluktan sonra başlar",
+        "A \"-\" is missing at the start of this item": "Bu öğenin başında bir “-” eksik",
+        "A space is missing after the anchor or tag": "Çapa veya etiketten sonra bir boşluk eksik",
+        "A \":\" is missing after this key": "Bu anahtardan sonra bir “:” eksik",
+        "The items of a list start in one column - line up this \"-\" with the one above": "Bir listenin öğeleri aynı sütunda başlar - bu “-” işaretini üstteki ile hizalayın",
+        "A line with --- is missing after the directives (%…)": "Yönergelerden (%…) sonra --- içeren bir satır eksik",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "“:” ile biten bir çapa veya takma ad belirsizdir - “:” işaretinden önce bir boşluk koyun",
+        "This tag is unknown - its value is read as it is written": "Bu etiket bilinmiyor - değeri yazıldığı gibi okunur",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "Dize bu metinden önceki tırnakta bitiyor - '…' içindeki ' karakterini '' olarak, \"…\" içindeki \" karakterini \\\" olarak yazın",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "Bu satır, anahtarının zaten bir değeri olan üstteki satırdan daha fazla girintili - onu o anahtarla hizalayın",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "Bu satırda “:” yok - eşleme “anahtar: değer”, liste “- değer” biçiminde yazılır",
+        'A comma is missing between the entries': 'Girdiler arasında bir virgül eksik',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Yan paneli göster veya gizle',
         'Examples': 'Örnekler',
@@ -502,6 +522,12 @@ export default {
             "Enter satırın girintisini korur, <code>[</code> veya <code>{</code> sonrasında girintiyi bir düzey artırır. Tırnaklar ve parantezler bir seçimin etrafında kendiliğinden kapanır.",
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^The key \"(.*)\" is defined twice - the first one is on line (\\d+)$", "“$1” anahtarı iki kez tanımlanmış - ilki $2. satırda"],
+        ["^The table \\[(.+)\\] is defined twice - the first one is on line (\\d+)$", "[$1] tablosu iki kez tanımlanmış - ilki $2. satırda"],
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Dizede bilinmeyen kaçış dizisi $1 - ters eğik çizgi için \\\\ yazın'],
+        ['^This (.) is never closed - a (.) is missing$', 'Bu $1 hiç kapatılmamış - bir $2 eksik'],
+        ['^This string is never closed - a (.) is missing$', 'Bu dize hiç kapatılmamış - bir $1 eksik'],
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', (m, l, kb) => `${l} satır · ${kb}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} bayt`],
         ['^\\d{1,3}(?:,\\d{3})+$', m => formatThousands(m)],
@@ -519,7 +545,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} not`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} şema sorunu · ${j} not`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} not`],
-        ['^Line (\\d+), column (\\d+)$', 'Satır $1, sütun $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', '“$1” anahtarı bu eşlemede iki kez var - çoğu program yalnızca sonuncuyu tutar'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', '*$1 takma adından önce &$2 çapası yok'],
         ['^The YAML parser stopped: (.*)$', 'YAML ayrıştırıcısı durdu: $1'],
@@ -618,9 +643,7 @@ export default {
         ["^A value is expected here - found (.+)$", (m, a) => `Burada bir değer bekleniyor - bulunan: ${translateFound(a)}`],
         ["^Unknown escape \\\\(.*) in a string - write \\\\\\\\ for a backslash$", (m, a) => `Dizede bilinmeyen kaçış dizisi \\${a} - ters eğik çizgi için \\\\ yazın`],
         ["^\",\" or \"\\}\" is expected here - found (.+)$", (m, a) => `Burada “,” veya “}” bekleniyor - bulunan: ${translateFound(a)}`],
-        ["^The key \"(.*)\" is defined twice$", (m, a) => `“${a}” anahtarı iki kez tanımlanmış`],
         ["^The table \"(.+)\" is already defined by dotted keys - it cannot get a \\[header\\] too$", (m, a) => `“${a}” tablosu zaten noktalı anahtarlarla tanımlı - ayrıca bir [başlık] alamaz`],
-        ["^The table \\[(.+)\\] is defined twice$", (m, a) => `[${a}] tablosu iki kez tanımlanmış`],
         ["^The table \"(.+)\" is already defined with a \\[header\\] - write the key in its section$", (m, a) => `“${a}” tablosu zaten bir [başlık] ile tanımlı - anahtarı onun bölümüne yazın`],
         ["^This string is never closed - (\\'\\'\\'|\"\"\") is missing$", (m, a) => `Bu dize hiç kapatılmamış - ${a} eksik`],
         ["^\"(.+)\" is no value - text needs quotes \\(\"…\"\\); other values are numbers, true, false, dates, \\[ \\] or \\{ \\}$", (m, a) => `“${a}” bir değer değil - metin tırnak ister ("…"); diğer değerler sayılar, true, false, tarihler, [ ] veya { } olur`],

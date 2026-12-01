@@ -41,6 +41,8 @@ const translateFound = s => (s === 'the end of the text' ? '텍스트의 끝' : 
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "여기에 값이 빠졌습니다",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': '사이드 패널 표시 또는 숨기기',
         'Examples': '예제',
@@ -412,7 +414,6 @@ export default {
         'A string continued on the next line with \\ is JSON5, not plain JSON': '\\로 다음 줄에 이어지는 문자열은 일반 JSON이 아니라 JSON5입니다',
         'This comment /* is never closed with */': '이 주석 /*가 */로 닫히지 않았습니다',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u에는 16진수 네 자리가 필요합니다. 예: \\u00e9',
-        'A line break inside a string must be written as \\n': '문자열 안의 줄 바꿈은 \\n으로 써야 합니다',
         'A tab inside a string must be written as \\t': '문자열 안의 탭은 \\t로 써야 합니다',
         'A control character inside a string must be written as \\u0000 … \\u001f': '문자열 안의 제어 문자는 \\u0000 … \\u001f로 써야 합니다',
         'A value is missing': '값이 빠졌습니다',
@@ -457,6 +458,13 @@ export default {
         'Quotes and brackets close by themselves around a selection; Enter after <code>{</code> or <code>[</code> indents the next line.': '따옴표와 괄호는 선택 영역을 감싸며 자동으로 닫힙니다. <code>{</code>나 <code>[</code> 뒤에서 Enter를 누르면 다음 줄이 들여쓰기됩니다.',
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "이 문자열이 줄 끝까지 닫히지 않았습니다 - 닫는 $1을(를) 추가하세요 (문자열 안의 줄바꿈은 \\n으로 씁니다)"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON에서는 $1을(를) 소문자로 씁니다 - “$2”을(를) “$1”(으)로 바꾸세요"],
+        ["^\"(.*)\" is not a JSON value - write null$", "“$1”은(는) JSON 값이 아닙니다 - null로 쓰세요"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "이 “$2” 앞에 “$1”이(가) 빠졌습니다 - $4번째 줄의 “$3”이(가) 닫히지 않았습니다"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "이 “$1”에 맞는 여는 “$2”이(가) 없습니다 - 삭제하세요"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "키 “$1” 뒤에 “:”와 값이 빠졌습니다"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$', (m, l, kb, jl, d) => `${l}줄 · ${kb}${jl ? ' · JSON Lines' : ''}${d === ' · JSON with comments' ? ' · 주석 있는 JSON' : d || ''}`],
         ['^([\\d,]+) bytes$', (m, b) => `${b} 바이트`],
@@ -477,11 +485,9 @@ export default {
         ['^· (\\d+) (?:note|notes)$', '· 참고 $1개'],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', '· 스키마 문제 $1개 · 참고 $2개'],
         ['^(\\d+) (?:note|notes)$', '참고 $1개'],
-        ['^Line (\\d+), column (\\d+)$', '줄 $1, 열 $2'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$', '키 “$1”이(가) 이 객체에 두 번 있습니다 - 대부분의 프로그램은 마지막 것만 유지합니다'],
         ['^This string is never closed - a (.) is missing$', '이 문자열이 닫히지 않았습니다 - $1이(가) 빠졌습니다'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', '문자열 안의 알 수 없는 이스케이프 $1 - 백슬래시는 \\\\로 쓰세요'],
-        ['^The text ends here - a value and a (.) are missing$', '텍스트가 여기서 끝납니다 - 값과 $1이(가) 빠졌습니다'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$', '예상하지 못한 “$1” - 문자열에는 따옴표가 필요합니다. 그 밖의 값은 숫자, true, false, null입니다'],
         ['^A value is expected here - found (.*)$', (m, f) => `여기에는 값이 와야 합니다 - 실제 내용: ${translateFound(f)}`],
         ['^This (.) is never closed - a (.) is missing$', '이 $1이(가) 닫히지 않았습니다 - $2이(가) 빠졌습니다'],

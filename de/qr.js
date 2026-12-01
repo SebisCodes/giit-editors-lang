@@ -274,7 +274,7 @@ export default {
         'Position': 'Position',
         'Below the code': 'Unter dem Code',
         'Above the code': 'Über dem Code',
-        /* the frame "Line"; "Line 3" above the code is made from the same word (pattern below) */
+        /* the frame "Line" of the Design tab */
         'Line': 'Linie',
         'Filled': 'Gefüllt',
         'Frame and caption color': 'Farbe von Rahmen und Beschriftung',
@@ -505,6 +505,8 @@ export default {
         'Round eyes are read by phone cameras, but some scanner apps and devices only find square ones - for codes many people scan, square or rounded eyes are safer':
             'Handykameras lesen runde Augen, aber einige Scanner-Apps und Geräte finden nur eckige - für Codes, die viele Leute scannen, sind eckige oder abgerundete Augen sicherer',
         'The code has no content yet': 'Der Code hat noch keinen Inhalt',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'Diese Zeile ist nicht «key: value», darum werden die Gestaltungszeilen über «---» als Inhalt gelesen - schreibe sie als key: value oder setze # für einen Kommentar davor',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'Das sieht wie ein Link aus, enthält aber ein Leerzeichen und wird darum als Text gelesen - schreibe ein Leerzeichen in einer Adresse als %20',
         'The address contains spaces - encode them as %20': 'Die Adresse enthält Leerzeichen - schreib sie als %20',
         'The address has no https:// - some scanners show it as text instead of opening it': 'Die Adresse hat kein https:// - manche Scanner zeigen sie als Text, statt sie zu öffnen',
         'The address uses http:// - the browser may warn that the page is not secure; use https:// if the site has it':
@@ -611,6 +613,10 @@ export default {
     patterns: [
         /* ---------- Problems with values ---------- */
         ['^Unknown key "(.+)" - it is kept, but has no effect$', 'Unbekannter Schlüssel «$1» - er bleibt stehen, wirkt aber nicht'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', 'Unbekannter Schlüssel «$1» - er wirkt nicht; meinst du «$2»?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '«$1» sieht wie eine Gestaltungszeile aus, aber es folgt keine Zeile «---» - der ganze Text ist der Inhalt; füge unter den Gestaltungszeilen eine Zeile «---» ein'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Der Beginn «$1» ist kein Datum - schreibe ihn als YYYYMMDD oder YYYYMMDDTHHMMSS'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Das Ende «$1» ist kein Datum - schreibe es als YYYYMMDD oder YYYYMMDDTHHMMSS'],
         ['^"(.+)" is set twice - the last line counts$', '«$1» ist zweimal gesetzt - die letzte Zeile gilt'],
         ['^"([A-Za-z][A-Za-z0-9-]*): (.*)" is not valid \\((.*)\\) - the default is used$', (m, k, v, h) => `«${k}: ${v}» ist ungültig (${translateHint(h)}) - der Standardwert gilt`],
         ['^Contrast ([\\d.]+):1 between (\\S+) and the background is too low - scanners need at least 3:1, better 4\\.5:1 or more$',
@@ -636,8 +642,6 @@ export default {
         ['^Line (\\d+) has more than (\\d+) characters$', 'Zeile $1 hat mehr als $2 Zeichen'],
         ['^The Swiss QR bill has (\\d+) characters, at most 997 are allowed$', 'Die QR-Rechnung hat $1 Zeichen, erlaubt sind höchstens 997'],
 
-        /* ---------- Problems above the code: "Line" + number ---------- */
-        ['^Linie (\\d+)$', 'Zeile $1'],
 
         /* ---------- Content tab: the size line ---------- */
         ['^(\\d+) bytes? · version (\\d+) \\((\\d+) × (\\d+) modules\\)$', (m, b, v, w, h) => `${b} ${getPlural(b, 'Byte', 'Bytes')} · Version ${v} (${w} × ${h} Module)`],

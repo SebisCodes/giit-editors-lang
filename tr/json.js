@@ -30,6 +30,8 @@ const translateFound = s => (s === 'the end of the text' ? 'metnin sonu' : s ===
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "Burada bir değer eksik",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Yan paneli göster veya gizle',
         'Examples': 'Örnekler',
@@ -370,7 +372,6 @@ export default {
         'A string continued on the next line with \\ is JSON5, not plain JSON': '\\ ile sonraki satırda devam eden bir dize düz JSON değil, JSON5’tir',
         'This comment /* is never closed with */': 'Bu /* yorumu hiçbir zaman */ ile kapatılmamış',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u dört onaltılık rakam gerektirir, ör. \\u00e9',
-        'A line break inside a string must be written as \\n': 'Bir dize içindeki satır sonu \\n olarak yazılmalıdır',
         'A tab inside a string must be written as \\t': 'Bir dize içindeki sekme \\t olarak yazılmalıdır',
         'A control character inside a string must be written as \\u0000 … \\u001f': 'Bir dize içindeki kontrol karakteri \\u0000 … \\u001f olarak yazılmalıdır',
         'A value is missing': 'Bir değer eksik',
@@ -414,6 +415,13 @@ export default {
             'Tırnaklar ve parantezler bir seçimin etrafında kendiliğinden kapanır; <code>{</code> veya <code>[</code> sonrasında Enter sonraki satırı girintiler.',
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "Bu dize satır sonundan önce kapatılmamış - kapanış $1 karakterini ekleyin (dize içindeki satır sonu \\n olarak yazılır)"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON $1 değerini küçük harfle yazar - “$2” yerine “$1” yazın"],
+        ["^\"(.*)\" is not a JSON value - write null$", "“$1” bir JSON değeri değil - null yazın"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "Bu “$2” karakterinden önce bir “$1” eksik - $4. satırdaki “$3” hiç kapatılmamış"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "Bu “$1” için açan bir “$2” yok - silin"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "“$1” anahtarından sonra bir “:” ve bir değer eksik"],
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$', (m, l, kb, jl, d) => `${l} satır · ${kb}${jl ? ' · JSON Lines' : ''}${d === ' · JSON with comments' ? ' · yorumlu JSON' : d || ''}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} bayt`],
         ['^\\d{1,3}(?:,\\d{3})+$', m => formatThousands(m)],
@@ -431,11 +439,9 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} not`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} şema sorunu · ${j} not`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} not`],
-        ['^Line (\\d+), column (\\d+)$', 'Satır $1, sütun $2'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$', '“$1” anahtarı bu nesnede iki kez var - çoğu program yalnızca sonuncuyu tutar'],
         ['^This string is never closed - a (.) is missing$', 'Bu dize hiç kapatılmamış - bir $1 eksik'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Dizede bilinmeyen kaçış dizisi $1 - ters eğik çizgi için \\\\ yazın'],
-        ['^The text ends here - a value and a (.) are missing$', 'Metin burada bitiyor - bir değer ve bir $1 eksik'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$', 'Beklenmeyen “$1” - bir dize tırnak gerektirir; diğer değerler sayılar, true, false veya null’dır'],
         ['^A value is expected here - found (.*)$', (m, f) => `Burada bir değer bekleniyor - bulunan: ${translateFound(f)}`],
         ['^This (.) is never closed - a (.) is missing$', 'Bu $1 hiç kapatılmamış - bir $2 eksik'],

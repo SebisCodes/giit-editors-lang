@@ -3,6 +3,7 @@
    the color picker and the messages. What all editors share is in
    common.js; how the dictionaries are used is described in i18n.js.
    Names of drawings and elements are kept as they are and shown in “…”. */
+import XML_CHECK from './xmlcheck.js';
 
 /* Element names (Layers, Properties) */
 const LABEL = {
@@ -79,6 +80,12 @@ const MON = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, Se
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'viewBox에는 숫자 네 개가 필요합니다: min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'viewBox의 너비 또는 높이가 음수입니다 - 그림이 표시되지 않습니다',
+        'points needs pairs of numbers - one number is left over': 'points에는 숫자 쌍이 필요합니다 - 숫자 하나가 남습니다',
+        'The path data must start with M or m': '경로 데이터는 M 또는 m으로 시작해야 합니다',
         'Show or hide the side panel': '사이드 패널 표시 또는 숨기기',
         'Examples': '예제',
         'Template': '템플릿',
@@ -190,7 +197,6 @@ export default {
         'Shrink': '압축',
         'Drag to change the width of the code area': '끌어서 코드 영역의 너비 변경',
         'Drag to change the width': '끌어서 너비 변경',
-        'Error in the code.': '코드에 오류가 있습니다.',
         'The preview shows the last working version.': '미리 보기는 마지막으로 작동한 버전을 보여 줍니다.',
         'The preview shows the last working version': '미리 보기는 마지막으로 작동한 버전을 보여 줍니다',
         'Add xmlns': 'xmlns 추가',
@@ -507,13 +513,24 @@ export default {
         'In the code: <kbd>Tab</kbd> indents, <kbd>Shift</kbd>+<kbd>Tab</kbd> outdents, clicking into a tag selects that shape on the canvas.': '코드에서: <kbd>Tab</kbd>은 들여쓰기, <kbd>Shift</kbd>+<kbd>Tab</kbd>은 내어쓰기이며, 태그 안을 클릭하면 캔버스에서 그 도형이 선택됩니다.',
     },
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1>은 SVG 요소가 아닙니다 - 철자를 확인하세요'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1은 SVG 속성이 아닙니다 - 철자를 확인하세요'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2"은 길이가 아닙니다 - 10 또는 10px처럼 숫자를 쓰세요'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2"은 음수입니다 - 0 이상을 사용하세요'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2"은 숫자가 아닙니다'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2"은 색상이 아닙니다 - 예를 들어 #1a73e8, red 또는 none을 쓰세요'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '“$1”은 숫자가 아닙니다 - points에는 x,y 쌍이 들어갑니다'],
+        ['^"(.*)" is no path command - the path stops here$', '“$1”은 경로 명령이 아닙니다 - 경로가 여기서 멈춥니다'],
+        ['^(\\S) needs 1 number - the path stops here$', '$1에는 숫자 1개가 필요합니다 - 경로가 여기서 멈춥니다'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', '$1에는 숫자 $2개가 필요합니다 - 경로가 여기서 멈춥니다'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', '$1의 플래그는 0 또는 1입니다 - 경로가 여기서 멈춥니다'],
+        ['^"(.*)" is no number - the path stops here$', '“$1”은 숫자가 아닙니다 - 경로가 여기서 멈춥니다'],
+        ['^No element has the id "(.*)" - check the name after #$', 'id가 “$1”인 요소가 없습니다 - # 뒤의 이름을 확인하세요'],
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}격자(${n})에 맞춥니다.`],
         ['^(.*?) ?Snap: ([\\d.]+)\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}맞춤: ${n}.`],
         ['^(\\d+) lines · (.+)$', '$1줄 · $2'],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `${l}번째 줄, ${c}번째 열:`],
-        ['^Line (\\d+):$', (m, l) => `${l}번째 줄:`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `${l}번째 줄, ${c}번째 열: ${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `${l}번째 줄: ${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$', '파일을 압축했습니다: $1 → $2 바이트'],
         ['^(Fill|Outline) color · (whole drawing|(?:Drawing|Rectangle|Circle|Ellipse|Line|Polyline|Polygon|Path|Text|Group|Image|Reused element|Nested SVG|Link|Embedded content|Definitions|Linear gradient|Radial gradient|Gradient stop|Clip path|Mask|Pattern|Symbol|Style sheet|Title|Description|Filter|Marker|Switch|Metadata|Script|[a-z][\\w:.-]*))( #.+)?$', (m, w, t, id) => `${w === 'Fill' ? '채우기 색' : '윤곽선 색'} · ${t === 'whole drawing' ? '그림 전체' : translateLabel(t)}${id || ''}`],
         ['^(.+) \\(inherited\\)$', '$1 (상속됨)'],

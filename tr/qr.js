@@ -518,6 +518,8 @@ export default {
             'Alacaklı referansı RF ve iki kontrol basamağıyla başlar, 5 ile 25 karakter arasıdır',
         'The check digits of the creditor reference do not match': 'Alacaklı referansının kontrol basamakları eşleşmiyor',
         'The code has no content yet': 'Kodun henüz içeriği yok',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'Bu satır “key: value” biçiminde değil, bu yüzden “---” üstündeki tasarım satırları içerik olarak okunur - satırı key: value olarak yazın ya da yorum için başına # koyun',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'Bu bir bağlantıya benziyor ama içinde boşluk var, bu yüzden metin olarak okunur - adresteki boşluğu %20 olarak yazın',
         'The address contains spaces - encode them as %20': 'Adres boşluk içeriyor - boşlukları %20 olarak kodlayın',
         'The address has no https:// - some scanners show it as text instead of opening it':
             'Adreste https:// yok - bazı kod okuyucular onu açmak yerine metin olarak gösterir',
@@ -624,7 +626,6 @@ export default {
         ['^(\\d+) (?:line|lines) · (.+)$', (m, l, s) => `${l} satır · ${formatSize(s)}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} hata`],
         ['^(· )?(\\d+) (?:note|notes)$', (m, p, k) => `${p || ''}${k} not`],
-        ['^Line (\\d+)$', 'Satır $1'],
 
         /* ---------- Check ---------- */
         ['^- repairs about (\\d+) %$', '- yaklaşık %$1 onarır'],
@@ -666,6 +667,10 @@ export default {
         ['^A logo takes away part of the code: error correction Q or H keeps it readable \\(now ([LMQH])\\)$',
             'Logo kodun bir kısmını kaplar: Q veya H hata düzeltme kodu okunabilir tutar (şu an $1)'],
         ['^Unknown key "(.+)" - it is kept, but has no effect$', 'Bilinmeyen anahtar “$1” - korunur ama etkisi yoktur'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', 'Bilinmeyen anahtar “$1” - etkisi yoktur; “$2” mi demek istediniz?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '“$1” bir tasarım satırına benziyor ama ardından “---” satırı gelmiyor - metnin tamamı içeriktir; tasarım satırlarının altına bir “---” satırı ekleyin'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Başlangıç “$1” bir tarih değil - YYYYMMDD veya YYYYMMDDTHHMMSS olarak yazın'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Bitiş “$1” bir tarih değil - YYYYMMDD veya YYYYMMDDTHHMMSS olarak yazın'],
         ['^"(.+)" is set twice - the last line counts$', '“$1” iki kez ayarlanmış - son satır geçerlidir'],
         ['^"(.+)" is not valid \\(([^()]+)\\) - the default is used$', (m, v, h) => `“${v}” geçerli değil (${translateHint(h)}) - varsayılan değer kullanılır`],
         ['^An IBAN of ([A-Z]{2}) has (\\d+) characters, this one (\\d+)$', '$1 için IBAN $2 karakterdir, bu $3 karakter'],

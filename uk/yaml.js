@@ -39,6 +39,27 @@ const TYPE = { string: 'рядок', number: 'число', boolean: 'логіч�
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "Ця директива (%…) невідома або записана неправильно - більшості файлів директиви не потрібні",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "Якір або тег стоїть перед «-» чи «?» - поставте його після них",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "Блоковий список чи відображення не може стояти всередині [ ] або { } - запишіть його там у потоковому стилі",
+        "A key that is a list or mapping becomes text in most programs": "Ключ, що є списком або відображенням, у більшості програм стає текстом",
+        "The aliases expand to too many values": "Псевдоніми розгортаються в забагато значень",
+        "A \",\" or \":\" is missing between the entries": "Між записами бракує «,» або «:»",
+        "A space is missing after \":\" - write \"key: value\"": "Після «:» бракує пробілу - пишіть «ключ: значення»",
+        "A space is missing before # - a comment starts after a space": "Перед # бракує пробілу - коментар починається після пробілу",
+        "A \"-\" is missing at the start of this item": "На початку цього елемента бракує «-»",
+        "A space is missing after the anchor or tag": "Після якоря або тегу бракує пробілу",
+        "A \":\" is missing after this key": "Після цього ключа бракує «:»",
+        "The items of a list start in one column - line up this \"-\" with the one above": "Елементи списку починаються в одному стовпці - вирівняйте цей «-» за верхнім",
+        "A line with --- is missing after the directives (%…)": "Після директив (%…) бракує рядка з ---",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "Якір або псевдонім, що закінчується на «:», неоднозначний - поставте пробіл перед «:»",
+        "This tag is unknown - its value is read as it is written": "Цей тег невідомий - його значення читається так, як записане",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "Рядок закінчується на лапці перед цим текстом - пишіть ' всередині '…' як '', а \" всередині \"…\" як \\\"",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "Цей рядок має більший відступ, ніж рядок вище, ключ якого вже має значення - вирівняйте його за цим ключем",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "У цьому рядку немає «:» - відображення пишеться як «ключ: значення», список як «- значення»",
+        'A comma is missing between the entries': 'Між записами бракує коми',
+        'One comma too many - a value is missing here': 'Зайва кома - тут бракує значення',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Показати або сховати бічну панель',
         'Examples': 'Приклади',
@@ -498,6 +519,10 @@ export default {
             'Enter після <code>key:</code> робить відступ наступного рядка, Enter у списку починає наступний пункт із <code>- </code>. Лапки й дужки самі закриваються навколо виділення.',
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Невідома екранувальна послідовність $1 у рядку - пишіть \\\\ для зворотної косої риски'],
+        ['^This (.) is never closed - a (.) is missing$', 'Цю $1 не закрито - бракує $2'],
+        ['^This string is never closed - a (.) is missing$', 'Цей рядок не закрито - бракує $1'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', (m, l, s) => `${l} ${getPlural(l, 'рядок', 'рядки', 'рядків')} · ${formatSize(s)}`],
         ['^([\\d,]+) bytes$', (m, b) => formatSize(m)],
@@ -518,7 +543,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'проблема схеми', 'проблеми схеми', 'проблем схеми')} · ${j} ${getPlural(j, 'зауваження', 'зауваження', 'зауважень')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Рядок $1, стовпець $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', 'Ключ «$1» трапляється в цьому відображенні двічі - більшість програм зберігають лише останній'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', 'Аліас *$1 не має якоря &$2 перед собою'],
         ['^The YAML parser stopped: (.*)$', 'Парсер YAML зупинився: $1'],

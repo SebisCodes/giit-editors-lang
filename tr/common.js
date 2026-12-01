@@ -1,6 +1,6 @@
 /* Turkish texts that all giit editors share: the links to giit.ch in the bar,
    saving on a server and inside a page (sync.js), the AI status (aistatus.js),
-   the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js). The editor's own texts are in the Turkish
+   the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js), the place of a problem (problem-marks.js). The editor's own texts are in the Turkish
    pack; how they are used is described in i18n.js. The same file serves every
    giit editor. */
 
@@ -106,6 +106,8 @@ export default {
         'AI in this session: nothing received yet - copy the prompt for your AI': 'Bu oturumda yapay zekâ: henüz bir şey alınmadı - yapay zekânız için istemi kopyalayın',
     },
     patterns: [
+        /* The place of a problem in the list above the code (problem-marks.js). */
+        ['^Line (\\d+), column (\\d+)$', 'Satır $1, sütun $2'],
         ['^Saved on (.+) at (\\d{1,2}):(\\d{2})\\s?(AM|PM)?$', (x, host, h, m, ap) => `${host} adresine ${formatHour(h, m, ap)} saatinde kaydedildi`],
         ['^Saved on (.+)$', '$1 adresine kaydedildi'],
         ['^Not saved on (.+?): no connection, or the server does not allow it \\(CORS\\)$', '$1 adresine kaydedilmedi: bağlantı yok veya sunucu buna izin vermiyor (CORS)'],

@@ -35,6 +35,11 @@ const SEPS = { comma: '쉼표', semicolon: '세미콜론', tab: '탭', pipe: '�
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "이 따옴표가 닫히지 않았습니다 - 파일의 나머지가 필드 하나로 읽힙니다. 필드가 끝나는 곳에 닫는 따옴표를 추가하세요",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "필드의 닫는 따옴표 뒤에 텍스트가 있습니다 - 따옴표로 감싼 필드 안의 따옴표는 두 번 씁니다(\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "따옴표로 시작하지 않는 필드 안에 따옴표가 있습니다 - 필드를 따옴표로 감싸고 이 따옴표를 두 번 쓰세요(\"\")",
+        "An empty line is read as a row with one empty field - remove it": "빈 줄은 빈 필드 하나가 있는 행으로 읽힙니다 - 삭제하세요",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': '사이드 패널 표시 또는 숨기기',
         'Examples': '예제',
@@ -356,10 +361,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP을 다운로드했습니다: CSV, TSV, JSON, Markdown, HTML, XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field': '이 따옴표가 닫히지 않았습니다 - 파일의 나머지가 필드 하나가 됩니다',
-        'Text after the closing quote of a field': '필드의 닫는 따옴표 뒤에 텍스트가 있습니다',
-        'A quote inside a field that does not start with a quote': '따옴표로 시작하지 않는 필드 안에 따옴표가 있습니다',
-        'Empty line': '빈 줄',
 
         /* Words that German keeps from the English, but Korean does not */
         'Code': '코드',
@@ -399,7 +400,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', '$1행'],
         ['^(\\d+) (?:error|errors)$', '오류 $1개'],
         ['^([\\d,]+) (?:note|notes)$', '참고 $1개'],
-        ['^Line (\\d+)$', '$1번째 줄'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', '필드 $1개 - 머리글 행은 $2개입니다'],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', '필드 $1개 - 대부분의 행은 $2개입니다'],
         ['^Column (\\S+) has no name$', '열 $1에 이름이 없습니다'],

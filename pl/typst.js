@@ -498,7 +498,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'błąd', 'błędy', 'błędów')}`],
         ['^· (\\d+) (?:warning|warnings)$', (m, k) => `· ${k} ${getPlural(k, 'ostrzeżenie', 'ostrzeżenia', 'ostrzeżeń')}`],
         ['^(\\d+) (?:warning|warnings)$', (m, k) => `${k} ${getPlural(k, 'ostrzeżenie', 'ostrzeżenia', 'ostrzeżeń')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Wiersz $1, kolumna $2'],
 
         /* ---------- Pictures tab ---------- */
         ['^(\\d+) (?:file|files) · (.+)$', (m, k, s) => `${k} ${getPlural(k, 'plik', 'pliki', 'plików')} · ${formatSize(s)}`],

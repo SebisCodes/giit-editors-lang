@@ -452,7 +452,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', '오류 $1개'],
         ['^· (\\d+) (?:warning|warnings)$', '· 경고 $1개'],
         ['^(\\d+) (?:warning|warnings)$', '경고 $1개'],
-        ['^Line (\\d+), column (\\d+)$', '줄 $1, 열 $2'],
 
         /* ---------- Pictures tab ---------- */
         ['^(\\d+) (?:file|files) · (.+)$', '파일 $1개 · $2'],

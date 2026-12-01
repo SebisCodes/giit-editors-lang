@@ -24,6 +24,26 @@ const translateFound = s => (s === 'the end of the text' ? 'het einde van de tek
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "Deze directive (%…) is onbekend of verkeerd geschreven - de meeste bestanden hebben er geen nodig",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "Een anker of tag staat vóór de \"-\" of \"?\" - zet hem erachter",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "Een blocklijst of -mapping kan niet binnen [ ] of { } staan - schrijf hem daar in flow-stijl",
+        "A key that is a list or mapping becomes text in most programs": "Een sleutel die een lijst of mapping is, wordt in de meeste programma's tekst",
+        "The aliases expand to too many values": "De aliassen breiden uit tot te veel waarden",
+        "A \",\" or \":\" is missing between the entries": "Er ontbreekt een \",\" of \":\" tussen de items",
+        "A space is missing after \":\" - write \"key: value\"": "Er ontbreekt een spatie na \":\" - schrijf \"sleutel: waarde\"",
+        "A space is missing before # - a comment starts after a space": "Er ontbreekt een spatie vóór # - een opmerking begint na een spatie",
+        "A \"-\" is missing at the start of this item": "Aan het begin van dit item ontbreekt een \"-\"",
+        "A space is missing after the anchor or tag": "Er ontbreekt een spatie na het anker of de tag",
+        "A \":\" is missing after this key": "Na deze sleutel ontbreekt een \":\"",
+        "The items of a list start in one column - line up this \"-\" with the one above": "De items van een lijst beginnen in één kolom - lijn deze \"-\" uit met die erboven",
+        "A line with --- is missing after the directives (%…)": "Na de directives (%…) ontbreekt een regel met ---",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "Een anker of alias die op \":\" eindigt, is onduidelijk - zet een spatie vóór de \":\"",
+        "This tag is unknown - its value is read as it is written": "Deze tag is onbekend - de waarde wordt gelezen zoals hij geschreven is",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "De tekst eindigt bij het aanhalingsteken vóór deze tekst - schrijf een ' binnen '…' als '' en een \" binnen \"…\" als \\\"",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "Deze regel springt verder in dan de regel erboven, waarvan de sleutel al een waarde heeft - lijn hem uit met die sleutel",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "Deze regel heeft geen \":\" - een mapping schrijf je als \"sleutel: waarde\", een lijst als \"- waarde\"",
+        'A comma is missing between the entries': 'Er ontbreekt een komma tussen de items',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Het zijpaneel tonen of verbergen',
         'Examples': 'Voorbeelden',
@@ -548,6 +568,12 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^The key \"(.*)\" is defined twice - the first one is on line (\\d+)$", "De sleutel \"$1\" is twee keer gedefinieerd - de eerste staat op regel $2"],
+        ["^The table \\[(.+)\\] is defined twice - the first one is on line (\\d+)$", "De tabel [$1] is twee keer gedefinieerd - de eerste staat op regel $2"],
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Onbekende escape $1 in een tekst - schrijf \\\\ voor een backslash'],
+        ['^This (.) is never closed - a (.) is missing$', 'Deze $1 wordt nooit gesloten - er ontbreekt een $2'],
+        ['^This string is never closed - a (.) is missing$', 'Deze tekst wordt nooit gesloten - er ontbreekt een $1'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', (m, l, kb) => `${l} ${getPlural(l, 'regel', 'regels')} · ${formatSize(kb)}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} bytes`],
@@ -568,7 +594,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'schemaprobleem', 'schemaproblemen')} · ${j} ${getPlural(j, 'opmerking', 'opmerkingen')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Regel $1, kolom $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', 'De sleutel "$1" staat twee keer in deze mapping - de meeste programma\'s bewaren alleen de laatste'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', 'De alias *$1 heeft geen anker &$2 ervoor'],
         ['^The YAML parser stopped: (.*)$', 'De YAML-parser is gestopt: $1'],
@@ -679,9 +704,7 @@ export default {
         ["^A value is expected here - found (.+)$", (m, a) => `Hier wordt een waarde verwacht - gevonden: ${translateFound(a)}`],
         ["^Unknown escape \\\\(.*) in a string - write \\\\\\\\ for a backslash$", (m, a) => `Onbekende escape \\${a} in een tekst - schrijf \\\\ voor een backslash`],
         ["^\",\" or \"\\}\" is expected here - found (.+)$", (m, a) => `Hier wordt "," of "}" verwacht - gevonden: ${translateFound(a)}`],
-        ["^The key \"(.*)\" is defined twice$", (m, a) => `De sleutel "${a}" is twee keer gedefinieerd`],
         ["^The table \"(.+)\" is already defined by dotted keys - it cannot get a \\[header\\] too$", (m, a) => `De tabel "${a}" is al gedefinieerd door sleutels met punten - die kan niet ook een [kop] krijgen`],
-        ["^The table \\[(.+)\\] is defined twice$", (m, a) => `De tabel [${a}] is twee keer gedefinieerd`],
         ["^The table \"(.+)\" is already defined with a \\[header\\] - write the key in its section$", (m, a) => `De tabel "${a}" is al gedefinieerd met een [kop] - schrijf de sleutel in zijn sectie`],
         ["^This string is never closed - (\\'\\'\\'|\"\"\") is missing$", (m, a) => `Deze tekst wordt nooit gesloten - ${a} ontbreekt`],
         ["^\"(.+)\" is no value - text needs quotes \\(\"…\"\\); other values are numbers, true, false, dates, \\[ \\] or \\{ \\}$", (m, a) => `"${a}" is geen waarde - tekst heeft aanhalingstekens nodig ("…"); andere waarden zijn getallen, true, false, datums, [ ] of { }`],

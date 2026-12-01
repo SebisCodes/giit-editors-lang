@@ -4,6 +4,7 @@
    dictionaries are used is described in i18n.js. Names of documents,
    elements and attributes stay as they are: the patterns copy them into the
    Korean text. */
+import XML_CHECK from './xmlcheck.js';
 
 /* "123 bytes" -> "123 바이트" */
 /**
@@ -33,6 +34,7 @@ function formatTime(s) {
 
 export default {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': '사이드 패널 표시 또는 숨기기',
         'Examples': '예제',
         'Template': '템플릿',
@@ -336,7 +338,6 @@ export default {
         'Replace': '바꾸기',
 
         /* ---------- Problems (xml.js) ---------- */
-        'The document is empty - an XML document needs one root element': '문서가 비어 있습니다 - XML 문서에는 루트 요소가 하나 필요합니다',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written': 'DTD를 불러오지 않습니다: 편집기는 외부 DTD나 엔티티를 읽지 않으며 엔티티 참조는 쓰인 그대로 남습니다',
         'Entities of the DTD are not expanded: references to them stay as written': 'DTD의 엔티티는 펼치지 않습니다: 그 참조는 쓰인 그대로 남습니다',
 
@@ -372,6 +373,7 @@ export default {
         'Comment lines in or out (<code>&lt;!-- --&gt;</code>)': '줄 주석 처리 / 해제 (<code>&lt;!-- --&gt;</code>)',
     },
     patterns: [
+        ...XML_CHECK.patterns,
         /* ---------- Status lines ---------- */
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', '요소가 $1단계보다 깊게 중첩되어 있습니다 - 편집기는 최대 $2단계까지 읽습니다'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$', (m, l, kb, e) => `${l}줄 · ${kb}${e ? ` · 요소 ${e}개` : ''}`],
@@ -388,16 +390,10 @@ export default {
         ['^ZIP downloaded with (\\d+) files$', '파일 $1개가 든 ZIP을 다운로드했습니다'],
 
         /* Problems above the code */
-        ['^(\\d+) (?:error|errors)$', '오류 $1개'],
-        ['^· (\\d+) (?:note|notes)$', '· 참고 $1개'],
-        ['^(\\d+) (?:note|notes)$', '참고 $1개'],
         ['^Line (\\d+):(\\d+)$', '줄 $1:$2'],
-        ['^Not well-formed: (.*)$', '올바른 형식이 아닙니다: $1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$', '네임스페이스 접두사 “$1”이(가) 선언되지 않았습니다 - $2을(를) 추가하세요'],
         ['^The id "(.*)" is used twice$', 'id “$1”이(가) 두 번 쓰였습니다'],
 
         /* ---------- Tree ---------- */
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$', '“$1”은(는) 올바른 XML 이름이 아닙니다 - 이름은 문자나 _로 시작하고 공백이 없습니다'],
         ['^The element already has an attribute "(.+)"$', '요소에 이미 속성 “$1”이(가) 있습니다'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', '속성 “$1”을(를) 제거했습니다 - “실행 취소”로 되돌릴 수 있습니다'],
         ['^<(.+)> removed - "Undo" brings it back$', '<$1>을(를) 제거했습니다 - “실행 취소”로 되돌릴 수 있습니다'],

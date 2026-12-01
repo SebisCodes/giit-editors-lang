@@ -294,7 +294,7 @@ export default {
         'Position': 'Position',
         'Below the code': 'Sous le code',
         'Above the code': 'Au-dessus du code',
-        /* the frame "Line"; "Line 3" above the code is made from the same word */
+        /* the frame "Line" of the Design tab */
         'Line': 'Ligne',
         'Filled': 'Plein',
         'Frame and caption color': 'Couleur du cadre et de la légende',
@@ -526,6 +526,8 @@ export default {
         'Round eyes are read by phone cameras, but some scanner apps and devices only find square ones - for codes many people scan, square or rounded eyes are safer':
             'Les yeux ronds sont lus par les caméras des téléphones, mais certaines applications et certains lecteurs ne trouvent que les yeux carrés - pour des codes scannés par beaucoup de gens, des yeux carrés ou arrondis sont plus sûrs',
         'The code has no content yet': 'Le code n’a pas encore de contenu',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'Cette ligne n’a pas la forme « key: value », les lignes de design au-dessus de « --- » sont donc lues comme du contenu - écrivez-la sous la forme key: value ou mettez # devant pour un commentaire',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'Cela ressemble à un lien, mais il contient un espace et est donc lu comme du texte - écrivez un espace dans une adresse sous la forme %20',
         'The address contains spaces - encode them as %20': 'L’adresse contient des espaces - encodez-les en %20',
         'The address has no https:// - some scanners show it as text instead of opening it': 'L’adresse n’a pas de https:// - certains lecteurs l’affichent comme texte au lieu de l’ouvrir',
         'The address uses http:// - the browser may warn that the page is not secure; use https:// if the site has it':
@@ -632,6 +634,10 @@ export default {
     patterns: [
         /* ---------- Problems with values ---------- */
         ['^Unknown key "(.+)" - it is kept, but has no effect$', 'Clé inconnue « $1 » - elle est conservée, mais n’a aucun effet'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', 'Clé inconnue « $1 » - elle n’a aucun effet ; vouliez-vous dire « $2 » ?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '« $1 » ressemble à une ligne de design, mais aucune ligne « --- » ne suit - tout le texte est le contenu ; ajoutez une ligne « --- » sous les lignes de design'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Le début « $1 » n’est pas une date - écrivez-le sous la forme YYYYMMDD ou YYYYMMDDTHHMMSS'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'La fin « $1 » n’est pas une date - écrivez-la sous la forme YYYYMMDD ou YYYYMMDDTHHMMSS'],
         ['^"(.+)" is set twice - the last line counts$', '« $1 » est défini deux fois - la dernière ligne compte'],
         ['^"([A-Za-z][A-Za-z0-9-]*): (.*)" is not valid \\((.*)\\) - the default is used$', (m, k, v, h) => `« ${k}: ${v} » n’est pas valide (${translateHint(h)}) - la valeur par défaut est utilisée`],
         ['^Contrast ([\\d.]+):1 between (\\S+) and the background is too low - scanners need at least 3:1, better 4\\.5:1 or more$',

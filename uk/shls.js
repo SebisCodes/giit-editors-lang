@@ -361,8 +361,10 @@ export default {
         'Values that start or end with spaces lose them (and leading spaces change the indentation).': 'Значення, що починаються чи закінчуються пробілами, втрачають їх (а пробіли на початку змінюють відступ).',
 
         /* ---------- Problems in the code ---------- */
-        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name': 'Табуляція у відступі - SHLS рахує лише пробіли, тому цей рядок читається як назва розділу',
-        'SHLS readers ignore this line - its indentation does not fit the key block': 'Програми читання SHLS ігнорують цей рядок - його відступ не відповідає блоку ключів',
+        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name; indent it with spaces': 'Табуляція у відступі - SHLS рахує лише пробіли, тому цей рядок читається як назва розділу; зробіть відступ пробілами',
+        'A tab in the indentation - SHLS counts spaces only, so the tab is passed over; indent with spaces': 'Табуляція у відступі - SHLS рахує лише пробіли, тому табуляція пропускається; зробіть відступ пробілами',
+        'The first line is read as a section name, as SHLS strips the text - remove its indentation': 'Перший рядок читається як назва розділу, бо SHLS прибирає пробіли на початку тексту, - приберіть його відступ',
+        'SHLS readers ignore this line - its indentation differs from the values of its record; indent it like them': 'Програми читання SHLS ігнорують цей рядок - його відступ відрізняється від відступу значень його запису; вирівняйте його за ними',
         /* Words that German keeps from the English, but Ukrainian does not */
         'Code': 'Код',
         'Export': 'Експорт',
@@ -429,14 +431,14 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'помилка', 'помилки', 'помилок')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
-        ['^Line (\\d+)$', 'Рядок $1'],
-        ['^Indented by (\\d+) (?:space|spaces) - not a whole level \\((\\d+) (?:space|spaces) per level\\)$', (m, a, b) => `Відступ ${a} ${getPlural(a, 'пробіл', 'пробіли', 'пробілів')} - не цілий рівень (${b} ${getPlural(b, 'пробіл', 'пробіли', 'пробілів')} на рівень)`],
+        ['^Indented by (\\d+) (?:space|spaces) - not a whole level of (\\d+) spaces; indent by a multiple of (\\d+)$', (m, a, b, c) => `Відступ ${a} ${getPlural(a, 'пробіл', 'пробіли', 'пробілів')} - не цілий рівень із ${b} пробілів; зробіть відступ, кратний ${c}`],
         ['^Indented (\\d+) levels deeper than the line above - one level at a time$', (m, k) => `Відступ на ${k} ${getPlural(k, 'рівень', 'рівні', 'рівнів')} глибший, ніж у рядку вище, - по одному рівню за раз`],
         ['^"(.+)" has no key block yet - these lines are read as its keys \\(the key block follows the section name directly\\)$', '«$1» ще не має блоку ключів - ці рядки читаються як його ключі (блок ключів іде одразу після назви розділу)'],
         ['^The key "(.+)" is twice in the key block - only one of them keeps its values\\. Is the blank line between the key block and the records missing\\?$', 'Ключ «$1» двічі трапляється в блоці ключів - лише один із них зберігає свої значення. Можливо, бракує порожнього рядка між блоком ключів і записами?'],
         ['^"(.+)" looks like a value but stands in the key block - records follow the key block after exactly one blank line$', '«$1» схоже на значення, але стоїть у блоці ключів - записи йдуть після блоку ключів через рівно один порожній рядок'],
         ['^(\\d+) blank lines after the key block of "(.+)" - exactly one belongs there$', (m, k, s) => `${k} ${getPlural(k, 'порожній рядок', 'порожні рядки', 'порожніх рядків')} після блоку ключів «${s}» - там має бути рівно один`],
-        ['^This record of "(.+)" has (\\d+) of (\\d+) values - its last keys are missing in the data$', 'Цей запис «$1» має $2 з $3 значень - його останніх ключів немає в даних'],
+        ['^This record of "(.+)" has (\\d+) of (\\d+) values - add the values of its last keys \\(- for an empty one\\)$', 'Цей запис «$1» має $2 з $3 значень - додайте значення його останніх ключів (- для порожнього значення)'],
+        ['^The section "(.+)" has no key block - put its keys on the lines below it, indented, or indent this line if it is a value$', 'Розділ «$1» не має блоку ключів - запишіть його ключі з відступом у рядках нижче або зробіть відступ цього рядка, якщо це значення'],
         ['^No blank line before this record of "(.+)" while the others have one - the record above may have more values than the key block \\((\\d+)\\)$', 'Перед цим записом «$1» немає порожнього рядка, хоча інші його мають, - можливо, запис вище має більше значень, ніж блок ключів ($2)'],
         ['^A blank line inside a record of "(.+)" - the record may have fewer values than the key block \\((\\d+)\\)$', 'Порожній рядок усередині запису «$1» - можливо, запис має менше значень, ніж блок ключів ($2)'],
 

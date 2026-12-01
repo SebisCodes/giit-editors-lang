@@ -18,6 +18,11 @@ const SEPS = { comma: 'vírgula', semicolon: 'ponto e vírgula', tab: 'tabulaç�
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "Estas aspas nunca são fechadas - o resto do arquivo é lido como um só campo; coloque as aspas de fechamento onde o campo termina",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "Texto depois das aspas de fechamento de um campo - aspas dentro de um campo entre aspas são escritas duas vezes (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "Aspas dentro de um campo que não começa com aspas - coloque o campo entre aspas e escreva estas aspas duas vezes (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "Uma linha vazia é lida como uma linha com um campo vazio - remova-a",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'Mostrar ou ocultar o painel lateral',
         'Examples': 'Exemplos',
@@ -353,10 +358,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP baixado: CSV, TSV, JSON, Markdown, HTML e XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field': 'Estas aspas não foram fechadas - o resto do arquivo vira um campo',
-        'Text after the closing quote of a field': 'Texto depois das aspas de fechamento de um campo',
-        'A quote inside a field that does not start with a quote': 'Aspas dentro de um campo que não começa com aspas',
-        'Empty line': 'Linha vazia',
     },
 
     html: {
@@ -401,7 +402,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'linha', 'linhas')}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'erro', 'erros')}`],
         ['^([\\d,]+) (?:note|notes)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'aviso', 'avisos')}`],
-        ['^Line (\\d+)$', 'Linha $1'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'campo', 'campos')} - o cabeçalho tem ${h}`],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'campo', 'campos')} - a maioria das linhas tem ${h}`],
         ['^Column (\\S+) has no name$', 'A coluna $1 não tem nome'],

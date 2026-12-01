@@ -50,6 +50,27 @@ const translateFound = s => (s === 'the end of the text' ? 'конец текс�
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "Эта директива (%…) неизвестна или записана неверно - большинству файлов директивы не нужны",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "Якорь или тег стоит перед «-» или «?» - поставьте его после них",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "Блочный список или отображение не может стоять внутри [ ] или { } - запишите его там в потоковом стиле",
+        "A key that is a list or mapping becomes text in most programs": "Ключ, который является списком или отображением, в большинстве программ становится текстом",
+        "The aliases expand to too many values": "Псевдонимы разворачиваются в слишком много значений",
+        "A \",\" or \":\" is missing between the entries": "Между записями не хватает «,» или «:»",
+        "A space is missing after \":\" - write \"key: value\"": "После «:» не хватает пробела - пишите «ключ: значение»",
+        "A space is missing before # - a comment starts after a space": "Перед # не хватает пробела - комментарий начинается после пробела",
+        "A \"-\" is missing at the start of this item": "В начале этого элемента не хватает «-»",
+        "A space is missing after the anchor or tag": "После якоря или тега не хватает пробела",
+        "A \":\" is missing after this key": "После этого ключа не хватает «:»",
+        "The items of a list start in one column - line up this \"-\" with the one above": "Элементы списка начинаются в одном столбце - выровняйте этот «-» по верхнему",
+        "A line with --- is missing after the directives (%…)": "После директив (%…) не хватает строки с ---",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "Якорь или псевдоним, оканчивающийся на «:», неоднозначен - поставьте пробел перед «:»",
+        "This tag is unknown - its value is read as it is written": "Этот тег неизвестен - его значение читается так, как оно записано",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "Строка заканчивается на кавычке перед этим текстом - пишите ' внутри '…' как '', а \" внутри \"…\" как \\\"",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "Эта строка имеет больший отступ, чем строка выше, ключ которой уже имеет значение - выровняйте её по этому ключу",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "В этой строке нет «:» - отображение пишется как «ключ: значение», список как «- значение»",
+        'A comma is missing between the entries': 'Между записями не хватает запятой',
+        'One comma too many - a value is missing here': 'Лишняя запятая - здесь не хватает значения',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Показать или скрыть боковую панель',
         'Examples': 'Примеры',
@@ -510,6 +531,10 @@ export default {
             'Enter после <code>key:</code> делает отступ следующей строки, Enter в списке начинает следующий пункт с <code>- </code>. Кавычки и скобки сами закрываются вокруг выделения.',
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Неизвестная экранирующая последовательность $1 в строке - пишите \\\\ для обратной косой черты'],
+        ['^This (.) is never closed - a (.) is missing$', 'Эта $1 не закрыта - не хватает $2'],
+        ['^This string is never closed - a (.) is missing$', 'Эта строка не закрыта - не хватает $1'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', (m, l, s) => `${l} ${getPlural(l, 'строка', 'строки', 'строк')} · ${formatSize(s)}`],
         ['^([\\d,]+) bytes$', (m, b) => formatSize(m)],
@@ -530,7 +555,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'проблема схемы', 'проблемы схемы', 'проблем схемы')} · ${j} ${getPlural(j, 'замечание', 'замечания', 'замечаний')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Строка $1, столбец $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', 'Ключ «$1» встречается в этом отображении дважды - большинство программ сохраняют только последний'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', 'У алиаса *$1 нет якоря &$2 перед ним'],
         ['^The YAML parser stopped: (.*)$', 'Парсер YAML остановился: $1'],

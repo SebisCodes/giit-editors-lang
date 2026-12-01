@@ -35,6 +35,11 @@ const SEPS = { comma: 'przecinek', semicolon: 'średnik', tab: 'tabulator', pipe
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "Ten cudzysłów nie jest nigdzie zamknięty - reszta pliku jest czytana jako jedno pole; dodaj cudzysłów zamykający tam, gdzie pole się kończy",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "Tekst po cudzysłowie zamykającym pole - cudzysłów wewnątrz pola w cudzysłowach zapisuje się podwójnie (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "Cudzysłów wewnątrz pola, które nie zaczyna się od cudzysłowu - ujmij pole w cudzysłów i zapisz ten cudzysłów podwójnie (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "Pusty wiersz jest czytany jako wiersz z jednym pustym polem - usuń go",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'Pokaż lub ukryj panel boczny',
         'Examples': 'Przykłady',
@@ -392,12 +397,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'Pobrano ZIP: CSV, TSV, JSON, Markdown, HTML i XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field':
-            'Ten cudzysłów nie jest nigdzie zamknięty - reszta pliku to jedno pole',
-        'Text after the closing quote of a field': 'Tekst po cudzysłowie zamykającym pole',
-        'A quote inside a field that does not start with a quote':
-            'Cudzysłów wewnątrz pola, które nie zaczyna się cudzysłowem',
-        'Empty line': 'Pusty wiersz',
 
         /* ---------- The same in English and German, not in Polish ---------- */
         'Code': 'Kod',
@@ -448,7 +447,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'wiersz', 'wiersze', 'wierszy')}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'błąd', 'błędy', 'błędów')}`],
         ['^([\\d,]+) (?:note|notes)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
-        ['^Line (\\d+)$', 'Wiersz $1'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$',
             (m, k, h) => `${k} ${getPlural(k, 'pole', 'pola', 'pól')} - nagłówek ma ${h}`],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$',

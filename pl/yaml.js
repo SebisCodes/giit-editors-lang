@@ -42,6 +42,27 @@ const translateFound = s => (s === 'the end of the text' ? 'koniec tekstu' : s =
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "Ta dyrektywa (%…) jest nieznana lub źle zapisana - większość plików żadnej nie potrzebuje",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "Kotwica lub tag stoi przed „-” lub „?” - umieść je za nimi",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "Lista lub mapowanie blokowe nie może stać wewnątrz [ ] ani { } - zapisz je tam w stylu flow",
+        "A key that is a list or mapping becomes text in most programs": "Klucz, który jest listą lub mapowaniem, w większości programów staje się tekstem",
+        "The aliases expand to too many values": "Aliasy rozwijają się w zbyt wiele wartości",
+        "A \",\" or \":\" is missing between the entries": "Między wpisami brakuje „,” lub „:”",
+        "A space is missing after \":\" - write \"key: value\"": "Po „:” brakuje spacji - napisz „klucz: wartość”",
+        "A space is missing before # - a comment starts after a space": "Przed # brakuje spacji - komentarz zaczyna się po spacji",
+        "A \"-\" is missing at the start of this item": "Na początku tego elementu brakuje „-”",
+        "A space is missing after the anchor or tag": "Po kotwicy lub tagu brakuje spacji",
+        "A \":\" is missing after this key": "Po tym kluczu brakuje „:”",
+        "The items of a list start in one column - line up this \"-\" with the one above": "Elementy listy zaczynają się w jednej kolumnie - wyrównaj ten „-” z tym powyżej",
+        "A line with --- is missing after the directives (%…)": "Po dyrektywach (%…) brakuje wiersza z ---",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "Kotwica lub alias kończące się na „:” są niejasne - wstaw spację przed „:”",
+        "This tag is unknown - its value is read as it is written": "Ten tag jest nieznany - jego wartość jest odczytywana tak, jak jest zapisana",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "Tekst kończy się na cudzysłowie przed tym fragmentem - zapisz ' wewnątrz '…' jako '', a \" wewnątrz \"…\" jako \\\"",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "Ten wiersz ma większe wcięcie niż wiersz powyżej, którego klucz ma już wartość - wyrównaj go z tym kluczem",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "Ten wiersz nie ma „:” - mapowanie zapisuje się jako „klucz: wartość”, listę jako „- wartość”",
+        'A comma is missing between the entries': 'Brakuje przecinka między wpisami',
+        'One comma too many - a value is missing here': 'O jeden przecinek za dużo - brakuje tu wartości',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Pokaż lub ukryj panel boczny',
         'Examples': 'Przykłady',
@@ -502,6 +523,11 @@ export default {
 
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$',
+            'Nieznana sekwencja $1 w tekście - napisz \\\\ dla ukośnika odwrotnego'],
+        ['^This (.) is never closed - a (.) is missing$', 'Ten $1 nie jest nigdzie zamknięty - brakuje $2'],
+        ['^This string is never closed - a (.) is missing$', 'Ten tekst nie jest nigdzie zamknięty - brakuje $1'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$',
             (m, l, kb) => `${l} ${getPlural(l, 'wiersz', 'wiersze', 'wierszy')} · ${formatSize(kb)}`],
@@ -529,7 +555,6 @@ export default {
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$',
             (m, k, j) => `· ${k} ${getPlural(k, 'problem ze schematem', 'problemy ze schematem', 'problemów ze schematem')} · ${j} ${getPlural(j, 'uwaga', 'uwagi', 'uwag')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Wiersz $1, kolumna $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$',
             'Klucz „$1” występuje w tym mapowaniu dwukrotnie - większość programów zachowuje tylko ostatni'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', 'Alias *$1 nie ma przed sobą kotwicy &$2'],

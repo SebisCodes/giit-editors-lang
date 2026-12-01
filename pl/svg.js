@@ -5,6 +5,7 @@
    Names of drawings and elements are kept as they are and shown in „…”. */
 
 import { getPlural } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* Names of the element types (LABELS in app.js). */
 const LABEL = {
@@ -79,6 +80,12 @@ const formatSizeUnit = s => s.replace(/^([\d.]+) (B|KB|MB|GB)$/, (x, v, u) => `$
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'viewBox wymaga czterech liczb: min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'viewBox ma ujemną szerokość lub wysokość - rysunek nie jest wyświetlany',
+        'points needs pairs of numbers - one number is left over': 'points wymaga par liczb - jedna liczba nie ma pary',
+        'The path data must start with M or m': 'Dane ścieżki muszą zaczynać się od M lub m',
         'Show or hide the side panel': 'Pokaż lub ukryj panel boczny',
         'Examples': 'Przykłady',
         'Template': 'Szablon',
@@ -152,7 +159,6 @@ export default {
         'Shrink': 'Zmniejsz',
         'Drag to change the width of the code area': 'Przeciągnij, aby zmienić szerokość obszaru kodu',
         'Drag to change the width': 'Przeciągnij, aby zmienić szerokość',
-        'Error in the code.': 'Błąd w kodzie.',
         'The preview shows the last working version.': 'Podgląd pokazuje ostatnią działającą wersję.',
         'The preview shows the last working version': 'Podgląd pokazuje ostatnią działającą wersję',
         'Add xmlns': 'Dodaj xmlns',
@@ -537,6 +543,21 @@ export default {
             'W kodzie: <kbd>Tab</kbd> zwiększa wcięcie, <kbd>Shift</kbd>+<kbd>Tab</kbd> je zmniejsza, kliknięcie w znacznik zaznacza ten kształt na płótnie.',
     },
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1> nie jest elementem SVG - sprawdź pisownię'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1 nie jest atrybutem SVG - sprawdź pisownię'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2" nie jest długością - wpisz liczbę, np. 10 lub 10px'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2" jest ujemne - użyj 0 lub większej liczby'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2" nie jest liczbą'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2" nie jest kolorem - wpisz np. #1a73e8, red lub none'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '„$1” nie jest liczbą - points zawiera pary x,y'],
+        ['^"(.*)" is no path command - the path stops here$', '„$1” nie jest poleceniem ścieżki - ścieżka kończy się tutaj'],
+        ['^(\\S) needs 1 number - the path stops here$', '$1 wymaga 1 liczby - ścieżka kończy się tutaj'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', '$1 wymaga $2 liczb - ścieżka kończy się tutaj'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', 'Flagi $1 mają wartość 0 lub 1 - ścieżka kończy się tutaj'],
+        ['^"(.*)" is no number - the path stops here$', '„$1” nie jest liczbą - ścieżka kończy się tutaj'],
+        ['^No element has the id "(.*)" - check the name after #$', 'Żaden element nie ma id „$1” - sprawdź nazwę po #'],
         // Canvas hint with the grid
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$',
             (m, h, k) => `${h ? (HINT[h] || h) + ' ' : ''}Przyciąga do siatki (${k}).`],
@@ -544,10 +565,6 @@ export default {
 
         // Code
         ['^(\\d+) lines · (.+)$', (m, k, s) => `${k} ${getPlural(k, 'wiersz', 'wiersze', 'wierszy')} · ${formatBytes(s)}`],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `Wiersz ${l}, kolumna ${c}:`],
-        ['^Line (\\d+):$', (m, l) => `Wiersz ${l}:`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `Wiersz ${l}, kolumna ${c}: ${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `Wiersz ${l}: ${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$',
             (m, a, b) => `Plik zmniejszony: ${a} → ${b} ${getPlural(b, 'bajt', 'bajty', 'bajtów')}`],
         [`^(Fill|Outline) color · (whole drawing|${TYPE_ANY})( #.+)?$`,

@@ -376,6 +376,8 @@ export default {
         'Export': 'Eksport',
         'Name': 'Nazwa',
         'Label': 'Etykieta',
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        "The comment <!-- is never closed - add -->": "Komentarz <!-- nie jest nigdzie zamknięty - dodaj -->",
     },
     html: {
         '<b>Export</b> also has <b>Open in another editor</b>: it converts the document and opens it as a new document there. Anything the other format cannot hold is listed first.':
@@ -420,6 +422,23 @@ export default {
 
     },
     patterns: [
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        ["^The tag <(\\S+) is not ended with > before the next < - add >$", "Znacznik <$1 nie jest zakończony przez > przed następnym < - dodaj >"],
+        ["^The quote of (\\S+)=([\"\\'])… is never closed - add ([\"\\']) after the value$", "Cudzysłów w $1=$2… nie jest nigdzie zamknięty - dodaj $3 po wartości"],
+        ["^Text right after the closing quote of (\\S+) - add a space before the next attribute or remove a quote$", "Tekst tuż po zamykającym cudzysłowie atrybutu $1 - dodaj spację przed następnym atrybutem lub usuń cudzysłów"],
+        ["^The tag <(\\S+) is never closed with >$", "Znacznik <$1 nie jest nigdzie zamknięty przez >"],
+        ["^The attribute (\\S+) is given twice in <(\\S+)> - the browser uses the first one$", "Atrybut $1 występuje dwukrotnie w <$2> - przeglądarka używa pierwszego"],
+        ["^<(\\S+)\\/> - in HTML only void elements \\(like <br>\\) close themselves; add <\\/(\\S+)>$", "<$1/> - w HTML same zamykają się tylko elementy puste (jak <br>); dodaj </$2>"],
+        ["^<(\\S+)> is never closed - add <\\/(\\S+)>$", "<$1> nie jest nigdzie zamknięty - dodaj </$2>"],
+        ["^<\\/(\\S+)> - <(\\S+)> has no end tag$", "</$1> - <$2> nie ma znacznika zamykającego"],
+        ["^<\\/(\\S+)> without an opening <(\\S+)>$", "</$1> bez otwierającego <$2>"],
+        ["^<(\\S+)> is not closed before <\\/(\\S+)> - add <\\/(\\S+)> first$", "<$1> nie jest zamknięty przed </$2> - najpierw dodaj </$3>"],
+        ["^The (link|picture) (.+) is never closed - add \\) after the address$", (m, what, code) => `${what === 'link' ? 'Link' : 'Obraz'} ${code} nie jest nigdzie zamknięty - dodaj ) po adresie`],
+        ["^This (link|picture) is shown as text - write the address without spaces \\(a space as %20\\) or in <…>$", (m, what) => `${what === 'link' ? 'Ten link' : 'Ten obraz'} jest pokazywany jako tekst - napisz adres bez spacji (spację jako %20) lub w <…>`],
+        ["^The reference \\[(.+)\\] has no definition - add a line \\[(.+)\\]: address$", "Odwołanie [$1] nie ma definicji - dodaj wiersz [$2]: adres"],
+        ["^This (\\$\\$?) starts math that is never closed - add (\\$\\$?) after the formula \\(or write \\\\\\$ for a dollar sign\\)$", (m, marker) => `Ten ${marker} rozpoczyna wzór, który nie jest nigdzie zamknięty - dodaj ${marker} po wzorze (lub napisz \\$, aby uzyskać znak dolara)`],
+        ["^Add a space after (#+) to make this line a heading$", "Dodaj spację po $1, aby ten wiersz stał się nagłówkiem"],
+        ["^The separator line has (\\d+) (?:cell|cells), the header has (\\d+) - the table is shown as text; write one --- per column$", (m, k, h) => `Wiersz separatora ma ${k} ${getPlural(k, 'komórkę', 'komórki', 'komórek')}, a wiersz nagłówka ma ${h} - tabela jest pokazywana jako tekst; napisz jeden --- na kolumnę`],
         /* ---------- Status lines ---------- */
         ['^(\\d+) lines · ([\\d.]+ K?B) · (\\d+) (?:word|words)$',
             (m, l, kb, w) => `${l} ${getPlural(l, 'wiersz', 'wiersze', 'wierszy')} · ${formatSize(kb)} · ${w} ${getPlural(w, 'słowo', 'słowa', 'słów')}`],
@@ -431,7 +450,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'błąd', 'błędy', 'błędów')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
-        ['^Line (\\d+)$', 'Wiersz $1'],
         ['^The preview failed: (.*)$', 'Podgląd się nie powiódł: $1'],
         ['^The preview stopped at an unexpected problem: (.*)$', 'Podgląd zatrzymał się na nieoczekiwanym problemie: $1'],
         ['^Picture "(.+)" not found - drag the picture into the editor \\(or add it in the Pictures tab\\)$',

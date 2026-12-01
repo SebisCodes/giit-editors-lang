@@ -5,6 +5,7 @@
    Names of drawings and elements are kept as they are and shown in 「…」. */
 
 import { formatSize } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* Names of the element types (LABELS in app.js). */
 const LABEL = {
@@ -76,6 +77,12 @@ const MONTH = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8, 
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'viewBox には 4 つの数値が必要です: min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'viewBox の幅または高さが負です - 描画は表示されません',
+        'points needs pairs of numbers - one number is left over': 'points には数値の組が必要です - 数値が 1 つ余っています',
+        'The path data must start with M or m': 'パスデータは M または m で始める必要があります',
         'Show or hide the side panel': 'サイドパネルを表示または非表示',
         'Examples': 'サンプル',
         'Template': 'テンプレート',
@@ -145,7 +152,6 @@ export default {
         'Shrink': '圧縮',
         'Drag to change the width of the code area': 'ドラッグしてコード領域の幅を変更',
         'Drag to change the width': 'ドラッグして幅を変更',
-        'Error in the code.': 'コードにエラーがあります。',
         'The preview shows the last working version.': 'プレビューは最後に正常だった版を表示しています。',
         'The preview shows the last working version': 'プレビューは最後に正常だった版を表示しています',
         'Add xmlns': 'xmlns を追加',
@@ -513,16 +519,27 @@ export default {
             'コード内: <kbd>Tab</kbd> でインデント、<kbd>Shift</kbd>+<kbd>Tab</kbd> でインデント解除、タグの中をクリックするとキャンバスでその図形が選択されます。',
     },
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1> は SVG 要素ではありません - つづりを確認してください'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1 は SVG 属性ではありません - つづりを確認してください'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2" は長さではありません - 10 や 10px のような数値を書いてください'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2" は負の値です - 0 以上を使ってください'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2" は数値ではありません'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2" は色ではありません - 例えば #1a73e8、red、none と書いてください'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '「$1」は数値ではありません - points には x,y の組を入れます'],
+        ['^"(.*)" is no path command - the path stops here$', '「$1」はパスコマンドではありません - パスはここで止まります'],
+        ['^(\\S) needs 1 number - the path stops here$', '$1 には 1 つの数値が必要です - パスはここで止まります'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', '$1 には $2 個の数値が必要です - パスはここで止まります'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', '$1 のフラグは 0 または 1 です - パスはここで止まります'],
+        ['^"(.*)" is no number - the path stops here$', '「$1」は数値ではありません - パスはここで止まります'],
+        ['^No element has the id "(.*)" - check the name after #$', 'id が「$1」の要素はありません - # の後の名前を確認してください'],
         // Canvas hint with the grid
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}${n} 間隔のグリッドに吸着します。`],
         ['^(.*?) ?Snap: ([\\d.]+)\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}スナップ: ${n}。`],
 
         // Code
         ['^(\\d+) lines · (.+)$', '$1 行 · $2'],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `${l} 行 ${c} 列:`],
-        ['^Line (\\d+):$', (m, l) => `${l} 行目:`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `${l} 行 ${c} 列: ${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `${l} 行目: ${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$', 'ファイルを圧縮しました: $1 → $2 バイト'],
 
         // Properties

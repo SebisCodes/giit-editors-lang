@@ -6,6 +6,7 @@
    Simplified Chinese text. */
 
 import { formatTime, formatSize } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* "123 bytes" -> "123 字节" (KB and MB stay as they are) */
 
@@ -15,6 +16,7 @@ import { formatTime, formatSize } from './format.js';
 
 export default {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': '显示或隐藏侧边栏',
         'Examples': '示例',
         'Template': '模板',
@@ -327,7 +329,6 @@ export default {
         'Replace': '替换',
 
         /* ---------- Problems (xml.js) ---------- */
-        'The document is empty - an XML document needs one root element': '文档是空的，XML 文档需要一个根元素',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written':
             'DTD 未加载：编辑器从不读取外部 DTD 或实体，实体引用保持原样',
         'Entities of the DTD are not expanded: references to them stay as written': 'DTD 中的实体不会展开：对它们的引用保持原样',
@@ -378,6 +379,7 @@ export default {
     },
 
     patterns: [
+        ...XML_CHECK.patterns,
         /* ---------- Status lines ---------- */
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', '元素嵌套超过 $1 层 - 编辑器最多读取 $2 层'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$', (m, l, kb, e) => `${l} 行 · ${kb}${e ? ` · ${e} 个元素` : ''}`],
@@ -394,16 +396,10 @@ export default {
         ['^ZIP downloaded with (\\d+) files$', '已下载含 $1 个文件的 ZIP'],
 
         /* Problems above the code */
-        ['^(\\d+) (?:error|errors)$', '$1 个错误'],
-        ['^· (\\d+) (?:note|notes)$', '· $1 条提示'],
-        ['^(\\d+) (?:note|notes)$', '$1 条提示'],
         ['^Line (\\d+):(\\d+)$', '第 $1 行，第 $2 列'],
-        ['^Not well-formed: (.*)$', '格式不正确：$1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$', '命名空间前缀“$1”未声明，请添加 $2'],
         ['^The id "(.*)" is used twice$', 'id“$1”用了两次'],
 
         /* ---------- Tree ---------- */
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$', '“$1”不是有效的 XML 名称，名称须以字母或 _ 开头，且不含空格'],
         ['^The element already has an attribute "(.+)"$', '该元素已有属性“$1”'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', '已删除属性“$1”，“撤销”可恢复'],
         ['^<(.+)> removed - "Undo" brings it back$', '已删除 <$1>，“撤销”可恢复'],

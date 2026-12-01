@@ -461,7 +461,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', '$1 个错误'],
         ['^· (\\d+) (?:warning|warnings)$', '· $1 个警告'],
         ['^(\\d+) (?:warning|warnings)$', '$1 个警告'],
-        ['^Line (\\d+), column (\\d+)$', '第 $1 行，第 $2 列'],
 
         /* ---------- Pictures tab ---------- */
         ['^(\\d+) (?:file|files) · (.+)$', '$1 个文件 · $2'],

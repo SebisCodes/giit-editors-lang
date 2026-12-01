@@ -287,7 +287,7 @@ const dict = {
         'Position': 'Posizione',
         'Below the code': 'Sotto il codice',
         'Above the code': 'Sopra il codice',
-        /* the frame "Line"; "Line 3" above the code is made from the same word (pattern below) */
+        /* the frame "Line" of the Design tab */
         'Line': 'Linea',
         'Filled': 'Piena',
         'Frame and caption color': 'Colore di cornice e didascalia',
@@ -519,6 +519,8 @@ const dict = {
         'Round eyes are read by phone cameras, but some scanner apps and devices only find square ones - for codes many people scan, square or rounded eyes are safer':
             'Gli occhi rotondi vengono letti dalle fotocamere dei telefoni, ma alcune app e alcuni lettori trovano solo quelli quadrati - per codici che scansionano molte persone, occhi quadrati o arrotondati sono più sicuri',
         'The code has no content yet': 'Il codice non ha ancora un contenuto',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'Questa riga non è nel formato «key: value», quindi le righe di design sopra «---» vengono lette come contenuto - scrivila come key: value oppure metti # davanti per un commento',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'Sembra un link, ma contiene uno spazio, quindi viene letto come testo - in un indirizzo scrivi lo spazio come %20',
         'The address contains spaces - encode them as %20': 'L\'indirizzo contiene spazi - scrivili come %20',
         'The address has no https:// - some scanners show it as text instead of opening it': 'L\'indirizzo non ha https:// - alcuni lettori lo mostrano come testo invece di aprirlo',
         'The address uses http:// - the browser may warn that the page is not secure; use https:// if the site has it':
@@ -625,6 +627,10 @@ const dict = {
     patterns: [
         /* ---------- Problems with values ---------- */
         ['^Unknown key "(.+)" - it is kept, but has no effect$', 'Chiave sconosciuta «$1» - resta, ma non ha effetto'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', 'Chiave sconosciuta «$1» - non ha effetto; intendevi «$2»?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '«$1» sembra una riga di design, ma non segue nessuna riga «---» - tutto il testo è il contenuto; aggiungi una riga «---» sotto le righe di design'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'L’inizio «$1» non è una data - scrivilo come YYYYMMDD o YYYYMMDDTHHMMSS'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'La fine «$1» non è una data - scrivila come YYYYMMDD o YYYYMMDDTHHMMSS'],
         ['^"(.+)" is set twice - the last line counts$', '«$1» è impostato due volte - vale l\'ultima riga'],
         ['^"([A-Za-z][A-Za-z0-9-]*): (.*)" is not valid \\((.*)\\) - the default is used$', (m, k, v, h) => `«${k}: ${v}» non è valido (${translateHint(h)}) - si usa il valore predefinito`],
         ['^Contrast ([\\d.]+):1 between (\\S+) and the background is too low - scanners need at least 3:1, better 4\\.5:1 or more$',
@@ -650,8 +656,6 @@ const dict = {
         ['^Line (\\d+) has more than (\\d+) characters$', 'La riga $1 ha più di $2 caratteri'],
         ['^The Swiss QR bill has (\\d+) characters, at most 997 are allowed$', 'La QR-fattura ha $1 caratteri, ne sono ammessi al massimo 997'],
 
-        /* ---------- Problems above the code: "Line" + number ---------- */
-        ['^Linea (\\d+)$', 'Riga $1'],
 
         /* ---------- Content tab: the size line ---------- */
         ['^(\\d+) bytes? · version (\\d+) \\((\\d+) × (\\d+) modules\\)$', (m, b, v, w, h) => `${b} byte · versione ${v} (${w} × ${h} moduli)`],

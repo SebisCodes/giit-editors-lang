@@ -29,6 +29,8 @@ const translateFound = s => (s === 'the end of the text' ? 'la fine del testo' :
 
 const dict = {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "Qui manca un valore",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Mostra o nascondi il pannello laterale',
         'Examples': 'Esempi',
@@ -417,7 +419,6 @@ const dict = {
         'A string continued on the next line with \\ is JSON5, not plain JSON': 'Una stringa continuata sulla riga successiva con \\ è JSON5, non JSON puro',
         'This comment /* is never closed with */': 'Questo commento /* non viene mai chiuso con */',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u richiede quattro cifre esadecimali, ad es. \\u00e9',
-        'A line break inside a string must be written as \\n': 'Un a capo dentro una stringa va scritto come \\n',
         'A tab inside a string must be written as \\t': 'Una tabulazione dentro una stringa va scritta come \\t',
         'A control character inside a string must be written as \\u0000 … \\u001f': 'Un carattere di controllo dentro una stringa va scritto come \\u0000 … \\u001f',
         'A value is missing': 'Manca un valore',
@@ -469,6 +470,13 @@ const dict = {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "Questa stringa non viene chiusa prima della fine della riga - aggiungi il $1 di chiusura (un a capo in una stringa si scrive \\n)"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON scrive $1 in minuscolo - cambia «$2» in «$1»"],
+        ["^\"(.*)\" is not a JSON value - write null$", "«$1» non è un valore JSON - scrivi null"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "Manca un «$1» prima di questo «$2» - il «$3» alla riga $4 non viene mai chiuso"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "Questo «$1» non ha un «$2» di apertura - rimuovilo"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "Dopo la chiave «$1» mancano un «:» e un valore"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$', (m, l, kb, jl, d) => `${l} ${getPlural(l, 'riga', 'righe')} · ${kb}${jl ? ' · JSON Lines' : ''}${d === ' · JSON with comments' ? ' · JSON con commenti' : d || ''}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} byte`],
@@ -489,11 +497,9 @@ const dict = {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'nota', 'note')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'problema di schema', 'problemi di schema')} · ${j} ${getPlural(j, 'nota', 'note')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'nota', 'note')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Riga $1, colonna $2'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$', 'La chiave «$1» compare due volte in questo oggetto - la maggior parte dei programmi tiene solo l\'ultima'],
         ['^This string is never closed - a (.) is missing$', 'Questa stringa non viene mai chiusa - manca un $1'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Escape sconosciuto $1 in una stringa - scrivi \\\\ per una barra rovesciata'],
-        ['^The text ends here - a value and a (.) are missing$', 'Il testo termina qui - mancano un valore e $1'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$', 'Inatteso: «$1» - una stringa ha bisogno di virgolette; gli altri valori sono numeri, true, false o null'],
         ['^A value is expected here - found (.*)$', (m, f) => `Qui è atteso un valore - trovato: ${translateFound(f)}`],
         ['^This (.) is never closed - a (.) is missing$', 'Il carattere $1 non viene mai chiuso - manca $2'],

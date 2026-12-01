@@ -329,8 +329,10 @@ export default {
         'Values that start or end with spaces lose them (and leading spaces change the indentation).': '以空格开头或结尾的值会丢失这些空格（开头的空格还会改变缩进）。',
 
         /* ---------- Problems in the code ---------- */
-        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name': '缩进中有制表符，SHLS 只计算空格，因此此行会被读作节名',
-        'SHLS readers ignore this line - its indentation does not fit the key block': 'SHLS 读取器会忽略此行，其缩进与键块不符',
+        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name; indent it with spaces': '缩进中有制表符，SHLS 只计算空格，因此此行会被读作节名；请用空格缩进',
+        'A tab in the indentation - SHLS counts spaces only, so the tab is passed over; indent with spaces': '缩进中有制表符，SHLS 只计算空格，因此该制表符会被跳过；请用空格缩进',
+        'The first line is read as a section name, as SHLS strips the text - remove its indentation': 'SHLS 会去掉文本开头的空白，因此第一行会被读作节名，请去掉它的缩进',
+        'SHLS readers ignore this line - its indentation differs from the values of its record; indent it like them': 'SHLS 读取器会忽略此行：它的缩进与所在记录的值不同；请与这些值对齐',
 
         /* Short words of the interface that other packs keep in English */
         'Code': '代码',
@@ -398,14 +400,14 @@ export default {
         ['^(\\d+) (?:error|errors)$', '$1 个错误'],
         ['^(\\d+) (?:note|notes)$', '$1 条提示'],
         ['^· (\\d+) (?:note|notes)$', '· $1 条提示'],
-        ['^Line (\\d+)$', '第 $1 行'],
-        ['^Indented by (\\d+) (?:space|spaces) - not a whole level \\((\\d+) (?:space|spaces) per level\\)$', '缩进了 $1 个空格，不是整级（每级 $2 个空格）'],
+        ['^Indented by (\\d+) (?:space|spaces) - not a whole level of (\\d+) spaces; indent by a multiple of (\\d+)$', '缩进了 $1 个空格，不是 $2 个空格的整级；请缩进 $3 的倍数个空格'],
         ['^Indented (\\d+) levels deeper than the line above - one level at a time$', '比上一行深了 $1 级缩进，每次只能深一级'],
         ['^"(.+)" has no key block yet - these lines are read as its keys \\(the key block follows the section name directly\\)$', '“$1”还没有键块，这些行被读作它的键（键块紧跟在节名之后）'],
         ['^The key "(.+)" is twice in the key block - only one of them keeps its values\\. Is the blank line between the key block and the records missing\\?$', '键“$1”在键块中出现了两次，只有一个能保留其值。键块与记录之间是否缺少空行？'],
         ['^"(.+)" looks like a value but stands in the key block - records follow the key block after exactly one blank line$', '“$1”看起来像值，却在键块中；键块后应恰好空一行，再开始写记录'],
         ['^(\\d+) blank lines after the key block of "(.+)" - exactly one belongs there$', '“$2”的键块后有 $1 个空行，那里应恰好有一个'],
-        ['^This record of "(.+)" has (\\d+) of (\\d+) values - its last keys are missing in the data$', '“$1”的这条记录有 $2 个值（应为 $3 个），最后几个键缺少对应数据'],
+        ['^This record of "(.+)" has (\\d+) of (\\d+) values - add the values of its last keys \\(- for an empty one\\)$', '“$1”的这条记录有 $2 个值（应为 $3 个），请补上最后几个键的值（空值写 -）'],
+        ['^The section "(.+)" has no key block - put its keys on the lines below it, indented, or indent this line if it is a value$', '节“$1”没有键块：请在下面几行缩进写出它的键；如果这一行是值，请将它缩进'],
         ['^No blank line before this record of "(.+)" while the others have one - the record above may have more values than the key block \\((\\d+)\\)$', '“$1”的这条记录前没有空行，而其他记录都有，上方记录的值可能多于键块中的键（$2 个）'],
         ['^A blank line inside a record of "(.+)" - the record may have fewer values than the key block \\((\\d+)\\)$', '“$1”的一条记录中有空行，该记录的值可能少于键块中的键（$2 个）'],
 

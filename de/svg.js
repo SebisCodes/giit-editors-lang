@@ -3,6 +3,7 @@
    the color picker and the messages. What all editors share is in
    common.js; how the dictionaries are used is described in i18n.js.
    Names of drawings and elements are kept as they are and shown in «…». */
+import XML_CHECK from './xmlcheck.js';
 
 /* Names of the element types (LABELS in app.js). */
 const LABEL = {
@@ -67,6 +68,12 @@ const translateDrawings = n => (n === '1' ? 'Zeichnung' : 'Zeichnungen');
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'viewBox braucht vier Zahlen: min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'viewBox hat eine negative Breite oder Höhe - die Zeichnung wird nicht angezeigt',
+        'points needs pairs of numbers - one number is left over': 'points braucht Zahlenpaare - eine Zahl bleibt übrig',
+        'The path data must start with M or m': 'Die Pfaddaten müssen mit M oder m beginnen',
         'Show or hide the side panel': 'Seitenleiste ein- oder ausblenden',
         'Examples': 'Beispiele',
         'Template': 'Vorlage',
@@ -138,7 +145,6 @@ export default {
         'Shrink': 'Verkleinern',
         'Drag to change the width of the code area': 'Ziehen, um die Breite des Codebereichs zu ändern',
         'Drag to change the width': 'Ziehen, um die Breite zu ändern',
-        'Error in the code.': 'Fehler im Code.',
         'The preview shows the last working version.': 'Die Vorschau zeigt die letzte funktionierende Fassung.',
         'The preview shows the last working version': 'Die Vorschau zeigt die letzte funktionierende Fassung',
         'Add xmlns': 'xmlns ergänzen',
@@ -509,16 +515,27 @@ export default {
     },
 
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1> ist kein SVG-Element - prüfe die Schreibweise'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1 ist kein SVG-Attribut - prüfe die Schreibweise'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2" ist keine Länge - schreibe eine Zahl, z. B. 10 oder 10px'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2" ist negativ - verwende 0 oder mehr'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2" ist keine Zahl'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2" ist keine Farbe - schreibe z. B. #1a73e8, red oder none'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '«$1» ist keine Zahl - points enthält x,y-Paare'],
+        ['^"(.*)" is no path command - the path stops here$', '«$1» ist kein Pfadbefehl - der Pfad endet hier'],
+        ['^(\\S) needs 1 number - the path stops here$', '$1 braucht 1 Zahl - der Pfad endet hier'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', '$1 braucht $2 Zahlen - der Pfad endet hier'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', 'Die Flags von $1 sind 0 oder 1 - der Pfad endet hier'],
+        ['^"(.*)" is no number - the path stops here$', '«$1» ist keine Zahl - der Pfad endet hier'],
+        ['^No element has the id "(.*)" - check the name after #$', 'Kein Element hat die id «$1» - prüfe den Namen nach #'],
         // Canvas hint with the grid
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}Rastet am Raster (${n}) ein.`],
         ['^(.*?) ?Snap: ([\\d.]+)\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}Einrasten: ${n}.`],
 
         // Code
         ['^(\\d+) lines · (.+)$', (m, n, s) => `${n} ${n === '1' ? 'Zeile' : 'Zeilen'} · ${s}`],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `Zeile ${l}, Spalte ${c}:`],
-        ['^Line (\\d+):$', (m, l) => `Zeile ${l}:`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `Zeile ${l}, Spalte ${c}: ${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `Zeile ${l}: ${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$', 'Datei verkleinert: $1 → $2 Bytes'],
 
         // Properties

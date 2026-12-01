@@ -29,6 +29,8 @@ const translateFound = s => (s === 'the end of the text' ? 'テキストの終�
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "ここに値がありません",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'サイドパネルを表示または非表示',
         'Examples': 'サンプル',
@@ -400,7 +402,6 @@ export default {
         'A string continued on the next line with \\ is JSON5, not plain JSON': '\\ で次の行に続く文字列は JSON5 の書き方で、標準の JSON ではありません',
         'This comment /* is never closed with */': 'このコメント /* が */ で閉じられていません',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u には 16 進数 4 桁が必要です (例: \\u00e9)',
-        'A line break inside a string must be written as \\n': '文字列内の改行は \\n と書く必要があります',
         'A tab inside a string must be written as \\t': '文字列内のタブは \\t と書く必要があります',
         'A control character inside a string must be written as \\u0000 … \\u001f': '文字列内の制御文字は \\u0000 … \\u001f と書く必要があります',
         'A value is missing': '値がありません',
@@ -456,6 +457,13 @@ export default {
             '引用符と括弧は選択範囲を自動で囲みます。<code>{</code> や <code>[</code> の後の Enter で次の行がインデントされます。',
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "この文字列は行末までに閉じられていません。閉じる $1 を追加してください (文字列内の改行は \\n と書きます)"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON では $1 は小文字で書きます。「$2」を「$1」に変えてください"],
+        ["^\"(.*)\" is not a JSON value - write null$", "「$1」は JSON の値ではありません。null と書いてください"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "この「$2」の前に「$1」がありません。$4 行目の「$3」が閉じられていません"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "この「$1」に対応する「$2」がありません。削除してください"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "キー「$1」の後に \":\" と値がありません"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$', (m, l, kb, jl, d) => `${l} 行 · ${kb}${jl ? ' · JSON Lines' : ''}${d === ' · JSON with comments' ? ' · コメント付き JSON' : d || ''}`],
         ['^([\\d,]+) bytes$', (m, b) => `${b} バイト`],
@@ -476,11 +484,9 @@ export default {
         ['^· (\\d+) (?:note|notes)$', '· $1 件の注意'],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', '· $1 件のスキーマの問題 · $2 件の注意'],
         ['^(\\d+) (?:note|notes)$', '$1 件の注意'],
-        ['^Line (\\d+), column (\\d+)$', '$1 行 $2 列'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$', 'キー「$1」がこのオブジェクトに 2 回あります。多くのプログラムは最後のものだけを残します'],
         ['^This string is never closed - a (.) is missing$', 'この文字列が閉じられていません。$1 が足りません'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', '文字列内に不明なエスケープ $1 があります。バックスラッシュは \\\\ と書いてください'],
-        ['^The text ends here - a value and a (.) are missing$', 'テキストがここで終わっています。値と $1 が足りません'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$', '予期しない「$1」です。文字列には引用符が必要です。ほかの値は数値、true、false、null です'],
         ['^A value is expected here - found (.*)$', (m, f) => `ここには値が必要です。見つかったもの: ${translateFound(f)}`],
         ['^This (.) is never closed - a (.) is missing$', 'この $1 が閉じられていません。$2 が足りません'],

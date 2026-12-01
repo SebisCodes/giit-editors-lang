@@ -340,6 +340,8 @@ export default {
         'Format': '格式',
         'Name': '名称',
         'OK': '确定',
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        "The comment <!-- is never closed - add -->": "注释 <!-- 没有闭合，请添加 -->",
     },
 
     html: {
@@ -388,6 +390,23 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        ["^The tag <(\\S+) is not ended with > before the next < - add >$", "标签 <$1 在下一个 < 之前没有用 > 结束，请添加 >"],
+        ["^The quote of (\\S+)=([\"\\'])… is never closed - add ([\"\\']) after the value$", "$1=$2… 的引号没有闭合，请在值后添加 $3"],
+        ["^Text right after the closing quote of (\\S+) - add a space before the next attribute or remove a quote$", "$1 的结束引号后紧跟着文本，请在下一个属性前添加空格，或删除一个引号"],
+        ["^The tag <(\\S+) is never closed with >$", "标签 <$1 没有用 > 闭合"],
+        ["^The attribute (\\S+) is given twice in <(\\S+)> - the browser uses the first one$", "属性 $1 在 <$2> 中出现了两次，浏览器使用第一个"],
+        ["^<(\\S+)\\/> - in HTML only void elements \\(like <br>\\) close themselves; add <\\/(\\S+)>$", "<$1/>：HTML 中只有空元素（如 <br>）能自闭合，请添加 </$2>"],
+        ["^<(\\S+)> is never closed - add <\\/(\\S+)>$", "<$1> 没有闭合，请添加 </$2>"],
+        ["^<\\/(\\S+)> - <(\\S+)> has no end tag$", "</$1>：<$2> 没有结束标签"],
+        ["^<\\/(\\S+)> without an opening <(\\S+)>$", "</$1> 没有对应的开始标签 <$2>"],
+        ["^<(\\S+)> is not closed before <\\/(\\S+)> - add <\\/(\\S+)> first$", "<$1> 在 </$2> 之前没有闭合，请先添加 </$3>"],
+        ["^The (link|picture) (.+) is never closed - add \\) after the address$", (m, what, code) => `${what === 'link' ? '链接' : '图片'} ${code} 没有闭合，请在地址后添加 )`],
+        ["^This (link|picture) is shown as text - write the address without spaces \\(a space as %20\\) or in <…>$", (m, what) => `此${what === 'link' ? '链接' : '图片'}显示为文本，请写不含空格的地址（空格写作 %20），或把地址写在 <…> 中`],
+        ["^The reference \\[(.+)\\] has no definition - add a line \\[(.+)\\]: address$", "引用 [$1] 没有定义，请添加一行 [$2]: 地址"],
+        ["^This (\\$\\$?) starts math that is never closed - add (\\$\\$?) after the formula \\(or write \\\\\\$ for a dollar sign\\)$", (m, marker) => `此 ${marker} 开始的公式没有闭合，请在公式后添加 ${marker}（美元符号请写作 \\$）`],
+        ["^Add a space after (#+) to make this line a heading$", "请在 $1 后添加空格，使此行成为标题"],
+        ["^The separator line has (\\d+) (?:cell|cells), the header has (\\d+) - the table is shown as text; write one --- per column$", "分隔行有 $1 个单元格，表头有 $2 个，表格因此显示为文本；请每列写一个 ---"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) lines · ([\\d.]+ K?B) · (\\d+) (?:word|words)$', '$1 行 · $2 · $3 词'],
         ['^\\.md and (\\d+) (?:picture|pictures)$', '.md 和 $1 张图片'],
@@ -398,7 +417,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', '$1 个错误'],
         ['^· (\\d+) (?:note|notes)$', '· $1 条提示'],
         ['^(\\d+) (?:note|notes)$', '$1 条提示'],
-        ['^Line (\\d+)$', '第 $1 行'],
         ['^The preview failed: (.*)$', '预览失败：$1'],
         ['^The preview stopped at an unexpected problem: (.*)$', '预览因意外问题而停止：$1'],
         ['^Picture "(.+)" not found - drag the picture into the editor \\(or add it in the Pictures tab\\)$', '找不到图片“$1”，请将图片拖入编辑器（或在“图片”标签页中添加）'],

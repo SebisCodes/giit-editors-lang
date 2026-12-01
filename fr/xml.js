@@ -6,6 +6,7 @@
    French text. */
 
 import { formatTime, getPlural } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* French: 0 and 1 take the singular */
 
@@ -28,6 +29,7 @@ const formatSize = s => s.replace(/ bytes$/, ' octets').replace(/ B$/, ' o').rep
 
 export default {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': 'Afficher ou masquer le panneau latéral',
         'Examples': 'Exemples',
         'Template': 'Modèle',
@@ -340,7 +342,6 @@ export default {
         'Replace': 'Remplacer',
 
         /* ---------- Problems (xml.js) ---------- */
-        'The document is empty - an XML document needs one root element': 'Le document est vide - un document XML a besoin d’un élément racine',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written':
             'La DTD n’est pas chargée : l’éditeur ne lit jamais de DTD ni d’entités externes, les références d’entités restent telles qu’écrites',
         'Entities of the DTD are not expanded: references to them stay as written': 'Les entités de la DTD ne sont pas développées : leurs références restent telles qu’écrites',
@@ -389,6 +390,7 @@ export default {
     },
 
     patterns: [
+        ...XML_CHECK.patterns,
         /* ---------- Status lines ---------- */
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', 'Les éléments sont imbriqués sur plus de $1 niveaux - l’éditeur en lit au plus $2'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$', (m, l, kb, e) => `${l} ${getPlural(l, 'ligne', 'lignes')} · ${formatSize(kb)}${e ? ` · ${e} ${getPlural(e, 'élément', 'éléments')}` : ''}`],
@@ -405,16 +407,10 @@ export default {
         ['^ZIP downloaded with (\\d+) files$', 'ZIP de $1 fichiers téléchargé'],
 
         /* Problems above the code */
-        ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'erreur', 'erreurs')}`],
-        ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'remarque', 'remarques')}`],
-        ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'remarque', 'remarques')}`],
         ['^Line (\\d+):(\\d+)$', 'Ligne $1:$2'],
-        ['^Not well-formed: (.*)$', 'Pas bien formé : $1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$', 'Le préfixe d’espace de noms « $1 » n’est pas déclaré - ajoutez $2'],
         ['^The id "(.*)" is used twice$', 'L’id « $1 » est utilisé deux fois'],
 
         /* ---------- Tree ---------- */
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$', '« $1 » n’est pas un nom XML valide - les noms commencent par une lettre ou _ et ne contiennent pas d’espaces'],
         ['^The element already has an attribute "(.+)"$', 'L’élément a déjà un attribut « $1 »'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', 'Attribut « $1 » supprimé - « Annuler » le rétablit'],
         ['^<(.+)> removed - "Undo" brings it back$', '<$1> supprimé - « Annuler » le rétablit'],

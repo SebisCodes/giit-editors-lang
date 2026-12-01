@@ -4,6 +4,7 @@
    Names of drawings and elements are kept as they are and shown in “…”. */
 
 import { formatTime, formatThousands } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* "1,234" -> "1.234" (Turkish thousands separator) */
 
@@ -84,6 +85,12 @@ const CODE_ERROR = {
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'viewBox dört sayı gerektirir: min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'viewBox genişliği veya yüksekliği negatif - çizim gösterilmiyor',
+        'points needs pairs of numbers - one number is left over': 'points sayı çiftleri gerektirir - bir sayı artıyor',
+        'The path data must start with M or m': 'Yol verileri M veya m ile başlamalı',
         'Show or hide the side panel': 'Yan paneli göster veya gizle',
         'Examples': 'Örnekler',
         'Template': 'Şablon',
@@ -195,7 +202,6 @@ export default {
         'Shrink': 'Küçült',
         'Drag to change the width of the code area': 'Kod alanının genişliğini değiştirmek için sürükleyin',
         'Drag to change the width': 'Genişliği değiştirmek için sürükleyin',
-        'Error in the code.': 'Kodda hata.',
         'The preview shows the last working version.': 'Önizleme son çalışan sürümü gösteriyor.',
         'The preview shows the last working version': 'Önizleme son çalışan sürümü gösteriyor',
         'Add xmlns': 'xmlns ekle',
@@ -527,13 +533,24 @@ export default {
             'Kodda: <kbd>Tab</kbd> girintiler, <kbd>Shift</kbd>+<kbd>Tab</kbd> girintiyi azaltır, bir etiketin içine tıklamak o şekli tuvalde seçer.',
     },
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1> bir SVG öğesi değil - yazımını kontrol edin'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1 bir SVG özniteliği değil - yazımını kontrol edin'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2" bir uzunluk değil - örneğin 10 veya 10px gibi bir sayı yazın'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2" negatif - 0 veya daha büyük bir sayı kullanın'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2" bir sayı değil'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2" bir renk değil - örneğin #1a73e8, red veya none yazın'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '“$1” bir sayı değil - points, x,y çiftleri içerir'],
+        ['^"(.*)" is no path command - the path stops here$', '“$1” bir yol komutu değil - yol burada duruyor'],
+        ['^(\\S) needs 1 number - the path stops here$', '$1 için 1 sayı gerekir - yol burada duruyor'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', '$1 için $2 sayı gerekir - yol burada duruyor'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', '$1 işaretleri 0 veya 1 olur - yol burada duruyor'],
+        ['^"(.*)" is no number - the path stops here$', '“$1” bir sayı değil - yol burada duruyor'],
+        ['^No element has the id "(.*)" - check the name after #$', 'Hiçbir öğenin id değeri “$1” değil - # sonrasındaki adı kontrol edin'],
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}${n} ızgarasına yaslanır.`],
         ['^(.*?) ?Snap: ([\\d.]+)\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}Yaslama: ${n}.`],
         ['^(\\d+) lines · (.+)$', (m, n, s) => `${n} satır · ${s}`],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `Satır ${l}, sütun ${c}:`],
-        ['^Line (\\d+):$', (m, l) => `Satır ${l}:`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `Satır ${l}, sütun ${c}: ${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `Satır ${l}: ${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$', 'Dosya küçültüldü: $1 → $2 bayt'],
         ['^(Fill|Outline) color · (whole drawing|(?:Drawing|Rectangle|Circle|Ellipse|Line|Polyline|Polygon|Path|Text|Group|Image|Reused element|Nested SVG|Link|Embedded content|Definitions|Linear gradient|Radial gradient|Gradient stop|Clip path|Mask|Pattern|Symbol|Style sheet|Title|Description|Filter|Marker|Switch|Metadata|Script|[a-z][\\w:.-]*))( #.+)?$', (m, w, t, id) => `${w === 'Fill' ? 'Dolgu rengi' : 'Kontur rengi'} · ${t === 'whole drawing' ? 'tüm çizim' : translateLabel(t)}${id || ''}`],
         ['^(.+) \\(inherited\\)$', '$1 (devralınan)'],

@@ -24,6 +24,27 @@ const translateFound = s => (s === 'the end of the text' ? '文本结尾' : s ==
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "此指令（%…）未知或写法有误，大多数文件不需要指令",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "锚点或标签位于“-”或“?”之前，请把它放到后面",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "块状列表或映射不能放在 [ ] 或 { } 里，请在那里改用流式写法",
+        "A key that is a list or mapping becomes text in most programs": "作为键的列表或映射在大多数程序中会变成文本",
+        "The aliases expand to too many values": "别名展开后的值太多",
+        "A \",\" or \":\" is missing between the entries": "条目之间缺少“,”或“:”",
+        "A space is missing after \":\" - write \"key: value\"": "“:”后面缺少空格，请写成“键: 值”",
+        "A space is missing before # - a comment starts after a space": "# 前面缺少空格，注释要在空格之后开始",
+        "A \"-\" is missing at the start of this item": "此项开头缺少“-”",
+        "A space is missing after the anchor or tag": "锚点或标签后面缺少空格",
+        "A \":\" is missing after this key": "此键后面缺少“:”",
+        "The items of a list start in one column - line up this \"-\" with the one above": "列表的各项从同一列开始，请把这个“-”与上面的对齐",
+        "A line with --- is missing after the directives (%…)": "指令（%…）之后缺少一行 ---",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "以“:”结尾的锚点或别名含义不明，请在“:”前加一个空格",
+        "This tag is unknown - its value is read as it is written": "此标签未知，其值按原样读取",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "字符串在这段文字前的引号处结束了，'…' 中的 ' 要写成 ''，\"…\" 中的 \" 要写成 \\\"",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "这一行比上一行缩进更深，而上一行的键已经有值，请与该键对齐",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "这一行没有“:”，映射写成“键: 值”，列表写成“- 值”",
+        'A comma is missing between the entries': '条目之间缺少逗号',
+        'One comma too many - a value is missing here': '多了一个逗号，这里缺少一个值',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': '显示或隐藏侧边栏',
         'Examples': '示例',
@@ -452,6 +473,10 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', '字符串中有未知转义 $1，反斜杠请写作 \\\\'],
+        ['^This (.) is never closed - a (.) is missing$', '此 $1 没有闭合，缺少 $2'],
+        ['^This string is never closed - a (.) is missing$', '此字符串没有闭合，缺少 $1'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', '$1 行 · $2'],
         ['^([\\d,]+) bytes$', '$1 字节'],
@@ -472,7 +497,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', '· $1 条提示'],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', '· $1 个模式问题 · $2 条提示'],
         ['^(\\d+) (?:note|notes)$', '$1 条提示'],
-        ['^Line (\\d+), column (\\d+)$', '第 $1 行，第 $2 列'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', '键“$1”在此映射中出现了两次，大多数程序只保留最后一个'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', '别名 *$1 之前没有锚点 &$2'],
         ['^The YAML parser stopped: (.*)$', 'YAML 解析器已停止：$1'],

@@ -412,7 +412,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} hata`],
         ['^· (\\d+) (?:warning|warnings)$', (m, k) => `· ${k} uyarı`],
         ['^(\\d+) (?:warning|warnings)$', (m, k) => `${k} uyarı`],
-        ['^Line (\\d+), column (\\d+)$', 'Satır $1, sütun $2'],
         ['^(\\d+) (?:file|files) · (.+)$', (m, k, s) => `${k} dosya · ${s}`],
         ['^Choose the file for (.+)$', '$1 için dosyayı seçin'],
         ['^used (\\d+)×$', '$1× kullanıldı'],

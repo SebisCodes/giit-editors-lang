@@ -22,6 +22,26 @@ const translateFound = s => (s === 'the end of the text' ? 'el final del texto' 
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "Esta directiva (%…) es desconocida o está mal escrita: la mayoría de los archivos no necesita ninguna",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "Un ancla o una etiqueta está antes del «-» o del «?»: ponla después",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "Una lista o un mapeo en bloque no puede estar dentro de [ ] o { }: escríbelo allí en estilo flujo",
+        "A key that is a list or mapping becomes text in most programs": "Una clave que es una lista o un mapeo se convierte en texto en la mayoría de los programas",
+        "The aliases expand to too many values": "Los alias se expanden a demasiados valores",
+        "A \",\" or \":\" is missing between the entries": "Falta una «,» o un «:» entre las entradas",
+        "A space is missing after \":\" - write \"key: value\"": "Falta un espacio después de «:»: escribe «clave: valor»",
+        "A space is missing before # - a comment starts after a space": "Falta un espacio antes de #: un comentario empieza después de un espacio",
+        "A \"-\" is missing at the start of this item": "Falta un «-» al principio de este elemento",
+        "A space is missing after the anchor or tag": "Falta un espacio después del ancla o la etiqueta",
+        "A \":\" is missing after this key": "Falta un «:» después de esta clave",
+        "The items of a list start in one column - line up this \"-\" with the one above": "Los elementos de una lista empiezan en la misma columna: alinea este «-» con el de arriba",
+        "A line with --- is missing after the directives (%…)": "Falta una línea con --- después de las directivas (%…)",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "Un ancla o un alias que termina en «:» es ambiguo: pon un espacio antes del «:»",
+        "This tag is unknown - its value is read as it is written": "Esta etiqueta es desconocida: su valor se lee tal como está escrito",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "La cadena termina en la comilla anterior a este texto: escribe una ' dentro de '…' como '' y una \" dentro de \"…\" como \\\"",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "Esta línea tiene más sangría que la de arriba, cuya clave ya tiene un valor: alinéala con esa clave",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "Esta línea no tiene «:»: un mapeo se escribe «clave: valor» y una lista «- valor»",
+        'A comma is missing between the entries': 'Falta una coma entre las entradas',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Mostrar u ocultar el panel lateral',
         'Examples': 'Ejemplos',
@@ -545,6 +565,12 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^The key \"(.*)\" is defined twice - the first one is on line (\\d+)$", "La clave «$1» está definida dos veces: la primera está en la línea $2"],
+        ["^The table \\[(.+)\\] is defined twice - the first one is on line (\\d+)$", "La tabla [$1] está definida dos veces: la primera está en la línea $2"],
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Escape desconocido $1 en una cadena: escribe \\\\ para una barra invertida'],
+        ['^This (.) is never closed - a (.) is missing$', 'Este $1 nunca se cierra: falta un $2'],
+        ['^This string is never closed - a (.) is missing$', 'Esta cadena nunca se cierra: falta un $1'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', (m, l, kb) => `${l} ${getPlural(l, 'línea', 'líneas')} · ${kb}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} bytes`],
@@ -565,7 +591,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'aviso', 'avisos')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'problema de esquema', 'problemas de esquema')} · ${j} ${getPlural(j, 'aviso', 'avisos')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'aviso', 'avisos')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Línea $1, columna $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', 'La clave «$1» aparece dos veces en este mapeo: la mayoría de los programas solo conserva la última'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', 'El alias *$1 no tiene ningún ancla &$2 antes'],
         ['^The YAML parser stopped: (.*)$', 'El analizador YAML se detuvo: $1'],
@@ -676,9 +701,7 @@ export default {
         ["^A value is expected here - found (.+)$", (m, a) => `Aquí se espera un valor; encontrado: ${translateFound(a)}`],
         ["^Unknown escape \\\\(.*) in a string - write \\\\\\\\ for a backslash$", (m, a) => `Escape desconocido \\${a} en una cadena: escribe \\\\ para una barra invertida`],
         ["^\",\" or \"\\}\" is expected here - found (.+)$", (m, a) => `Aquí se espera «,» o «}»; encontrado: ${translateFound(a)}`],
-        ["^The key \"(.*)\" is defined twice$", (m, a) => `La clave «${a}» está definida dos veces`],
         ["^The table \"(.+)\" is already defined by dotted keys - it cannot get a \\[header\\] too$", (m, a) => `La tabla «${a}» ya está definida por claves con puntos: no puede recibir también una [cabecera]`],
-        ["^The table \\[(.+)\\] is defined twice$", (m, a) => `La tabla [${a}] está definida dos veces`],
         ["^The table \"(.+)\" is already defined with a \\[header\\] - write the key in its section$", (m, a) => `La tabla «${a}» ya está definida con una [cabecera]: escribe la clave en su sección`],
         ["^This string is never closed - (\\'\\'\\'|\"\"\") is missing$", (m, a) => `Esta cadena nunca se cierra: falta ${a}`],
         ["^\"(.+)\" is no value - text needs quotes \\(\"…\"\\); other values are numbers, true, false, dates, \\[ \\] or \\{ \\}$", (m, a) => `«${a}» no es un valor: el texto necesita comillas ("…"); los demás valores son números, true, false, fechas, [ ] o { }`],

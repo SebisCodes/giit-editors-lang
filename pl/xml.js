@@ -6,6 +6,7 @@
    Polish text. */
 
 import { formatTime, formatThousands, getPlural } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* Polish plural: getPlural(5, 'strona', 'strony', 'stron') -> 'stron' (1 / 2-4, 22-24 … but not 12-14 / the rest) */
 
@@ -33,6 +34,7 @@ const formatSize = s => {
 
 export default {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': 'Pokaż lub ukryj panel boczny',
         'Examples': 'Przykłady',
         'Template': 'Szablon',
@@ -376,8 +378,6 @@ export default {
         'Replace': 'Zastąp',
 
         /* ---------- Problems (xml.js) ---------- */
-        'The document is empty - an XML document needs one root element':
-            'Dokument jest pusty - dokument XML wymaga jednego elementu głównego',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written':
             'DTD nie jest ładowane: edytor nigdy nie czyta zewnętrznych DTD ani encji, odwołania do encji zostają tak, jak są zapisane',
         'Entities of the DTD are not expanded: references to them stay as written':
@@ -426,6 +426,7 @@ export default {
 
     },
     patterns: [
+        ...XML_CHECK.patterns,
         /* ---------- Status lines ---------- */
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', 'Elementy są zagnieżdżone na więcej niż $1 poziomów - edytor odczytuje najwyżej $2'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$',
@@ -446,18 +447,10 @@ export default {
         ['^ZIP downloaded with (\\d+) files$', (m, k) => `Pobrano ZIP z ${k} ${getPlural(k, 'plikiem', 'plikami', 'plikami')}`],
 
         /* Problems above the code */
-        ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'błąd', 'błędy', 'błędów')}`],
-        ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
-        ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
         ['^Line (\\d+):(\\d+)$', 'Wiersz $1:$2'],
-        ['^Not well-formed: (.*)$', 'Niepoprawny składniowo: $1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$',
-            'Prefiks przestrzeni nazw „$1” nie jest zadeklarowany - dodaj $2'],
         ['^The id "(.*)" is used twice$', 'Id „$1” jest użyte dwukrotnie'],
 
         /* ---------- Tree ---------- */
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$',
-            '„$1” nie jest poprawną nazwą XML - nazwy zaczynają się od litery lub _ i nie zawierają spacji'],
         ['^The element already has an attribute "(.+)"$', 'Element ma już atrybut „$1”'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', 'Usunięto atrybut „$1” - „Cofnij” go przywraca'],
         ['^<(.+)> removed - "Undo" brings it back$', 'Usunięto <$1> - „Cofnij” go przywraca'],

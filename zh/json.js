@@ -24,6 +24,8 @@ const translateFound = s => (s === 'the end of the text' ? '文本结尾' : s ==
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "这里缺少一个值",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': '显示或隐藏侧边栏',
         'Examples': '示例',
@@ -408,7 +410,6 @@ export default {
         'A string continued on the next line with \\ is JSON5, not plain JSON': '用 \\ 续到下一行的字符串属于 JSON5，不是标准 JSON',
         'This comment /* is never closed with */': '此注释 /* 没有用 */ 闭合',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u 需要四位十六进制数字，例如 \\u00e9',
-        'A line break inside a string must be written as \\n': '字符串中的换行必须写作 \\n',
         'A tab inside a string must be written as \\t': '字符串中的制表符必须写作 \\t',
         'A control character inside a string must be written as \\u0000 … \\u001f': '字符串中的控制字符必须写作 \\u0000 … \\u001f',
         'A value is missing': '缺少一个值',
@@ -467,6 +468,13 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "此字符串在行尾之前没有闭合，请补上结尾的 $1（字符串中的换行要写作 \\n）"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON 中 $1 要用小写，请把“$2”改成“$1”"],
+        ["^\"(.*)\" is not a JSON value - write null$", "“$1”不是 JSON 值，请写 null"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "在这个“$2”之前缺少“$1”，第 $4 行的“$3”没有闭合"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "这个“$1”没有对应的“$2”，请删除它"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "键“$1”后面缺少“:”和值"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$', (m, l, kb, jl, d) => `${l} 行 · ${kb}${jl || ''}${d === ' · JSON with comments' ? ' · 带注释的 JSON' : d || ''}`],
         ['^([\\d,]+) bytes$', '$1 字节'],
@@ -487,11 +495,9 @@ export default {
         ['^· (\\d+) (?:note|notes)$', '· $1 条提示'],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', '· $1 个模式问题 · $2 条提示'],
         ['^(\\d+) (?:note|notes)$', '$1 条提示'],
-        ['^Line (\\d+), column (\\d+)$', '第 $1 行，第 $2 列'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$', '键“$1”在此对象中出现了两次，大多数程序只保留最后一个'],
         ['^This string is never closed - a (.) is missing$', '此字符串没有闭合，缺少 $1'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', '字符串中有未知转义 $1，反斜杠请写作 \\\\'],
-        ['^The text ends here - a value and a (.) are missing$', '文本在此结束，缺少一个值和 $1'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$', '意外的“$1”，字符串需要引号；其他值为数字、true、false 或 null'],
         ['^A value is expected here - found (.*)$', (m, f) => `此处需要一个值，但找到：${translateFound(f)}`],
         ['^This (.) is never closed - a (.) is missing$', '此 $1 没有闭合，缺少 $2'],

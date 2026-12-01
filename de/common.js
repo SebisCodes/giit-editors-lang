@@ -1,6 +1,6 @@
 /* German texts that all giit editors share: the links to giit.ch in the bar,
    saving on a server and inside a page (sync.js), the AI status (aistatus.js),
-   the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js). The editor's own texts are in the German
+   the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js), the place of a problem (problem-marks.js). The editor's own texts are in the German
    pack; how they are used is described in i18n.js. The same file serves every
    giit editor. */
 
@@ -106,6 +106,8 @@ export default {
         'AI in this session: nothing received yet - copy the prompt for your AI': 'KI in dieser Sitzung: noch nichts erhalten - kopiere den Prompt für deine KI',
     },
     patterns: [
+        /* The place of a problem in the list above the code (problem-marks.js). */
+        ['^Line (\\d+), column (\\d+)$', 'Zeile $1, Spalte $2'],
         ['^Saved on (.+) at (\\d{1,2}):(\\d{2})\\s?(AM|PM)?$', (x, host, h, m, ap) => `Gespeichert auf ${host} um ${formatHour(h, m, ap)}`],
         ['^Saved on (.+)$', 'Gespeichert auf $1'],
         ['^Not saved on (.+?): no connection, or the server does not allow it \\(CORS\\)$', 'Nicht gespeichert auf $1: keine Verbindung oder der Server erlaubt es nicht (CORS)'],

@@ -528,6 +528,8 @@ export default {
             'Референс кредитора починається з RF і двох контрольних цифр, від 5 до 25 символів',
         'The check digits of the creditor reference do not match': 'Контрольні цифри референсу кредитора не збігаються',
         'The code has no content yet': 'Код ще не має вмісту',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'Цей рядок не відповідає формату «key: value», тому рядки оформлення над «---» читаються як вміст - запишіть його як key: value або поставте # на початку для коментаря',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'Це схоже на посилання, але в ньому є пробіл, тому воно читається як текст - в адресі пишіть пробіл як %20',
         'The address contains spaces - encode them as %20': 'Адреса містить пробіли - закодуйте їх як %20',
         'The address has no https:// - some scanners show it as text instead of opening it':
             'В адресі немає https:// - деякі сканери показують її як текст замість того, щоб відкрити',
@@ -634,7 +636,6 @@ export default {
         ['^(\\d+) (?:line|lines) · (.+)$', (m, l, s) => `${l} ${getPlural(l, 'рядок', 'рядки', 'рядків')} · ${formatSize(s)}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'помилка', 'помилки', 'помилок')}`],
         ['^(· )?(\\d+) (?:note|notes)$', (m, p, k) => `${p || ''}${k} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
-        ['^Line (\\d+)$', 'Рядок $1'],
 
         /* ---------- Check ---------- */
         ['^- repairs about (\\d+) %$', '- відновлює близько $1 %'],
@@ -676,6 +677,10 @@ export default {
         ['^A logo takes away part of the code: error correction Q or H keeps it readable \\(now ([LMQH])\\)$',
             'Логотип забирає частину коду: корекція помилок Q або H зберігає його читабельним (зараз $1)'],
         ['^Unknown key "(.+)" - it is kept, but has no effect$', 'Невідомий ключ «$1» - його збережено, але він ні на що не впливає'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', 'Невідомий ключ «$1» - він ні на що не впливає; ви мали на увазі «$2»?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '«$1» схоже на рядок оформлення, але після нього немає рядка «---» - увесь текст є вмістом; додайте рядок «---» під рядками оформлення'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Початок «$1» не є датою - запишіть його як YYYYMMDD або YYYYMMDDTHHMMSS'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Кінець «$1» не є датою - запишіть його як YYYYMMDD або YYYYMMDDTHHMMSS'],
         ['^"(.+)" is set twice - the last line counts$', '«$1» задано двічі - діє останній рядок'],
         ['^"(.+)" is not valid \\(([^()]+)\\) - the default is used$', (m, v, h) => `Значення «${v}» неправильне (${translateHint(h)}) - використано типове`],
         ['^An IBAN of ([A-Z]{2}) has (\\d+) characters, this one (\\d+)$', (m, c, a, b) => `IBAN країни ${c} має ${a} ${getPlural(a, 'символ', 'символи', 'символів')}, цей - ${b}`],

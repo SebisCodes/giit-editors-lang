@@ -347,6 +347,8 @@ export default {
         'Token': '토큰',
         'Name': '이름',
         'online': '온라인',
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        "The comment <!-- is never closed - add -->": "주석 <!--이 닫히지 않았습니다 - -->를 추가하세요",
     },
     html: {
         '<b>Export</b> also has <b>Open in another editor</b>: it converts the document and opens it as a new document there. Anything the other format cannot hold is listed first.':
@@ -377,6 +379,23 @@ export default {
         '<kbd>Enter</kbd> in a list starts the next item (<code>-</code>, <code>1.</code>, <code>- [ ]</code>, <code>&gt;</code>); on an empty item it ends the list. <code>* _ ` ~ $ [ (</code> close by themselves around a selection.': '목록에서 <kbd>Enter</kbd>를 누르면 다음 항목이 시작되고(<code>-</code>, <code>1.</code>, <code>- [ ]</code>, <code>&gt;</code>), 빈 항목에서 누르면 목록이 끝납니다. <code>* _ ` ~ $ [ (</code>는 선택 영역을 감싸며 자동으로 닫힙니다.',
     },
     patterns: [
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        ["^The tag <(\\S+) is not ended with > before the next < - add >$", "태그 <$1이(가) 다음 < 앞에서 >로 끝나지 않았습니다 - >를 추가하세요"],
+        ["^The quote of (\\S+)=([\"\\'])… is never closed - add ([\"\\']) after the value$", "$1=$2…의 따옴표가 닫히지 않았습니다 - 값 뒤에 $3를 추가하세요"],
+        ["^Text right after the closing quote of (\\S+) - add a space before the next attribute or remove a quote$", "$1의 닫는 따옴표 바로 뒤에 텍스트가 있습니다 - 다음 속성 앞에 공백을 넣거나 따옴표를 하나 지우세요"],
+        ["^The tag <(\\S+) is never closed with >$", "태그 <$1이(가) >로 닫히지 않았습니다"],
+        ["^The attribute (\\S+) is given twice in <(\\S+)> - the browser uses the first one$", "속성 $1이(가) <$2>에 두 번 있습니다 - 브라우저는 첫 번째를 씁니다"],
+        ["^<(\\S+)\\/> - in HTML only void elements \\(like <br>\\) close themselves; add <\\/(\\S+)>$", "<$1/> - HTML에서는 빈 요소(<br> 등)만 스스로 닫힙니다. </$2>를 추가하세요"],
+        ["^<(\\S+)> is never closed - add <\\/(\\S+)>$", "<$1>이(가) 닫히지 않았습니다 - </$2>를 추가하세요"],
+        ["^<\\/(\\S+)> - <(\\S+)> has no end tag$", "</$1> - <$2>에는 끝 태그가 없습니다"],
+        ["^<\\/(\\S+)> without an opening <(\\S+)>$", "여는 <$2> 없는 </$1>"],
+        ["^<(\\S+)> is not closed before <\\/(\\S+)> - add <\\/(\\S+)> first$", "<$1>이(가) </$2> 앞에서 닫히지 않았습니다 - 먼저 </$3>를 추가하세요"],
+        ["^The (link|picture) (.+) is never closed - add \\) after the address$", (m, what, code) => `${what === 'link' ? '링크' : '그림'} ${code}이(가) 닫히지 않았습니다 - 주소 뒤에 )를 추가하세요`],
+        ["^This (link|picture) is shown as text - write the address without spaces \\(a space as %20\\) or in <…>$", (m, what) => `이 ${what === 'link' ? '링크는' : '그림은'} 텍스트로 표시됩니다 - 주소를 공백 없이(공백은 %20) 쓰거나 <…> 안에 쓰세요`],
+        ["^The reference \\[(.+)\\] has no definition - add a line \\[(.+)\\]: address$", "참조 [$1]에 정의가 없습니다 - [$2]: 주소 줄을 추가하세요"],
+        ["^This (\\$\\$?) starts math that is never closed - add (\\$\\$?) after the formula \\(or write \\\\\\$ for a dollar sign\\)$", (m, marker) => `이 ${marker}로 시작한 수식이 닫히지 않았습니다 - 수식 뒤에 ${marker}를 추가하세요(달러 기호는 \\$로 쓰세요)`],
+        ["^Add a space after (#+) to make this line a heading$", "이 줄을 제목으로 만들려면 $1 뒤에 공백을 넣으세요"],
+        ["^The separator line has (\\d+) (?:cell|cells), the header has (\\d+) - the table is shown as text; write one --- per column$", "구분 줄의 셀은 $1개인데 머리글 행은 $2개입니다 - 표가 텍스트로 표시됩니다. 열마다 ---를 하나씩 쓰세요"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) lines · ([\\d.]+ K?B) · (\\d+) (?:word|words)$', '$1줄 · $2 · $3단어'],
         ['^\\.md and (\\d+) (?:picture|pictures)$', '.md와 그림 $1개'],
@@ -387,7 +406,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', '오류 $1개'],
         ['^· (\\d+) (?:note|notes)$', '· 참고 $1개'],
         ['^(\\d+) (?:note|notes)$', '참고 $1개'],
-        ['^Line (\\d+)$', '$1번째 줄'],
         ['^The preview failed: (.*)$', '미리 보기 실패: $1'],
         ['^The preview stopped at an unexpected problem: (.*)$', '미리 보기가 예상하지 못한 문제로 멈췄습니다: $1'],
         ['^Picture "(.+)" not found - drag the picture into the editor \\(or add it in the Pictures tab\\)$', '그림 “$1”을(를) 찾을 수 없습니다 - 그림을 편집기로 끌어다 놓으세요(또는 그림 탭에서 추가하세요)'],

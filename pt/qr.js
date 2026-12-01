@@ -521,6 +521,8 @@ export default {
         'Round eyes are read by phone cameras, but some scanner apps and devices only find square ones - for codes many people scan, square or rounded eyes are safer':
             'As câmeras dos celulares leem olhos redondos, mas alguns apps e leitores só encontram os quadrados - para códigos que muita gente escaneia, olhos quadrados ou arredondados são mais seguros',
         'The code has no content yet': 'O código ainda não tem conteúdo',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'Esta linha não está no formato "key: value", então as linhas de design acima de "---" são lidas como conteúdo - escreva-a como key: value ou ponha # na frente para um comentário',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'Parece um link, mas contém um espaço, então é lido como texto - num endereço, escreva o espaço como %20',
         'The address contains spaces - encode them as %20': 'O endereço contém espaços - codifique-os como %20',
         'The address has no https:// - some scanners show it as text instead of opening it': 'O endereço não tem https:// - alguns leitores o mostram como texto em vez de abri-lo',
         'The address uses http:// - the browser may warn that the page is not secure; use https:// if the site has it': 'O endereço usa http:// - o navegador pode avisar que a página não é segura; use https:// se o site tiver',
@@ -626,7 +628,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'erro', 'erros')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'aviso', 'avisos')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'aviso', 'avisos')}`],
-        ['^Line (\\d+)$', 'Linha $1'],
         ['^(.*) · version (\\d+) · (\\d+) × (\\d+) · error correction ([LMQH])$', (m, t, v, a, b, e) => `${translateType(t)} · versão ${v} · ${a} × ${b} · correção de erros ${e}`],
         ['^(.+) - "Undo" brings the previous content back$', (m, t) => `${translateType(t)} - "Desfazer" traz de volta o conteúdo anterior`],
 
@@ -680,6 +681,10 @@ export default {
         ['^A logo takes away part of the code: error correction Q or H keeps it readable \\(now ([LMQH])\\)$',
             'Um logo tira parte do código: a correção de erros Q ou H o mantém legível (agora $1)'],
         ['^Unknown key "(.+)" - it is kept, but has no effect$', 'Chave desconhecida "$1" - ela é mantida, mas não tem efeito'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', 'Chave desconhecida "$1" - ela não tem efeito; você quis dizer "$2"?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '"$1" parece uma linha de design, mas nenhuma linha "---" vem depois - o texto inteiro é o conteúdo; adicione uma linha "---" abaixo das linhas de design'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'O início "$1" não é uma data - escreva-o como YYYYMMDD ou YYYYMMDDTHHMMSS'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'O fim "$1" não é uma data - escreva-o como YYYYMMDD ou YYYYMMDDTHHMMSS'],
         ['^"(.+)" is set twice - the last line counts$', '"$1" está definida duas vezes - vale a última linha'],
         ['^"(.*)" is not valid \\((.*)\\) - the default is used$', (m, kv, h) => `"${kv}" não é válido (${translateHint(h)}) - o valor padrão é usado`],
         ['^The Swiss QR bill is drawn as its standard requires - (.+) (is|are) not used$', (m, k, v) => `A fatura QR suíça é desenhada como o padrão exige - ${k} ${v === 'is' ? 'não é usado' : 'não são usados'}`],

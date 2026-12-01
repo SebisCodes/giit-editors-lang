@@ -5,6 +5,7 @@
    Names of drawings and elements are kept as they are and shown in «…». */
 
 import { formatTime, getPlural } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* Russian plural: getPlural(5, 'строка', 'строки', 'строк') -> 'строк' (1, 21 … / 2-4, 22-24 … / the rest) */
 
@@ -106,6 +107,12 @@ const CODE_ERROR = {
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'Для viewBox нужны четыре числа: min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'Ширина или высота viewBox отрицательна - рисунок не отображается',
+        'points needs pairs of numbers - one number is left over': 'Для points нужны пары чисел - одно число осталось без пары',
+        'The path data must start with M or m': 'Данные пути должны начинаться с M или m',
         'Show or hide the side panel': 'Показать или скрыть боковую панель',
         'Examples': 'Примеры',
         'Template': 'Шаблон',
@@ -178,7 +185,6 @@ export default {
         'Shrink': 'Сжать',
         'Drag to change the width of the code area': 'Перетащите, чтобы изменить ширину области кода',
         'Drag to change the width': 'Перетащите, чтобы изменить ширину',
-        'Error in the code.': 'Ошибка в коде.',
         'The preview shows the last working version.': 'Предпросмотр показывает последнюю рабочую версию.',
         'The preview shows the last working version': 'Предпросмотр показывает последнюю рабочую версию',
         'Add xmlns': 'Добавить xmlns',
@@ -562,16 +568,27 @@ export default {
             'В коде: <kbd>Tab</kbd> увеличивает отступ, <kbd>Shift</kbd>+<kbd>Tab</kbd> уменьшает, щелчок внутри тега выделяет эту фигуру на холсте.',
     },
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1> не является элементом SVG - проверьте написание'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1 не является атрибутом SVG - проверьте написание'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2" не является длиной - напишите число, например 10 или 10px'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2" отрицательно - используйте 0 или больше'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2" не является числом'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2" не является цветом - напишите, например, #1a73e8, red или none'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '«$1» не является числом - points содержит пары x,y'],
+        ['^"(.*)" is no path command - the path stops here$', '«$1» не является командой пути - путь заканчивается здесь'],
+        ['^(\\S) needs 1 number - the path stops here$', 'Для $1 нужно 1 число - путь заканчивается здесь'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', 'Для $1 нужно чисел: $2 - путь заканчивается здесь'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', 'Флаги $1 могут быть 0 или 1 - путь заканчивается здесь'],
+        ['^"(.*)" is no number - the path stops here$', '«$1» не является числом - путь заканчивается здесь'],
+        ['^No element has the id "(.*)" - check the name after #$', 'Ни у одного элемента нет id «$1» - проверьте имя после #'],
         // Canvas hint with the grid
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$', (m, h, k) => `${h ? (HINT[h] || h) + ' ' : ''}Привязка к сетке (${k}).`],
         ['^(.*?) ?Snap: ([\\d.]+)\\.$', (m, h, k) => `${h ? (HINT[h] || h) + ' ' : ''}Привязка: ${k}.`],
 
         // Code
         ['^(\\d+) lines · (.+)$', (m, k, s) => `${k} ${getPlural(k, 'строка', 'строки', 'строк')} · ${formatSize(s)}`],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `Строка ${l}, столбец ${c}:`],
-        ['^Line (\\d+):$', (m, l) => `Строка ${l}:`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `Строка ${l}, столбец ${c}: ${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `Строка ${l}: ${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$', (m, a, b) => `Файл сжат: ${a} → ${b} ${getPlural(b, 'байт', 'байта', 'байт')}`],
 
         // Properties

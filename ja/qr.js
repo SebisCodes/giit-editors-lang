@@ -270,7 +270,7 @@ export default {
         'Position': '位置',
         'Below the code': 'コードの下',
         'Above the code': 'コードの上',
-        // "Line" is also the start of "Line 5" above the code: see the patterns
+        // the frame "Line" of the Design tab
         'Line': '線',
         'Filled': '塗りつぶし',
         'Frame and caption color': '枠とキャプションの色',
@@ -318,6 +318,8 @@ export default {
         'Round eyes are read by phone cameras, but some scanner apps and devices only find square ones - for codes many people scan, square or rounded eyes are safer':
             '丸い検出パターンはスマートフォンのカメラで読み取れますが、一部のスキャナーアプリや機器は四角い検出パターンしか見つけられません。多くの人が読み取るコードには、四角か角丸の検出パターンが安全です',
         'The code has no content yet': 'コードにはまだ内容がありません',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'この行は「key: value」の形ではないため、「---」より上のデザイン行は内容として読まれます。key: value の形で書くか、コメントなら先頭に # を付けてください',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'リンクのように見えますが、スペースが含まれているためテキストとして読まれます。アドレス内のスペースは %20 と書いてください',
         'The address contains spaces - encode them as %20': 'アドレスに空白が含まれています。%20 にエンコードしてください',
         'The address has no https:// - some scanners show it as text instead of opening it': 'アドレスに https:// がありません。スキャナーによっては開かずにテキストとして表示します',
         'The address uses http:// - the browser may warn that the page is not secure; use https:// if the site has it':
@@ -579,8 +581,6 @@ export default {
         ['^(\\d+) bytes?$', '$1 バイト'],
         ['^(\\d+) (?:error|errors)$', '$1 件のエラー'],
         ['^(· )?(\\d+) (?:note|notes)$', '$1$2 件の注意'],
-        // "Line" is translated as the frame of the Design tab, so "Line 5" arrives as "線 5"
-        ['^(?:Line|線) (\\d+)$', '$1 行目'],
         ['^(.+) - "Undo" brings the previous content back$', (m, t) => `${TYPES[t] || t}。「元に戻す」で前の内容に戻せます`],
 
         /* ---------- Check ---------- */
@@ -603,6 +603,10 @@ export default {
         ['^The logo hides about (\\d+) % of the code, error correction ([LMQH]) repairs at most (\\d+) % - little room is left for dirt and damage; H is safer$', 'ロゴがコードの約 $1 % を隠していて、誤り訂正 $2 で修復できるのは最大 $3 % です。汚れや傷への余裕がほとんどありません。H のほうが安全です'],
         ['^A logo takes away part of the code: error correction Q or H keeps it readable \\(now ([LMQH])\\)$', 'ロゴはコードの一部を覆います: 誤り訂正 Q か H なら読み取れます (現在は $1)'],
         ['^Unknown key "(.+)" - it is kept, but has no effect$', '不明なキー「$1」。残しますが、効果はありません'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', '不明なキー「$1」。効果はありません。「$2」のことですか?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '「$1」はデザイン行のように見えますが、後に「---」の行がありません。テキスト全体が内容になります。デザイン行の下に「---」の行を追加してください'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', '開始「$1」は日付ではありません。YYYYMMDD または YYYYMMDDTHHMMSS の形で書いてください'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', '終了「$1」は日付ではありません。YYYYMMDD または YYYYMMDDTHHMMSS の形で書いてください'],
         ['^"(.+)" is set twice - the last line counts$', '「$1」が 2 回設定されています。最後の行が有効です'],
         ['^"([A-Za-z0-9-]+): (.*)" is not valid \\((.+)\\) - the default is used$', (m, k, v, h) => `「${k}: ${v}」は無効です (${translateHint(h)})。既定値を使います`],
         ['^(\\S+) is a link shortener or redirect service: the code works only as long as that service keeps the link - for printed codes put the real address in the code$',

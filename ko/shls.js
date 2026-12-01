@@ -333,8 +333,10 @@ export default {
         'Values that start or end with spaces lose them (and leading spaces change the indentation).': '공백으로 시작하거나 끝나는 값은 그 공백을 잃습니다(앞 공백은 들여쓰기를 바꿉니다).',
 
         /* ---------- Problems in the code ---------- */
-        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name': '들여쓰기에 탭이 있습니다 - SHLS는 공백만 세므로 이 줄은 섹션 이름으로 읽힙니다',
-        'SHLS readers ignore this line - its indentation does not fit the key block': 'SHLS 파서는 이 줄을 무시합니다 - 들여쓰기가 키 블록에 맞지 않습니다',
+        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name; indent it with spaces': '들여쓰기에 탭이 있습니다 - SHLS는 공백만 세므로 이 줄은 섹션 이름으로 읽힙니다. 공백으로 들여쓰세요',
+        'A tab in the indentation - SHLS counts spaces only, so the tab is passed over; indent with spaces': '들여쓰기에 탭이 있습니다 - SHLS는 공백만 세므로 이 탭은 건너뜁니다. 공백으로 들여쓰세요',
+        'The first line is read as a section name, as SHLS strips the text - remove its indentation': 'SHLS는 텍스트 앞의 공백을 없애므로 첫 줄은 섹션 이름으로 읽힙니다 - 들여쓰기를 지우세요',
+        'SHLS readers ignore this line - its indentation differs from the values of its record; indent it like them': 'SHLS 파서는 이 줄을 무시합니다 - 들여쓰기가 레코드의 값과 다릅니다. 값과 같게 들여쓰세요',
 
         /* Words that German keeps from the English, but Korean does not */
         'Code': '코드',
@@ -390,14 +392,14 @@ export default {
         ['^(\\d+) (?:error|errors)$', '오류 $1개'],
         ['^(\\d+) (?:note|notes)$', '참고 $1개'],
         ['^· (\\d+) (?:note|notes)$', '· 참고 $1개'],
-        ['^Line (\\d+)$', '$1번째 줄'],
-        ['^Indented by (\\d+) (?:space|spaces) - not a whole level \\((\\d+) (?:space|spaces) per level\\)$', '공백 $1칸 들여쓰기 - 한 단계 단위가 아닙니다(단계당 공백 $2칸)'],
+        ['^Indented by (\\d+) (?:space|spaces) - not a whole level of (\\d+) spaces; indent by a multiple of (\\d+)$', '공백 $1칸 들여쓰기 - 공백 $2칸 단위의 단계가 아닙니다. $3의 배수로 들여쓰세요'],
         ['^Indented (\\d+) levels deeper than the line above - one level at a time$', '위 줄보다 $1단계 더 깊이 들여썼습니다 - 한 번에 한 단계씩'],
         ['^"(.+)" has no key block yet - these lines are read as its keys \\(the key block follows the section name directly\\)$', '“$1”에 아직 키 블록이 없습니다 - 이 줄들은 키로 읽힙니다(키 블록은 섹션 이름 바로 뒤에 옵니다)'],
         ['^The key "(.+)" is twice in the key block - only one of them keeps its values\\. Is the blank line between the key block and the records missing\\?$', '키 “$1”이(가) 키 블록에 두 번 있습니다 - 그중 하나만 값을 유지합니다. 키 블록과 레코드 사이의 빈 줄이 빠지지 않았나요?'],
         ['^"(.+)" looks like a value but stands in the key block - records follow the key block after exactly one blank line$', '“$1”은(는) 값처럼 보이지만 키 블록에 있습니다 - 레코드는 키 블록 뒤에 정확히 빈 줄 하나를 두고 옵니다'],
         ['^(\\d+) blank lines after the key block of "(.+)" - exactly one belongs there$', '“$2”의 키 블록 뒤에 빈 줄이 $1개 있습니다 - 정확히 하나여야 합니다'],
-        ['^This record of "(.+)" has (\\d+) of (\\d+) values - its last keys are missing in the data$', '“$1”의 이 레코드는 값이 $3개 중 $2개뿐입니다 - 마지막 키에 해당하는 값이 데이터에 없습니다'],
+        ['^This record of "(.+)" has (\\d+) of (\\d+) values - add the values of its last keys \\(- for an empty one\\)$', '“$1”의 이 레코드는 값이 $3개 중 $2개뿐입니다 - 마지막 키의 값을 추가하세요(빈 값은 -)'],
+        ['^The section "(.+)" has no key block - put its keys on the lines below it, indented, or indent this line if it is a value$', '섹션 “$1”에 키 블록이 없습니다 - 아래 줄에 키를 들여써서 쓰거나, 이 줄이 값이라면 들여쓰세요'],
         ['^No blank line before this record of "(.+)" while the others have one - the record above may have more values than the key block \\((\\d+)\\)$', '다른 레코드와 달리 “$1”의 이 레코드 앞에 빈 줄이 없습니다 - 위 레코드의 값이 키 블록($2)보다 많을 수 있습니다'],
         ['^A blank line inside a record of "(.+)" - the record may have fewer values than the key block \\((\\d+)\\)$', '“$1”의 레코드 안에 빈 줄이 있습니다 - 레코드의 값이 키 블록($2)보다 적을 수 있습니다'],
 

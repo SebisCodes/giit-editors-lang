@@ -464,7 +464,6 @@ const dict = {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'errore', 'errori')}`],
         ['^· (\\d+) (?:warning|warnings)$', (m, k) => `· ${k} ${getPlural(k, 'avviso', 'avvisi')}`],
         ['^(\\d+) (?:warning|warnings)$', (m, k) => `${k} ${getPlural(k, 'avviso', 'avvisi')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Riga $1, colonna $2'],
 
         /* ---------- Pictures tab ---------- */
         ['^(\\d+) (?:file|files) · (.+)$', (m, k, s) => `${k} file · ${s}`],

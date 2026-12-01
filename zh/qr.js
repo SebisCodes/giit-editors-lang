@@ -272,7 +272,7 @@ export default {
         'Position': '位置',
         'Below the code': '二维码下方',
         'Above the code': '二维码上方',
-        // "Line" is also the start of "Line 5" above the code: see the patterns
+        // the frame "Line" of the Design tab
         'Line': '线框',
         'Filled': '填充',
         'Frame and caption color': '边框和说明文字颜色',
@@ -320,6 +320,8 @@ export default {
         'Round eyes are read by phone cameras, but some scanner apps and devices only find square ones - for codes many people scan, square or rounded eyes are safer':
             '手机摄像头能读取圆形码眼，但一些扫描应用和设备只能识别方形码眼。对于很多人会扫描的二维码，方形或圆角码眼更稳妥',
         'The code has no content yet': '二维码还没有内容',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': '这一行不是“key: value”的形式，因此“---”上方的设计行会被读作内容；请写成 key: value，或在前面加 # 作为注释',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': '这看起来像链接，但其中有空格，因此会被读作文本；地址中的空格请写成 %20',
         'The address contains spaces - encode them as %20': '地址中含有空格，请编码为 %20',
         'The address has no https:// - some scanners show it as text instead of opening it': '地址没有 https://，一些扫描器会把它当作文本显示而不打开',
         'The address uses http:// - the browser may warn that the page is not secure; use https:// if the site has it':
@@ -581,8 +583,6 @@ export default {
         ['^(\\d+) bytes?$', '$1 字节'],
         ['^(\\d+) (?:error|errors)$', '$1 个错误'],
         ['^(· )?(\\d+) (?:note|notes)$', '$1$2 条提示'],
-        // "Line" is translated as the frame of the Design tab, so "Line 5" arrives as "线框 5"
-        ['^(?:Line|线框) (\\d+)$', '第 $1 行'],
         ['^(.+) - "Undo" brings the previous content back$', (m, t) => `${TYPES[t] || t}，“撤销”可恢复之前的内容`],
 
         /* ---------- Check ---------- */
@@ -605,6 +605,10 @@ export default {
         ['^The logo hides about (\\d+) % of the code, error correction ([LMQH]) repairs at most (\\d+) % - little room is left for dirt and damage; H is safer$', '徽标遮挡了约 $1 % 的二维码，纠错级别 $2 最多可修复 $3 %，留给污损的余量很少；H 更稳妥'],
         ['^A logo takes away part of the code: error correction Q or H keeps it readable \\(now ([LMQH])\\)$', '徽标会遮挡部分二维码：纠错级别 Q 或 H 可保证其可读（当前为 $1）'],
         ['^Unknown key "(.+)" - it is kept, but has no effect$', '未知的键“$1”，会保留，但不起作用'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', '未知的键“$1”，不起作用；您是指“$2”吗？'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '“$1”看起来像设计行，但后面没有“---”行，整段文本都是内容；请在设计行下方添加一行“---”'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', '开始时间“$1”不是日期；请写成 YYYYMMDD 或 YYYYMMDDTHHMMSS'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', '结束时间“$1”不是日期；请写成 YYYYMMDD 或 YYYYMMDDTHHMMSS'],
         ['^"(.+)" is set twice - the last line counts$', '“$1”设置了两次，以最后一行为准'],
         ['^"([A-Za-z0-9-]+): (.*)" is not valid \\((.+)\\) - the default is used$', (m, k, v, h) => `“${k}: ${v}”无效（${translateHint(h)}），将使用默认值`],
         ['^(\\S+) is a link shortener or redirect service: the code works only as long as that service keeps the link - for printed codes put the real address in the code$',

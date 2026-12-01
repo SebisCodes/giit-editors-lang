@@ -31,6 +31,11 @@ const SEPS = { comma: 'virgule', semicolon: 'point-virgule', tab: 'tabulation', 
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "Ce guillemet n’est jamais fermé - le reste du fichier est lu comme un seul champ ; ajoutez le guillemet de fermeture à la fin du champ",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "Du texte après le guillemet de fermeture d’un champ - un guillemet dans un champ entre guillemets s’écrit deux fois (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "Un guillemet dans un champ qui ne commence pas par un guillemet - mettez le champ entre guillemets et écrivez ce guillemet deux fois (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "Une ligne vide est lue comme une ligne avec un seul champ vide - supprimez-la",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'Afficher ou masquer le panneau latéral',
         'Examples': 'Exemples',
@@ -360,10 +365,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP téléchargé : CSV, TSV, JSON, Markdown, HTML et XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field': 'Ce guillemet n’est jamais fermé - le reste du fichier forme un seul champ',
-        'Text after the closing quote of a field': 'Du texte après le guillemet de fermeture d’un champ',
-        'A quote inside a field that does not start with a quote': 'Un guillemet dans un champ qui ne commence pas par un guillemet',
-        'Empty line': 'Ligne vide',
 
         /* texts that stay the same in German (so they are not in the German pack), but not in French */
         'online': 'en ligne',
@@ -414,7 +415,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', (m, k) => `${formatThousands(k)} ${getPlural(k.replace(/,/g, ''), 'ligne', 'lignes')}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'erreur', 'erreurs')}`],
         ['^([\\d,]+) (?:note|notes)$', (m, k) => `${formatThousands(k)} ${getPlural(k.replace(/,/g, ''), 'remarque', 'remarques')}`],
-        ['^Line (\\d+)$', 'Ligne $1'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'champ', 'champs')} - l’en-tête en a ${h}`],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'champ', 'champs')} - la plupart des lignes en ont ${h}`],
         ['^Column (\\S+) has no name$', 'La colonne $1 n’a pas de nom'],

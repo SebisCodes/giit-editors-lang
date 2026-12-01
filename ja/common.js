@@ -1,6 +1,6 @@
 /* Japanese texts that all giit editors share: the links to giit.ch in the bar,
    saving on a server and inside a page (sync.js), the AI status (aistatus.js),
-   the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js). The editor's own texts are in ui.js; how
+   the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js), the place of a problem (problem-marks.js). The editor's own texts are in ui.js; how
    they are used is described in i18n.js. The same file serves every giit
    editor. */
 
@@ -106,6 +106,8 @@ export default {
         'AI in this session: nothing received yet - copy the prompt for your AI': 'このセッションの AI: まだ何も受け取っていません。AI 用のプロンプトをコピーしてください',
     },
     patterns: [
+        /* The place of a problem in the list above the code (problem-marks.js). */
+        ['^Line (\\d+), column (\\d+)$', '$1 行 $2 列'],
         ['^Saved on (.+) at (\\d{1,2}):(\\d{2})\\s?(AM|PM)?$', (x, host, h, m, ap) => `${host} に保存しました (${formatHour(h, m, ap)})`],
         ['^Saved on (.+)$', '$1 に保存しました'],
         ['^Not saved on (.+?): no connection, or the server does not allow it \\(CORS\\)$', '$1 に保存できませんでした: 接続できないか、サーバーが許可していません (CORS)'],

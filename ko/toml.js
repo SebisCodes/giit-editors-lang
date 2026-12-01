@@ -35,6 +35,26 @@ const TYPE = { string: '문자열', number: '숫자', boolean: '불리언', null
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "이 지시문(%…)은 알 수 없거나 잘못 쓰였습니다 - 대부분의 파일에는 필요 없습니다",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "앵커나 태그가 “-” 또는 “?” 앞에 있습니다 - 그 뒤로 옮기세요",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "블록 형식의 목록이나 매핑은 [ ] 또는 { } 안에 올 수 없습니다 - 거기서는 플로 형식으로 쓰세요",
+        "A key that is a list or mapping becomes text in most programs": "목록이나 매핑인 키는 대부분의 프로그램에서 텍스트가 됩니다",
+        "The aliases expand to too many values": "별칭이 너무 많은 값으로 펼쳐집니다",
+        "A \",\" or \":\" is missing between the entries": "항목 사이에 “,” 또는 “:”이(가) 빠졌습니다",
+        "A space is missing after \":\" - write \"key: value\"": "“:” 뒤에 공백이 빠졌습니다 - “키: 값”으로 쓰세요",
+        "A space is missing before # - a comment starts after a space": "# 앞에 공백이 빠졌습니다 - 주석은 공백 뒤에서 시작합니다",
+        "A \"-\" is missing at the start of this item": "이 항목의 시작에 “-”이(가) 빠졌습니다",
+        "A space is missing after the anchor or tag": "앵커나 태그 뒤에 공백이 빠졌습니다",
+        "A \":\" is missing after this key": "이 키 뒤에 “:”이(가) 빠졌습니다",
+        "The items of a list start in one column - line up this \"-\" with the one above": "목록의 항목은 같은 열에서 시작합니다 - 이 “-”을(를) 위의 것과 맞추세요",
+        "A line with --- is missing after the directives (%…)": "지시문(%…) 뒤에 --- 줄이 빠졌습니다",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "“:”로 끝나는 앵커나 별칭은 모호합니다 - “:” 앞에 공백을 넣으세요",
+        "This tag is unknown - its value is read as it is written": "이 태그는 알 수 없습니다 - 값은 쓰인 그대로 읽힙니다",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "문자열이 이 텍스트 앞의 따옴표에서 끝났습니다 - '…' 안의 '는 ''로, \"…\" 안의 \"는 \\\"로 쓰세요",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "이 줄은 위 줄보다 더 들여쓰기되어 있지만 위 줄의 키에는 이미 값이 있습니다 - 그 키에 맞추세요",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "이 줄에 “:”이(가) 없습니다 - 매핑은 “키: 값”, 목록은 “- 값”으로 씁니다",
+        'A comma is missing between the entries': '항목 사이에 쉼표가 빠졌습니다',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': '사이드 패널 표시 또는 숨기기',
         'Examples': '예제',
@@ -538,6 +558,12 @@ export default {
             "Enter는 줄의 들여쓰기를 유지하고, <code>[</code>나 <code>{</code> 뒤에서는 한 단계 들여씁니다. 따옴표와 괄호는 선택 영역을 감싸며 자동으로 닫힙니다.",
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^The key \"(.*)\" is defined twice - the first one is on line (\\d+)$", "키 “$1”이(가) 두 번 정의되었습니다 - 첫 번째는 $2번째 줄에 있습니다"],
+        ["^The table \\[(.+)\\] is defined twice - the first one is on line (\\d+)$", "테이블 [$1]이(가) 두 번 정의되었습니다 - 첫 번째는 $2번째 줄에 있습니다"],
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', '문자열 안의 알 수 없는 이스케이프 $1 - 백슬래시는 \\\\로 쓰세요'],
+        ['^This (.) is never closed - a (.) is missing$', '이 $1이(가) 닫히지 않았습니다 - $2이(가) 빠졌습니다'],
+        ['^This string is never closed - a (.) is missing$', '이 문자열이 닫히지 않았습니다 - $1이(가) 빠졌습니다'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', '$1줄 · $2'],
         ['^([\\d,]+) bytes$', (m, b) => `${b} 바이트`],
@@ -558,7 +584,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', '· 참고 $1개'],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', '· 스키마 문제 $1개 · 참고 $2개'],
         ['^(\\d+) (?:note|notes)$', '참고 $1개'],
-        ['^Line (\\d+), column (\\d+)$', '줄 $1, 열 $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', '키 “$1”이(가) 이 매핑에 두 번 있습니다 - 대부분의 프로그램은 마지막 것만 유지합니다'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', '별칭 *$1 앞에 앵커 &$2이(가) 없습니다'],
         ['^The YAML parser stopped: (.*)$', 'YAML 파서가 멈췄습니다: $1'],
@@ -667,9 +692,7 @@ export default {
         ["^A value is expected here - found (.+)$", (m, a) => `여기에는 값이 와야 합니다 - 실제 내용: ${FOUND(a)}`],
         ["^Unknown escape \\\\(.*) in a string - write \\\\\\\\ for a backslash$", (m, a) => `문자열에 알 수 없는 이스케이프 \\${a}이(가) 있습니다 - 백슬래시는 \\\\로 쓰세요`],
         ["^\",\" or \"\\}\" is expected here - found (.+)$", (m, a) => `여기에는 “,” 또는 “}”가 와야 합니다 - 실제 내용: ${FOUND(a)}`],
-        ["^The key \"(.*)\" is defined twice$", (m, a) => `키 “${a}”이(가) 두 번 정의되었습니다`],
         ["^The table \"(.+)\" is already defined by dotted keys - it cannot get a \\[header\\] too$", (m, a) => `테이블 “${a}”은(는) 이미 점 표기 키로 정의되어 있습니다 - [header]를 받을 수 없습니다`],
-        ["^The table \\[(.+)\\] is defined twice$", (m, a) => `테이블 [${a}]이(가) 두 번 정의되었습니다`],
         ["^The table \"(.+)\" is already defined with a \\[header\\] - write the key in its section$", (m, a) => `테이블 “${a}”은(는) 이미 [header]로 정의되어 있습니다 - 키를 그 섹션에 쓰세요`],
         ["^This string is never closed - (\\'\\'\\'|\"\"\") is missing$", (m, a) => `이 문자열이 닫히지 않았습니다 - ${a}이(가) 없습니다`],
         ["^\"(.+)\" is no value - text needs quotes \\(\"…\"\\); other values are numbers, true, false, dates, \\[ \\] or \\{ \\}$", (m, a) => `“${a}”은(는) 값이 아닙니다 - 텍스트에는 따옴표("…")가 필요합니다. 다른 값은 숫자, true, false, 날짜, [ ], { }입니다`],

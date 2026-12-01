@@ -23,6 +23,11 @@ const SEPS = { comma: 'virgül', semicolon: 'noktalı virgül', tab: 'sekme', pi
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "Bu tırnak hiç kapatılmamış - dosyanın geri kalanı tek bir alan olarak okunur; alanın bittiği yere kapanış tırnağını ekleyin",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "Bir alanın kapanış tırnağından sonra metin var - tırnak içindeki bir alanda tırnak iki kez yazılır (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "Tırnakla başlamayan bir alanın içinde tırnak var - alanı tırnak içine alın ve bu tırnağı iki kez yazın (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "Boş bir satır, tek bir boş alanı olan bir satır olarak okunur - silin",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'Yan paneli göster veya gizle',
         'Examples': 'Örnekler',
@@ -320,10 +325,6 @@ export default {
         'Every field is in quotes now': 'Artık her alan tırnak içinde',
         'The text already uses this separator': 'Metin zaten bu ayırıcıyı kullanıyor',
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP indirildi: CSV, TSV, JSON, Markdown, HTML ve XLSX',
-        'This quote is never closed - the rest of the file is one field': 'Bu tırnak hiç kapatılmamış - dosyanın geri kalanı tek bir alan',
-        'Text after the closing quote of a field': 'Bir alanın kapanış tırnağından sonra metin',
-        'A quote inside a field that does not start with a quote': 'Tırnakla başlamayan bir alanın içinde tırnak',
-        'Empty line': 'Boş satır',
         'Code': 'Kod',
         'Format': 'Biçim',
     },
@@ -362,7 +363,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', (m, k) => `${formatThousands(k)} satır`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} hata`],
         ['^([\\d,]+) (?:note|notes)$', (m, k) => `${formatThousands(k)} not`],
-        ['^Line (\\d+)$', 'Satır $1'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', (m, k, h) => `${k} alan - başlıkta ${h} var`],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', (m, k, h) => `${k} alan - çoğu satırda ${h} var`],
         ['^Column (\\S+) has no name$', '$1 sütununun adı yok'],

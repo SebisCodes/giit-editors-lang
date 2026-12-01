@@ -521,6 +521,8 @@ export default {
         'Round eyes are read by phone cameras, but some scanner apps and devices only find square ones - for codes many people scan, square or rounded eyes are safer':
             'Ronde ogen worden door telefooncamera\'s gelezen, maar sommige scanner-apps en apparaten vinden alleen vierkante - voor codes die veel mensen scannen, zijn vierkante of afgeronde ogen veiliger',
         'The code has no content yet': 'De code heeft nog geen inhoud',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'Deze regel heeft niet de vorm "key: value", dus de ontwerpregels boven "---" worden als inhoud gelezen - schrijf hem als key: value of zet er # voor als commentaar',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'Dit lijkt een link, maar er staat een spatie in, dus het wordt als tekst gelezen - schrijf een spatie in een adres als %20',
         'The address contains spaces - encode them as %20': 'Het adres bevat spaties - codeer ze als %20',
         'The address has no https:// - some scanners show it as text instead of opening it': 'Het adres heeft geen https:// - sommige scanners tonen het als tekst in plaats van het te openen',
         'The address uses http:// - the browser may warn that the page is not secure; use https:// if the site has it': 'Het adres gebruikt http:// - de browser kan waarschuwen dat de pagina niet veilig is; gebruik https:// als de site dat heeft',
@@ -626,9 +628,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'fout', 'fouten')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
-        ['^Line (\\d+)$', 'Regel $1'],
-        /* 'Line' is "Lijn" (the frame option), so t('Line') in "Line 5" of the problem box gives "Lijn 5": a code line is a "Regel". */
-        ['^Lijn (\\d+)$', 'Regel $1'],
         ['^(.*) · version (\\d+) · (\\d+) × (\\d+) · error correction ([LMQH])$', (m, t, v, a, b, e) => `${translateType(t)} · versie ${v} · ${a} × ${b} · foutcorrectie ${e}`],
         ['^(.+) - "Undo" brings the previous content back$', (m, t) => `${translateType(t)} - "Ongedaan maken" haalt de vorige inhoud terug`],
 
@@ -682,6 +681,10 @@ export default {
         ['^A logo takes away part of the code: error correction Q or H keeps it readable \\(now ([LMQH])\\)$',
             'Een logo neemt een deel van de code weg: foutcorrectie Q of H houdt hem leesbaar (nu $1)'],
         ['^Unknown key "(.+)" - it is kept, but has no effect$', 'Onbekende sleutel "$1" - hij blijft staan, maar heeft geen effect'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', 'Onbekende sleutel "$1" - hij heeft geen effect; bedoel je "$2"?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '"$1" lijkt een ontwerpregel, maar er volgt geen regel "---" - de hele tekst is de inhoud; zet een regel "---" onder de ontwerpregels'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Het begin "$1" is geen datum - schrijf het als YYYYMMDD of YYYYMMDDTHHMMSS'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Het einde "$1" is geen datum - schrijf het als YYYYMMDD of YYYYMMDDTHHMMSS'],
         ['^"(.+)" is set twice - the last line counts$', '"$1" staat er twee keer - de laatste regel telt'],
         ['^"(.*)" is not valid \\((.*)\\) - the default is used$', (m, kv, h) => `"${kv}" is niet geldig (${translateHint(h)}) - de standaardwaarde wordt gebruikt`],
         ['^The Swiss QR bill is drawn as its standard requires - (.+) (is|are) not used$', (m, k, v) => `De Zwitserse QR-factuur wordt getekend zoals de standaard vereist - ${k} ${v === 'is' ? 'wordt' : 'worden'} niet gebruikt`],

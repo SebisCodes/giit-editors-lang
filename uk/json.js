@@ -45,6 +45,8 @@ const translateFound = s => (s === 'the end of the text' ? 'кінець тек�
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "Тут бракує значення",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Показати або сховати бічну панель',
         'Examples': 'Приклади',
@@ -463,7 +465,6 @@ export default {
             'Рядок, продовжений на наступному рядку через \\, - це JSON5, а не звичайний JSON',
         'This comment /* is never closed with */': 'Цей коментар /* не закрито за допомогою */',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u потрібні чотири шістнадцяткові цифри, напр. \\u00e9',
-        'A line break inside a string must be written as \\n': 'Розрив рядка всередині рядка треба записувати як \\n',
         'A tab inside a string must be written as \\t': 'Табуляцію всередині рядка треба записувати як \\t',
         'A control character inside a string must be written as \\u0000 … \\u001f':
             'Керівний символ усередині рядка треба записувати як \\u0000 … \\u001f',
@@ -521,6 +522,13 @@ export default {
             'Лапки й дужки самі закриваються навколо виділення; Enter після <code>{</code> або <code>[</code> робить відступ наступного рядка.',
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "Цей рядок не закрито до кінця рядка - додайте закривальний символ $1 (перенесення всередині рядка пишеться як \\n)"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON пише $1 малими літерами - замініть «$2» на «$1»"],
+        ["^\"(.*)\" is not a JSON value - write null$", "«$1» не є значенням JSON - пишіть null"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "Перед цією «$2» бракує «$1» - дужку «$3» у рядку $4 не закрито"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "Ця «$1» не має відкривальної «$2» - видаліть її"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "Після ключа «$1» бракує «:» і значення"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$', (m, l, s, jl, d) => `${l} ${getPlural(l, 'рядок', 'рядки', 'рядків')} · ${formatSize(s)}${jl || ''}${d === ' · JSON with comments' ? ' · JSON із коментарями' : d || ''}`],
         ['^([\\d,]+) bytes$', (m, b) => formatSize(m)],
@@ -541,11 +549,9 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'проблема схеми', 'проблеми схеми', 'проблем схеми')} · ${j} ${getPlural(j, 'зауваження', 'зауваження', 'зауважень')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Рядок $1, стовпець $2'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$', 'Ключ «$1» трапляється в цьому об’єкті двічі - більшість програм зберігають лише останній'],
         ['^This string is never closed - a (.) is missing$', 'Цей рядок не закрито - бракує $1'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Невідома екранувальна послідовність $1 у рядку - пишіть \\\\ для зворотної косої риски'],
-        ['^The text ends here - a value and a (.) are missing$', 'Текст закінчується тут - бракує значення і $1'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$', 'Неочікувано: «$1» - рядку потрібні лапки; інші значення - це числа, true, false або null'],
         ['^A value is expected here - found (.*)$', (m, f) => `Тут очікується значення - знайдено: ${translateFound(f)}`],
         ['^This (.) is never closed - a (.) is missing$', 'Цю $1 не закрито - бракує $2'],

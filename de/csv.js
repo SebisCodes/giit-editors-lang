@@ -15,6 +15,11 @@ const SEPS = { comma: 'Komma', semicolon: 'Semikolon', tab: 'Tabulator', pipe: '
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "Dieses Anführungszeichen wird nie geschlossen - der Rest der Datei wird als ein einziges Feld gelesen; setze das schliessende Anführungszeichen ans Ende des Felds",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "Text nach dem schliessenden Anführungszeichen eines Felds - ein Anführungszeichen in einem Feld mit Anführungszeichen wird doppelt geschrieben (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "Ein Anführungszeichen in einem Feld, das nicht mit einem Anführungszeichen beginnt - setze das Feld in Anführungszeichen und schreibe dieses doppelt (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "Eine leere Zeile wird als Zeile mit einem leeren Feld gelesen - entferne sie",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'Seitenleiste ein- oder ausblenden',
         'Examples': 'Beispiele',
@@ -344,10 +349,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP heruntergeladen: CSV, TSV, JSON, Markdown, HTML und XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field': 'Dieses Anführungszeichen wird nie geschlossen - der Rest der Datei ist ein einziges Feld',
-        'Text after the closing quote of a field': 'Text nach dem schliessenden Anführungszeichen eines Felds',
-        'A quote inside a field that does not start with a quote': 'Ein Anführungszeichen in einem Feld, das nicht mit einem Anführungszeichen beginnt',
-        'Empty line': 'Leere Zeile',
     },
 
     html: {
@@ -392,7 +393,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'Zeile', 'Zeilen')}`],
         ['^(\\d+) (?:error|errors)$', '$1 Fehler'],
         ['^([\\d,]+) (?:note|notes)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'Hinweis', 'Hinweise')}`],
-        ['^Line (\\d+)$', 'Zeile $1'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'Feld', 'Felder')} - die Kopfzeile hat ${h}`],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'Feld', 'Felder')} - die meisten Zeilen haben ${h}`],
         ['^Column (\\S+) has no name$', 'Spalte $1 hat keinen Namen'],

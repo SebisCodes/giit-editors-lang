@@ -6,6 +6,7 @@
    Ukrainian text. */
 
 import { formatTime, formatThousands, getPlural } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* Ukrainian plural: getPlural(5, 'рядок', 'рядки', 'рядків') -> 'рядків' (1, 21 … / 2-4, 22-24 … / the rest) */
 
@@ -34,6 +35,7 @@ const formatSize = s => {
 
 export default {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': 'Показати або сховати бічну панель',
         'Examples': 'Приклади',
         'Template': 'Шаблон',
@@ -374,8 +376,6 @@ export default {
         'Replace': 'Замінити',
 
         /* ---------- Problems (xml.js) ---------- */
-        'The document is empty - an XML document needs one root element':
-            'Документ порожній - документу XML потрібен один кореневий елемент',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written':
             'DTD не завантажено: редактор ніколи не читає зовнішні DTD чи сутності, посилання на сутності залишаються без змін',
         'Entities of the DTD are not expanded: references to them stay as written':
@@ -425,6 +425,7 @@ export default {
             'Закоментувати рядки або прибрати коментар (<code>&lt;!-- --&gt;</code>)',
     },
     patterns: [
+        ...XML_CHECK.patterns,
         /* ---------- Status lines ---------- */
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', 'Елементи вкладено глибше ніж на $1 рівнів - редактор читає щонайбільше $2'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$', (m, l, s, e) => `${l} ${getPlural(l, 'рядок', 'рядки', 'рядків')} · ${formatSize(s)}${e ? ` · ${e} ${getPlural(e, 'елемент', 'елементи', 'елементів')}` : ''}`],
@@ -441,16 +442,10 @@ export default {
         ['^ZIP downloaded with (\\d+) files$', 'ZIP завантажено, файлів: $1'],
 
         /* Problems above the code */
-        ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'помилка', 'помилки', 'помилок')}`],
-        ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
-        ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
         ['^Line (\\d+):(\\d+)$', 'Рядок $1:$2'],
-        ['^Not well-formed: (.*)$', 'Некоректний XML: $1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$', 'Префікс простору імен «$1» не оголошено - додайте $2'],
         ['^The id "(.*)" is used twice$', 'id «$1» використано двічі'],
 
         /* ---------- Tree ---------- */
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$', '«$1» - неприпустиме ім’я XML: імена починаються з літери або _ і не містять пробілів'],
         ['^The element already has an attribute "(.+)"$', 'Елемент уже має атрибут «$1»'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', 'Атрибут «$1» видалено - «Скасувати» поверне його'],
         ['^<(.+)> removed - "Undo" brings it back$', '<$1> видалено - «Скасувати» поверне його'],

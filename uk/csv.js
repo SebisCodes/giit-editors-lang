@@ -36,6 +36,11 @@ const SEPS = { comma: 'кому', semicolon: 'крапку з комою', tab: 
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "Цю лапку не закрито - решта файлу читається як одне поле; додайте закривальну лапку там, де поле закінчується",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "Текст після закривальної лапки поля - лапка всередині поля в лапках пишеться двічі (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "Лапка всередині поля, що не починається з лапки - візьміть поле в лапки й напишіть цю лапку двічі (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "Порожній рядок читається як рядок з одним порожнім полем - видаліть його",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'Показати або сховати бічну панель',
         'Examples': 'Приклади',
@@ -393,11 +398,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP завантажено: CSV, TSV, JSON, Markdown, HTML і XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field':
-            'Ці лапки не закрито - решта файлу стала одним полем',
-        'Text after the closing quote of a field': 'Текст після закривальних лапок поля',
-        'A quote inside a field that does not start with a quote': 'Лапки всередині поля, яке не починається з лапок',
-        'Empty line': 'Порожній рядок',
         /* Words that German keeps from the English, but Ukrainian does not */
         'Code': 'Код',
         'Export': 'Експорт',
@@ -447,7 +447,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'рядок', 'рядки', 'рядків')}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'помилка', 'помилки', 'помилок')}`],
         ['^([\\d,]+) (?:note|notes)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'зауваження', 'зауваження', 'зауважень')}`],
-        ['^Line (\\d+)$', 'Рядок $1'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'поле', 'поля', 'полів')} - у заголовку ${h}`],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'поле', 'поля', 'полів')} - у більшості рядків ${h}`],
         ['^Column (\\S+) has no name$', 'Стовпець $1 не має імені'],

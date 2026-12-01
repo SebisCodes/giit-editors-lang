@@ -289,7 +289,7 @@ export default {
         'Position': '위치',
         'Below the code': '코드 아래',
         'Above the code': '코드 위',
-        // "Line" is also the start of "Line 5" above the code: see the patterns
+        // the frame "Line" of the Design tab
         'Line': '선',
         'Filled': '채우기',
         'Frame and caption color': '테두리와 캡션 색',
@@ -337,6 +337,8 @@ export default {
         'Round eyes are read by phone cameras, but some scanner apps and devices only find square ones - for codes many people scan, square or rounded eyes are safer':
             '원형 위치 패턴은 휴대폰 카메라로 읽히지만, 일부 스캐너 앱과 기기는 사각형 위치 패턴만 찾습니다. 많은 사람이 스캔하는 코드에는 사각형이나 모서리가 둥근 위치 패턴이 더 안전합니다',
         'The code has no content yet': '코드에 아직 내용이 없습니다',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': '이 줄은 “key: value” 형식이 아니므로 “---” 위의 디자인 줄이 내용으로 읽힙니다 - key: value 형식으로 쓰거나, 주석이라면 앞에 #를 붙이세요',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': '링크처럼 보이지만 공백이 있어 텍스트로 읽힙니다 - 주소의 공백은 %20으로 쓰세요',
         'The address contains spaces - encode them as %20': '주소에 공백이 있습니다. %20으로 인코딩하세요',
         'The address has no https:// - some scanners show it as text instead of opening it': '주소에 https://가 없습니다. 일부 스캐너는 열지 않고 텍스트로 보여 줍니다',
         'The address uses http:// - the browser may warn that the page is not secure; use https:// if the site has it':
@@ -598,8 +600,6 @@ export default {
         ['^(\\d+) bytes?$', '$1바이트'],
         ['^(\\d+) (?:error|errors)$', '오류 $1개'],
         ['^(· )?(\\d+) (?:note|notes)$', '$1참고 $2개'],
-        // "Line" is translated as the frame of the Design tab, so "Line 5" arrives as "선 5"
-        ['^(?:Line|선) (\\d+)$', '$1번째 줄'],
         ['^(.+) - "Undo" brings the previous content back$', (m, t) => `${TYPES[t] || t} - “실행 취소”로 이전 내용을 되돌릴 수 있습니다`],
 
         /* ---------- Check ---------- */
@@ -622,6 +622,10 @@ export default {
         ['^The logo hides about (\\d+) % of the code, error correction ([LMQH]) repairs at most (\\d+) % - little room is left for dirt and damage; H is safer$', '로고가 코드의 약 $1%를 가리고, 오류 정정 $2는 최대 $3%까지 복구합니다. 얼룩이나 손상에 대한 여유가 거의 없으니 H가 더 안전합니다'],
         ['^A logo takes away part of the code: error correction Q or H keeps it readable \\(now ([LMQH])\\)$', '로고는 코드의 일부를 가립니다: 오류 정정 Q나 H면 읽을 수 있습니다 (현재 $1)'],
         ['^Unknown key "(.+)" - it is kept, but has no effect$', '알 수 없는 키 “$1” - 유지되지만 효과는 없습니다'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', '알 수 없는 키 “$1” - 효과가 없습니다. “$2”을(를) 말씀하신 건가요?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '“$1”은(는) 디자인 줄처럼 보이지만 뒤에 “---” 줄이 없습니다 - 텍스트 전체가 내용입니다. 디자인 줄 아래에 “---” 줄을 추가하세요'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', '시작 “$1”은(는) 날짜가 아닙니다 - YYYYMMDD 또는 YYYYMMDDTHHMMSS 형식으로 쓰세요'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', '종료 “$1”은(는) 날짜가 아닙니다 - YYYYMMDD 또는 YYYYMMDDTHHMMSS 형식으로 쓰세요'],
         ['^"(.+)" is set twice - the last line counts$', '“$1”이(가) 두 번 설정되었습니다. 마지막 줄이 적용됩니다'],
         ['^"([A-Za-z0-9-]+): (.*)" is not valid \\((.+)\\) - the default is used$', (m, k, v, h) => `“${k}: ${v}”은(는) 유효하지 않습니다 (${translateHint(h)}). 기본값을 사용합니다`],
         ['^(\\S+) is a link shortener or redirect service: the code works only as long as that service keeps the link - for printed codes put the real address in the code$',

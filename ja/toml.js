@@ -23,6 +23,26 @@ const TYPE = { string: '文字列', number: '数値', boolean: '真偽値', null
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "このディレクティブ (%…) は不明か、書き方が間違っています。ほとんどのファイルには不要です",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "アンカーまたはタグが \"-\" や \"?\" の前にあります。後ろに置いてください",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "ブロック形式のリストやマッピングは [ ] や { } の中に置けません。そこではフロー形式で書いてください",
+        "A key that is a list or mapping becomes text in most programs": "リストやマッピングのキーは、ほとんどのプログラムでテキストになります",
+        "The aliases expand to too many values": "エイリアスを展開すると値が多くなりすぎます",
+        "A \",\" or \":\" is missing between the entries": "項目の間に \",\" または \":\" がありません",
+        "A space is missing after \":\" - write \"key: value\"": "\":\" の後にスペースがありません。\"キー: 値\" と書いてください",
+        "A space is missing before # - a comment starts after a space": "# の前にスペースがありません。コメントはスペースの後に始まります",
+        "A \"-\" is missing at the start of this item": "この項目の先頭に \"-\" がありません",
+        "A space is missing after the anchor or tag": "アンカーまたはタグの後にスペースがありません",
+        "A \":\" is missing after this key": "このキーの後に \":\" がありません",
+        "The items of a list start in one column - line up this \"-\" with the one above": "リストの項目は同じ列から始まります。この \"-\" を上の \"-\" にそろえてください",
+        "A line with --- is missing after the directives (%…)": "ディレクティブ (%…) の後に --- の行がありません",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "\":\" で終わるアンカーやエイリアスはあいまいです。\":\" の前にスペースを入れてください",
+        "This tag is unknown - its value is read as it is written": "このタグは不明です。値は書かれたとおりに読み込まれます",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "文字列はこのテキストの前の引用符で終わっています。'…' の中の ' は ''、\"…\" の中の \" は \\\" と書いてください",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "この行は上の行より深くインデントされていますが、上の行のキーにはすでに値があります。そのキーにそろえてください",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "この行に \":\" がありません。マッピングは \"キー: 値\"、リストは \"- 値\" と書きます",
+        'A comma is missing between the entries': '項目の間にカンマがありません',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'サイドパネルを表示または非表示',
         'Examples': 'サンプル',
@@ -539,6 +559,12 @@ export default {
             "Enter は行のインデントを保ち、<code>[</code> や <code>{</code> の後では 1 段インデントします。引用符と括弧は選択範囲を自動で囲みます。",
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^The key \"(.*)\" is defined twice - the first one is on line (\\d+)$", "キー「$1」が 2 回定義されています。最初の定義は $2 行目にあります"],
+        ["^The table \\[(.+)\\] is defined twice - the first one is on line (\\d+)$", "テーブル [$1] が 2 回定義されています。最初の定義は $2 行目にあります"],
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', '文字列内に不明なエスケープ $1 があります。バックスラッシュは \\\\ と書いてください'],
+        ['^This (.) is never closed - a (.) is missing$', 'この $1 が閉じられていません。$2 が足りません'],
+        ['^This string is never closed - a (.) is missing$', 'この文字列が閉じられていません。$1 が足りません'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', '$1 行 · $2'],
         ['^([\\d,]+) bytes$', (m, b) => `${b} バイト`],
@@ -559,7 +585,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', '· $1 件の注意'],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', '· $1 件のスキーマの問題 · $2 件の注意'],
         ['^(\\d+) (?:note|notes)$', '$1 件の注意'],
-        ['^Line (\\d+), column (\\d+)$', '$1 行 $2 列'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', 'キー「$1」がこのマッピングに 2 回あります。多くのプログラムは最後のものだけを残します'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', 'エイリアス *$1 の前にアンカー &$2 がありません'],
         ['^The YAML parser stopped: (.*)$', 'YAML パーサーが停止しました: $1'],
@@ -667,9 +692,7 @@ export default {
         ["^A value is expected here - found (.+)$", (m, a) => `ここには値が必要です。見つかったもの: ${FOUND(a)}`],
         ["^Unknown escape \\\\(.*) in a string - write \\\\\\\\ for a backslash$", (m, a) => `文字列内に不明なエスケープ \\${a} があります。バックスラッシュは \\\\ と書いてください`],
         ["^\",\" or \"\\}\" is expected here - found (.+)$", (m, a) => `ここには「,」か「}」が必要です。見つかったもの: ${FOUND(a)}`],
-        ["^The key \"(.*)\" is defined twice$", (m, a) => `キー「${a}」が 2 回定義されています`],
         ["^The table \"(.+)\" is already defined by dotted keys - it cannot get a \\[header\\] too$", (m, a) => `テーブル「${a}」はすでにドット付きキーで定義されています。[header] は追加できません`],
-        ["^The table \\[(.+)\\] is defined twice$", (m, a) => `テーブル [${a}] が 2 回定義されています`],
         ["^The table \"(.+)\" is already defined with a \\[header\\] - write the key in its section$", (m, a) => `テーブル「${a}」はすでに [header] で定義されています。キーはそのセクションに書いてください`],
         ["^This string is never closed - (\\'\\'\\'|\"\"\") is missing$", (m, a) => `この文字列が閉じられていません。${a} がありません`],
         ["^\"(.+)\" is no value - text needs quotes \\(\"…\"\\); other values are numbers, true, false, dates, \\[ \\] or \\{ \\}$", (m, a) => `「${a}」は値ではありません。テキストには引用符 ("…") が必要です。ほかの値は数値、true、false、日付、[ ]、{ } です`],

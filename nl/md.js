@@ -337,6 +337,8 @@ export default {
         /* ---------- Single words ---------- */
         'Export': 'Exporteren',
         'Format': 'Formaat',
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        "The comment <!-- is never closed - add -->": "Het commentaar <!-- wordt nooit gesloten - voeg --> toe",
     },
 
     html: {
@@ -385,6 +387,23 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        ["^The tag <(\\S+) is not ended with > before the next < - add >$", "De tag <$1 wordt vóór de volgende < niet met > afgesloten - voeg > toe"],
+        ["^The quote of (\\S+)=([\"\\'])… is never closed - add ([\"\\']) after the value$", "Het aanhalingsteken van $1=$2… wordt nooit gesloten - voeg $3 toe na de waarde"],
+        ["^Text right after the closing quote of (\\S+) - add a space before the next attribute or remove a quote$", "Tekst direct na het sluitende aanhalingsteken van $1 - voeg een spatie toe vóór het volgende attribuut of verwijder een aanhalingsteken"],
+        ["^The tag <(\\S+) is never closed with >$", "De tag <$1 wordt nooit gesloten met >"],
+        ["^The attribute (\\S+) is given twice in <(\\S+)> - the browser uses the first one$", "Het attribuut $1 staat twee keer in <$2> - de browser gebruikt het eerste"],
+        ["^<(\\S+)\\/> - in HTML only void elements \\(like <br>\\) close themselves; add <\\/(\\S+)>$", "<$1/> - in HTML sluiten alleen lege elementen (zoals <br>) zichzelf; voeg </$2> toe"],
+        ["^<(\\S+)> is never closed - add <\\/(\\S+)>$", "<$1> wordt nooit gesloten - voeg </$2> toe"],
+        ["^<\\/(\\S+)> - <(\\S+)> has no end tag$", "</$1> - <$2> heeft geen eindtag"],
+        ["^<\\/(\\S+)> without an opening <(\\S+)>$", "</$1> zonder openende <$2>"],
+        ["^<(\\S+)> is not closed before <\\/(\\S+)> - add <\\/(\\S+)> first$", "<$1> wordt niet gesloten vóór </$2> - voeg eerst </$3> toe"],
+        ["^The (link|picture) (.+) is never closed - add \\) after the address$", (m, what, code) => `${what === 'link' ? 'De link' : 'De afbeelding'} ${code} wordt nooit gesloten - voeg ) toe na het adres`],
+        ["^This (link|picture) is shown as text - write the address without spaces \\(a space as %20\\) or in <…>$", (m, what) => `${what === 'link' ? 'Deze link' : 'Deze afbeelding'} wordt als tekst getoond - schrijf het adres zonder spaties (een spatie als %20) of tussen <…>`],
+        ["^The reference \\[(.+)\\] has no definition - add a line \\[(.+)\\]: address$", "De verwijzing [$1] heeft geen definitie - voeg een regel [$2]: adres toe"],
+        ["^This (\\$\\$?) starts math that is never closed - add (\\$\\$?) after the formula \\(or write \\\\\\$ for a dollar sign\\)$", (m, marker) => `Deze ${marker} begint een formule die nooit wordt gesloten - voeg ${marker} toe na de formule (of schrijf \\$ voor een dollarteken)`],
+        ["^Add a space after (#+) to make this line a heading$", "Voeg een spatie toe na $1 om van deze regel een kop te maken"],
+        ["^The separator line has (\\d+) (?:cell|cells), the header has (\\d+) - the table is shown as text; write one --- per column$", (m, k, h) => `De scheidingsregel heeft ${k} ${getPlural(k, 'cel', 'cellen')}, de koprij heeft er ${h} - de tabel wordt als tekst getoond; schrijf één --- per kolom`],
         /* ---------- Status lines ---------- */
         ['^(\\d+) lines · ([\\d.]+ K?B) · (\\d+) (?:word|words)$', (m, l, kb, w) => `${l} ${getPlural(l, 'regel', 'regels')} · ${formatSize(kb)} · ${w} ${getPlural(w, 'woord', 'woorden')}`],
         ['^\\.md and (\\d+) (?:picture|pictures)$', (m, k) => `.md en ${k} ${getPlural(k, 'afbeelding', 'afbeeldingen')}`],
@@ -395,7 +414,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'fout', 'fouten')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
-        ['^Line (\\d+)$', 'Regel $1'],
         ['^The preview failed: (.*)$', 'Het voorbeeld is mislukt: $1'],
         ['^The preview stopped at an unexpected problem: (.*)$', 'Het voorbeeld is gestopt bij een onverwacht probleem: $1'],
         ['^Picture "(.+)" not found - drag the picture into the editor \\(or add it in the Pictures tab\\)$', 'Afbeelding "$1" niet gevonden - sleep de afbeelding in de editor (of voeg die toe in het tabblad Afbeeldingen)'],

@@ -366,8 +366,10 @@ export default {
         'Values that start or end with spaces lose them (and leading spaces change the indentation).': 'Значения, которые начинаются или заканчиваются пробелами, теряют их (а начальные пробелы меняют отступ).',
 
         /* ---------- Problems in the code ---------- */
-        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name': 'Табуляция в отступе - SHLS считает только пробелы, поэтому эта строка читается как имя раздела',
-        'SHLS readers ignore this line - its indentation does not fit the key block': 'Программы чтения SHLS игнорируют эту строку - её отступ не подходит к блоку ключей',
+        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name; indent it with spaces': 'Табуляция в отступе - SHLS считает только пробелы, поэтому эта строка читается как имя раздела; сделайте отступ пробелами',
+        'A tab in the indentation - SHLS counts spaces only, so the tab is passed over; indent with spaces': 'Табуляция в отступе - SHLS считает только пробелы, поэтому табуляция пропускается; сделайте отступ пробелами',
+        'The first line is read as a section name, as SHLS strips the text - remove its indentation': 'Первая строка читается как имя раздела, потому что SHLS убирает пробелы в начале текста, - уберите её отступ',
+        'SHLS readers ignore this line - its indentation differs from the values of its record; indent it like them': 'Программы чтения SHLS игнорируют эту строку - её отступ отличается от отступа значений её записи; выровняйте её по ним',
         /* ---------- Template placeholders (?template=) ---------- */
         'A line of section tags belongs between complete records': 'Строка с тегами разделов шаблона должна находиться между полными записями',
         'A template stays as written - the encoder works on filled data': 'Шаблон остаётся без изменений - кодировщик работает с заполненными данными',
@@ -427,14 +429,14 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'ошибка', 'ошибки', 'ошибок')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
-        ['^Line (\\d+)$', 'Строка $1'],
-        ['^Indented by (\\d+) (?:space|spaces) - not a whole level \\((\\d+) (?:space|spaces) per level\\)$', (m, a, b) => `Отступ ${a} ${getPlural(a, 'пробел', 'пробела', 'пробелов')} - не целый уровень (${b} ${getPlural(b, 'пробел', 'пробела', 'пробелов')} на уровень)`],
+        ['^Indented by (\\d+) (?:space|spaces) - not a whole level of (\\d+) spaces; indent by a multiple of (\\d+)$', (m, a, b, c) => `Отступ ${a} ${getPlural(a, 'пробел', 'пробела', 'пробелов')} - не целый уровень из ${b} пробелов; сделайте отступ, кратный ${c}`],
         ['^Indented (\\d+) levels deeper than the line above - one level at a time$', (m, k) => `Отступ на ${k} ${getPlural(k, 'уровень', 'уровня', 'уровней')} глубже, чем у строки выше, - по одному уровню за раз`],
         ['^"(.+)" has no key block yet - these lines are read as its keys \\(the key block follows the section name directly\\)$', 'У «$1» ещё нет блока ключей - эти строки читаются как его ключи (блок ключей идёт сразу после имени раздела)'],
         ['^The key "(.+)" is twice in the key block - only one of them keeps its values\\. Is the blank line between the key block and the records missing\\?$', 'Ключ «$1» дважды встречается в блоке ключей - свои значения сохраняет только один. Не пропущена ли пустая строка между блоком ключей и записями?'],
         ['^"(.+)" looks like a value but stands in the key block - records follow the key block after exactly one blank line$', '«$1» похоже на значение, но стоит в блоке ключей - записи идут после блока ключей через ровно одну пустую строку'],
         ['^(\\d+) blank lines after the key block of "(.+)" - exactly one belongs there$', (m, k, s) => `${k} ${getPlural(k, 'пустая строка', 'пустые строки', 'пустых строк')} после блока ключей «${s}» - там должна быть ровно одна`],
-        ['^This record of "(.+)" has (\\d+) of (\\d+) values - its last keys are missing in the data$', 'В этой записи «$1» $2 из $3 значений - её последних ключей нет в данных'],
+        ['^This record of "(.+)" has (\\d+) of (\\d+) values - add the values of its last keys \\(- for an empty one\\)$', 'В этой записи «$1» $2 из $3 значений - добавьте значения её последних ключей (- для пустого значения)'],
+        ['^The section "(.+)" has no key block - put its keys on the lines below it, indented, or indent this line if it is a value$', 'У раздела «$1» нет блока ключей - запишите его ключи с отступом в строках ниже или сделайте отступ у этой строки, если это значение'],
         ['^No blank line before this record of "(.+)" while the others have one - the record above may have more values than the key block \\((\\d+)\\)$', 'Перед этой записью «$1» нет пустой строки, хотя у остальных она есть, - возможно, в записи выше больше значений, чем в блоке ключей ($2)'],
         ['^A blank line inside a record of "(.+)" - the record may have fewer values than the key block \\((\\d+)\\)$', 'Пустая строка внутри записи «$1» - возможно, в записи меньше значений, чем в блоке ключей ($2)'],
 

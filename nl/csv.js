@@ -17,6 +17,11 @@ const SEPS = { comma: 'komma', semicolon: 'puntkomma', tab: 'tab', pipe: 'vertic
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "Dit aanhalingsteken wordt nooit gesloten - de rest van het bestand wordt als één veld gelezen; zet het sluitende aanhalingsteken waar het veld eindigt",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "Tekst na het sluitende aanhalingsteken van een veld - een aanhalingsteken binnen een veld tussen aanhalingstekens schrijf je twee keer (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "Een aanhalingsteken in een veld dat niet met een aanhalingsteken begint - zet het veld tussen aanhalingstekens en schrijf dit aanhalingsteken twee keer (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "Een lege regel wordt gelezen als een rij met één leeg veld - verwijder hem",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'Het zijpaneel tonen of verbergen',
         'Examples': 'Voorbeelden',
@@ -346,10 +351,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP gedownload: CSV, TSV, JSON, Markdown, HTML en XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field': 'Dit aanhalingsteken wordt nooit gesloten - de rest van het bestand is één veld',
-        'Text after the closing quote of a field': 'Tekst na het sluitende aanhalingsteken van een veld',
-        'A quote inside a field that does not start with a quote': 'Een aanhalingsteken in een veld dat niet met een aanhalingsteken begint',
-        'Empty line': 'Lege regel',
 
         /* ---------- Single words ---------- */
         'Export': 'Exporteren',
@@ -398,7 +399,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'rij', 'rijen')}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'fout', 'fouten')}`],
         ['^([\\d,]+) (?:note|notes)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
-        ['^Line (\\d+)$', 'Regel $1'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'veld', 'velden')} - de koprij heeft er ${h}`],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'veld', 'velden')} - de meeste rijen hebben er ${h}`],
         ['^Column (\\S+) has no name$', 'Kolom $1 heeft geen naam'],

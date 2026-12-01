@@ -1,6 +1,6 @@
 /* Simplified Chinese texts that all giit editors share: the links to giit.ch
    in the bar, saving on a server and inside a page (sync.js), the AI status
-   (aistatus.js), the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js). The editor's own texts are
+   (aistatus.js), the confirmation box (dialogs.js), the errors of template placeholders (template-tags.js), the place of a problem (problem-marks.js). The editor's own texts are
    in the Simplified Chinese pack; how they are used is described in i18n.js.
    The same file serves every giit editor. */
 
@@ -106,6 +106,8 @@ export default {
         'AI in this session: nothing received yet - copy the prompt for your AI': '本次会话中的 AI：尚未收到任何内容，请复制提示词给你的 AI',
     },
     patterns: [
+        /* The place of a problem in the list above the code (problem-marks.js). */
+        ['^Line (\\d+), column (\\d+)$', '第 $1 行，第 $2 列'],
         ['^Saved on (.+) at (\\d{1,2}):(\\d{2})\\s?(AM|PM)?$', (x, host, h, m, ap) => `已于 ${formatHour(h, m, ap)} 保存到 ${host}`],
         ['^Saved on (.+)$', '已保存到 $1'],
         ['^Not saved on (.+?): no connection, or the server does not allow it \\(CORS\\)$', '未保存到 $1：未连接，或服务器不允许（CORS）'],

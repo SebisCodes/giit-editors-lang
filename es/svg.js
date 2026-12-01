@@ -3,6 +3,7 @@
    the color picker and the messages. What all editors share is in
    common.js; how the dictionaries are used is described in i18n.js.
    Names of drawings and elements are kept as they are and shown in «…». */
+import XML_CHECK from './xmlcheck.js';
 
 /* Names of the element types (LABELS in app.js). */
 const LABEL = {
@@ -67,6 +68,12 @@ const translateDrawings = n => (n === '1' ? 'dibujo' : 'dibujos');
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'viewBox necesita cuatro números: min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'viewBox tiene un ancho o alto negativo: el dibujo no se muestra',
+        'points needs pairs of numbers - one number is left over': 'points necesita pares de números: sobra un número',
+        'The path data must start with M or m': 'Los datos del trazado deben empezar por M o m',
         'Show or hide the side panel': 'Mostrar u ocultar el panel lateral',
         'Examples': 'Ejemplos',
         'Template': 'Plantilla',
@@ -140,7 +147,6 @@ export default {
         'Shrink': 'Reducir',
         'Drag to change the width of the code area': 'Arrastra para cambiar el ancho del área de código',
         'Drag to change the width': 'Arrastra para cambiar el ancho',
-        'Error in the code.': 'Error en el código.',
         'The preview shows the last working version.': 'La vista previa muestra la última versión que funcionaba.',
         'The preview shows the last working version': 'La vista previa muestra la última versión que funcionaba',
         'Add xmlns': 'Añadir xmlns',
@@ -511,16 +517,27 @@ export default {
     },
 
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1> no es un elemento SVG: comprueba cómo está escrito'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1 no es un atributo SVG: comprueba cómo está escrito'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2" no es una longitud: escribe un número, por ejemplo 10 o 10px'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2" es negativo: usa 0 o más'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2" no es un número'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2" no es un color: escribe por ejemplo #1a73e8, red o none'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '«$1» no es un número: points contiene pares x,y'],
+        ['^"(.*)" is no path command - the path stops here$', '«$1» no es un comando de trazado: el trazado se detiene aquí'],
+        ['^(\\S) needs 1 number - the path stops here$', '$1 necesita 1 número: el trazado se detiene aquí'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', '$1 necesita $2 números: el trazado se detiene aquí'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', 'Los indicadores de $1 son 0 o 1: el trazado se detiene aquí'],
+        ['^"(.*)" is no number - the path stops here$', '«$1» no es un número: el trazado se detiene aquí'],
+        ['^No element has the id "(.*)" - check the name after #$', 'Ningún elemento tiene el id «$1»: comprueba el nombre después de #'],
         // Canvas hint with the grid
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}Se ajusta a una cuadrícula de ${n}.`],
         ['^(.*?) ?Snap: ([\\d.]+)\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}Ajuste: ${n}.`],
 
         // Code
         ['^(\\d+) lines · (.+)$', (m, n, s) => `${n} ${n === '1' ? 'línea' : 'líneas'} · ${s}`],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `Línea ${l}, columna ${c}:`],
-        ['^Line (\\d+):$', (m, l) => `Línea ${l}:`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `Línea ${l}, columna ${c}: ${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `Línea ${l}: ${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$', 'Archivo reducido: $1 → $2 bytes'],
 
         // Properties

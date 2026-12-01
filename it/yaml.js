@@ -29,6 +29,27 @@ const translateFound = s => (s === 'the end of the text' ? 'la fine del testo' :
 
 const dict = {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "Questa direttiva (%…) è sconosciuta o scritta male - la maggior parte dei file non ne ha bisogno",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "Un'ancora o un tag sta prima del «-» o del «?» - mettilo dopo",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "Una lista o una mappa a blocchi non può stare dentro [ ] o { } - scrivila lì in stile flow",
+        "A key that is a list or mapping becomes text in most programs": "Una chiave che è una lista o una mappa diventa testo nella maggior parte dei programmi",
+        "The aliases expand to too many values": "Gli alias si espandono in troppi valori",
+        "A \",\" or \":\" is missing between the entries": "Tra le voci manca una «,» o un «:»",
+        "A space is missing after \":\" - write \"key: value\"": "Manca uno spazio dopo «:» - scrivi «chiave: valore»",
+        "A space is missing before # - a comment starts after a space": "Manca uno spazio prima di # - un commento inizia dopo uno spazio",
+        "A \"-\" is missing at the start of this item": "All'inizio di questa voce manca un «-»",
+        "A space is missing after the anchor or tag": "Manca uno spazio dopo l'ancora o il tag",
+        "A \":\" is missing after this key": "Dopo questa chiave manca un «:»",
+        "The items of a list start in one column - line up this \"-\" with the one above": "Le voci di una lista iniziano nella stessa colonna - allinea questo «-» a quello sopra",
+        "A line with --- is missing after the directives (%…)": "Dopo le direttive (%…) manca una riga con ---",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "Un'ancora o un alias che finisce con «:» è ambiguo - metti uno spazio prima del «:»",
+        "This tag is unknown - its value is read as it is written": "Questo tag è sconosciuto - il suo valore viene letto così come è scritto",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "La stringa finisce alla virgoletta prima di questo testo - scrivi un ' dentro '…' come '' e un \" dentro \"…\" come \\\"",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "Questa riga è rientrata più della riga sopra, la cui chiave ha già un valore - allineala a quella chiave",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "Questa riga non ha «:» - una mappa si scrive «chiave: valore», una lista «- valore»",
+        'A comma is missing between the entries': 'Manca una virgola tra le voci',
+        'One comma too many - a value is missing here': 'Una virgola di troppo - qui manca un valore',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Mostra o nascondi il pannello laterale',
         'Examples': 'Esempi',
@@ -454,6 +475,10 @@ const dict = {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Escape sconosciuto $1 in una stringa - scrivi \\\\ per una barra rovesciata'],
+        ['^This (.) is never closed - a (.) is missing$', 'Il carattere $1 non viene mai chiuso - manca $2'],
+        ['^This string is never closed - a (.) is missing$', 'Questa stringa non viene mai chiusa - manca un $1'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', (m, l, kb) => `${l} ${getPlural(l, 'riga', 'righe')} · ${kb}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} byte`],
@@ -474,7 +499,6 @@ const dict = {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'nota', 'note')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'problema di schema', 'problemi di schema')} · ${j} ${getPlural(j, 'nota', 'note')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'nota', 'note')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Riga $1, colonna $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', 'La chiave «$1» compare due volte in questa mappa - la maggior parte dei programmi tiene solo l\'ultima'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', 'L\'alias *$1 non ha un\'ancora &$2 prima di sé'],
         ['^The YAML parser stopped: (.*)$', 'Il parser YAML si è fermato: $1'],

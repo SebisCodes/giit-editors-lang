@@ -41,6 +41,11 @@ const SEPS = { comma: 'запятую', semicolon: 'точку с запятой
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "Эта кавычка не закрыта - остаток файла читается как одно поле; добавьте закрывающую кавычку там, где поле заканчивается",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "Текст после закрывающей кавычки поля - кавычка внутри поля в кавычках пишется дважды (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "Кавычка внутри поля, которое не начинается с кавычки - заключите поле в кавычки и напишите эту кавычку дважды (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "Пустая строка читается как строка с одним пустым полем - удалите её",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'Показать или скрыть боковую панель',
         'Examples': 'Примеры',
@@ -398,11 +403,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP скачан: CSV, TSV, JSON, Markdown, HTML и XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field':
-            'Эта кавычка не закрыта - остаток файла стал одним полем',
-        'Text after the closing quote of a field': 'Текст после закрывающей кавычки поля',
-        'A quote inside a field that does not start with a quote': 'Кавычка внутри поля, которое не начинается с кавычки',
-        'Empty line': 'Пустая строка',
         /* Words that German keeps from the English, but Russian does not */
         'Code': 'Код',
         'Export': 'Экспорт',
@@ -452,7 +452,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'строка', 'строки', 'строк')}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'ошибка', 'ошибки', 'ошибок')}`],
         ['^([\\d,]+) (?:note|notes)$', (m, k) => `${formatThousands(k)} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
-        ['^Line (\\d+)$', 'Строка $1'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'поле', 'поля', 'полей')} - в заголовке ${h}`],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', (m, k, h) => `${k} ${getPlural(k, 'поле', 'поля', 'полей')} - в большинстве строк ${h}`],
         ['^Column (\\S+) has no name$', 'У столбца $1 нет имени'],

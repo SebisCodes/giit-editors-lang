@@ -5,6 +5,7 @@
    Names of drawings and elements are kept as they are and shown in “…”. */
 
 import { formatSize } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* Names of the element types (LABELS in app.js). */
 const LABEL = {
@@ -59,6 +60,12 @@ const MONTHS = { Jan: 1, Feb: 2, Mar: 3, Apr: 4, May: 5, Jun: 6, Jul: 7, Aug: 8,
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'viewBox 需要四个数字：min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'viewBox 的宽度或高度为负数 - 图形不会显示',
+        'points needs pairs of numbers - one number is left over': 'points 需要成对的数字 - 有一个数字没有配对',
+        'The path data must start with M or m': '路径数据必须以 M 或 m 开头',
         'Show or hide the side panel': '显示或隐藏侧边栏',
         'Examples': '示例',
         'Template': '模板',
@@ -130,7 +137,6 @@ export default {
         'Shrink': '压缩',
         'Drag to change the width of the code area': '拖动以更改代码区宽度',
         'Drag to change the width': '拖动以更改宽度',
-        'Error in the code.': '代码有错误。',
         'The preview shows the last working version.': '预览显示的是最后一个可用版本。',
         'The preview shows the last working version': '预览显示的是最后一个可用版本',
         'Add xmlns': '添加 xmlns',
@@ -507,16 +513,27 @@ export default {
     },
 
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1> 不是 SVG 元素 - 请检查拼写'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1 不是 SVG 属性 - 请检查拼写'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2" 不是长度 - 请输入数字，例如 10 或 10px'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2" 是负数 - 请使用 0 或更大的数'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2" 不是数字'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2" 不是颜色 - 例如，请输入 #1a73e8、red 或 none'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '“$1”不是数字 - points 包含 x,y 数值对'],
+        ['^"(.*)" is no path command - the path stops here$', '“$1”不是路径命令 - 路径在此处停止'],
+        ['^(\\S) needs 1 number - the path stops here$', '$1 需要 1 个数字 - 路径在此处停止'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', '$1 需要 $2 个数字 - 路径在此处停止'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', '$1 的标志只能是 0 或 1 - 路径在此处停止'],
+        ['^"(.*)" is no number - the path stops here$', '“$1”不是数字 - 路径在此处停止'],
+        ['^No element has the id "(.*)" - check the name after #$', '没有元素的 id 是“$1” - 请检查 # 后面的名称'],
         // Canvas hint with the grid
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}吸附到 ${n} 的网格。`],
         ['^(.*?) ?Snap: ([\\d.]+)\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}吸附：${n}。`],
 
         // Code
         ['^(\\d+) lines · (.+)$', '$1 行 · $2'],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `第 ${l} 行，第 ${c} 列：`],
-        ['^Line (\\d+):$', (m, l) => `第 ${l} 行：`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `第 ${l} 行，第 ${c} 列：${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `第 ${l} 行：${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$', '文件已压缩：$1 → $2 字节'],
 
         // Properties

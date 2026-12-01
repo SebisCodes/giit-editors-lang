@@ -42,6 +42,8 @@ const translateFound = s => (s === 'the end of the text' ? 'koniec tekstu' : s =
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "Brakuje tu wartości",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Pokaż lub ukryj panel boczny',
         'Examples': 'Przykłady',
@@ -460,7 +462,6 @@ export default {
             'Tekst kontynuowany w następnym wierszu przez \\ to JSON5, nie zwykły JSON',
         'This comment /* is never closed with */': 'Ten komentarz /* nie jest nigdzie zamknięty przez */',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u wymaga czterech cyfr szesnastkowych, np. \\u00e9',
-        'A line break inside a string must be written as \\n': 'Podział wiersza wewnątrz tekstu trzeba zapisać jako \\n',
         'A tab inside a string must be written as \\t': 'Tabulator wewnątrz tekstu trzeba zapisać jako \\t',
         'A control character inside a string must be written as \\u0000 … \\u001f':
             'Znak sterujący wewnątrz tekstu trzeba zapisać jako \\u0000 … \\u001f',
@@ -517,6 +518,13 @@ export default {
 
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "Ten tekst nie jest zamknięty przed końcem wiersza - dodaj zamykający $1 (podział wiersza w tekście zapisuje się jako \\n)"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON zapisuje $1 małymi literami - zmień „$2” na „$1”"],
+        ["^\"(.*)\" is not a JSON value - write null$", "„$1” nie jest wartością JSON - napisz null"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "Brakuje „$1” przed tym „$2” - „$3” w wierszu $4 nie jest nigdzie zamknięty"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "Ten „$1” nie ma otwierającego „$2” - usuń go"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "Po kluczu „$1” brakuje „:” i wartości"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$',
             (m, l, kb, jl, d) => `${l} ${getPlural(l, 'wiersz', 'wiersze', 'wierszy')} · ${formatSize(kb)}${jl ? ' · JSON Lines' : ''}${d === ' · JSON with comments' ? ' · JSON z komentarzami' : d || ''}`],
@@ -544,13 +552,11 @@ export default {
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$',
             (m, k, j) => `· ${k} ${getPlural(k, 'problem ze schematem', 'problemy ze schematem', 'problemów ze schematem')} · ${j} ${getPlural(j, 'uwaga', 'uwagi', 'uwag')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Wiersz $1, kolumna $2'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$',
             'Klucz „$1” występuje w tym obiekcie dwukrotnie - większość programów zachowuje tylko ostatni'],
         ['^This string is never closed - a (.) is missing$', 'Ten tekst nie jest nigdzie zamknięty - brakuje $1'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$',
             'Nieznana sekwencja $1 w tekście - napisz \\\\ dla ukośnika odwrotnego'],
-        ['^The text ends here - a value and a (.) are missing$', 'Tekst kończy się tutaj - brakuje wartości i $1'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$',
             'Nieoczekiwane „$1” - tekst wymaga cudzysłowów; inne wartości to liczby, true, false lub null'],
         ['^A value is expected here - found (.*)$', (m, f) => `Oczekiwano tu wartości - znaleziono: ${translateFound(f)}`],

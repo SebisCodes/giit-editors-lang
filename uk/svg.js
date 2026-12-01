@@ -5,6 +5,7 @@
    Names of drawings and elements are kept as they are and shown in «…». */
 
 import { formatTime, formatThousands, getPlural } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* Ukrainian plural: getPlural(5, 'рядок', 'рядки', 'рядків') -> 'рядків' (1, 21 … / 2-4, 22-24 … / the rest) */
 
@@ -101,6 +102,12 @@ const CODE_ERROR = {
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'Для viewBox потрібні чотири числа: min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'Ширина або висота viewBox від’ємна - малюнок не відображається',
+        'points needs pairs of numbers - one number is left over': 'Для points потрібні пари чисел - одне число залишилося без пари',
+        'The path data must start with M or m': 'Дані шляху мають починатися з M або m',
         'Show or hide the side panel': 'Показати або сховати бічну панель',
         'Examples': 'Приклади',
         'Template': 'Шаблон',
@@ -173,7 +180,6 @@ export default {
         'Shrink': 'Стиснути',
         'Drag to change the width of the code area': 'Перетягніть, щоб змінити ширину області коду',
         'Drag to change the width': 'Перетягніть, щоб змінити ширину',
-        'Error in the code.': 'Помилка в коді.',
         'The preview shows the last working version.': 'Перегляд показує останню робочу версію.',
         'The preview shows the last working version': 'Перегляд показує останню робочу версію',
         'Add xmlns': 'Додати xmlns',
@@ -557,16 +563,27 @@ export default {
             'У коді: <kbd>Tab</kbd> збільшує відступ, <kbd>Shift</kbd>+<kbd>Tab</kbd> зменшує, клацання всередині тегу виділяє цю фігуру на полотні.',
     },
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1> не є елементом SVG - перевірте написання'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1 не є атрибутом SVG - перевірте написання'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2" не є довжиною - напишіть число, наприклад 10 або 10px'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2" від’ємне - використайте 0 або більше'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2" не є числом'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2" не є кольором - напишіть, наприклад, #1a73e8, red або none'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '«$1» не є числом - points містить пари x,y'],
+        ['^"(.*)" is no path command - the path stops here$', '«$1» не є командою шляху - шлях закінчується тут'],
+        ['^(\\S) needs 1 number - the path stops here$', 'Для $1 потрібне 1 число - шлях закінчується тут'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', 'Для $1 потрібна така кількість чисел: $2 - шлях закінчується тут'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', 'Прапорці $1 мають значення 0 або 1 - шлях закінчується тут'],
+        ['^"(.*)" is no number - the path stops here$', '«$1» не є числом - шлях закінчується тут'],
+        ['^No element has the id "(.*)" - check the name after #$', 'Жоден елемент не має id «$1» - перевірте ім’я після #'],
         // Canvas hint with the grid
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$', (m, h, k) => `${h ? (HINT[h] || h) + ' ' : ''}Прив’язка до сітки (${k}).`],
         ['^(.*?) ?Snap: ([\\d.]+)\\.$', (m, h, k) => `${h ? (HINT[h] || h) + ' ' : ''}Прив’язка: ${k}.`],
 
         // Code
         ['^(\\d+) lines · (.+)$', (m, k, s) => `${k} ${getPlural(k, 'рядок', 'рядки', 'рядків')} · ${formatSize(s)}`],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `Рядок ${l}, стовпець ${c}:`],
-        ['^Line (\\d+):$', (m, l) => `Рядок ${l}:`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `Рядок ${l}, стовпець ${c}: ${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `Рядок ${l}: ${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$', (m, a, b) => `Файл стиснуто: ${a} → ${b} ${getPlural(b, 'байт', 'байти', 'байтів')}`],
 
         // Properties

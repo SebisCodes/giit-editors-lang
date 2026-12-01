@@ -321,8 +321,10 @@ export default {
         'Values that start or end with spaces lose them (and leading spaces change the indentation).': '先頭や末尾に空白のある値はその空白を失います (先頭の空白はインデントも変えます)。',
 
         /* ---------- Problems in the code ---------- */
-        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name': 'インデントにタブがあります。SHLS はスペースしか数えないので、この行はセクション名として読まれます',
-        'SHLS readers ignore this line - its indentation does not fit the key block': 'SHLS のリーダーはこの行を無視します: インデントがキーブロックに合いません',
+        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name; indent it with spaces': 'インデントにタブがあります。SHLS はスペースしか数えないので、この行はセクション名として読まれます。スペースでインデントしてください',
+        'A tab in the indentation - SHLS counts spaces only, so the tab is passed over; indent with spaces': 'インデントにタブがあります。SHLS はスペースしか数えないので、このタブは読み飛ばされます。スペースでインデントしてください',
+        'The first line is read as a section name, as SHLS strips the text - remove its indentation': 'SHLS はテキスト先頭の空白を取り除くため、最初の行はセクション名として読まれます。インデントを削除してください',
+        'SHLS readers ignore this line - its indentation differs from the values of its record; indent it like them': 'SHLS のリーダーはこの行を無視します: インデントがレコードの値と異なります。値と同じインデントにしてください',
 
         /* Short words of the interface that the German pack keeps as they are */
         'Code': 'コード',
@@ -389,14 +391,14 @@ export default {
         ['^(\\d+) (?:error|errors)$', '$1 件のエラー'],
         ['^(\\d+) (?:note|notes)$', '$1 件の注意'],
         ['^· (\\d+) (?:note|notes)$', '· $1 件の注意'],
-        ['^Line (\\d+)$', '$1 行目'],
-        ['^Indented by (\\d+) (?:space|spaces) - not a whole level \\((\\d+) (?:space|spaces) per level\\)$', 'インデントが $1 スペースで、レベル単位になっていません (1 レベル $2 スペース)'],
+        ['^Indented by (\\d+) (?:space|spaces) - not a whole level of (\\d+) spaces; indent by a multiple of (\\d+)$', 'インデントが $1 スペースで、$2 スペース単位のレベルになっていません。$3 の倍数でインデントしてください'],
         ['^Indented (\\d+) levels deeper than the line above - one level at a time$', '上の行より $1 レベル深くインデントされています。1 レベルずつにしてください'],
         ['^"(.+)" has no key block yet - these lines are read as its keys \\(the key block follows the section name directly\\)$', '「$1」にはまだキーブロックがありません。これらの行はキーとして読まれます (キーブロックはセクション名のすぐ後に続きます)'],
         ['^The key "(.+)" is twice in the key block - only one of them keeps its values\\. Is the blank line between the key block and the records missing\\?$', 'キー「$1」がキーブロックに 2 回あります。値が残るのは片方だけです。キーブロックとレコードの間の空行が抜けていませんか？'],
         ['^"(.+)" looks like a value but stands in the key block - records follow the key block after exactly one blank line$', '「$1」は値のように見えますが、キーブロック内にあります。レコードはキーブロックの後、空行をちょうど 1 つ挟んで続きます'],
         ['^(\\d+) blank lines after the key block of "(.+)" - exactly one belongs there$', '「$2」のキーブロックの後に空行が $1 行あります。空行はちょうど 1 行にしてください'],
-        ['^This record of "(.+)" has (\\d+) of (\\d+) values - its last keys are missing in the data$', '「$1」のこのレコードは値が $3 個中 $2 個です。末尾のキーに対応する値がデータにありません'],
+        ['^This record of "(.+)" has (\\d+) of (\\d+) values - add the values of its last keys \\(- for an empty one\\)$', '「$1」のこのレコードは値が $3 個中 $2 個です。末尾のキーの値を追加してください (空の値は -)'],
+        ['^The section "(.+)" has no key block - put its keys on the lines below it, indented, or indent this line if it is a value$', 'セクション「$1」にキーブロックがありません。下の行にキーをインデントして書くか、この行が値ならインデントしてください'],
         ['^No blank line before this record of "(.+)" while the others have one - the record above may have more values than the key block \\((\\d+)\\)$', '「$1」のこのレコードの前に空行がありません (ほかのレコードにはあります)。上のレコードの値がキーブロック ($2) より多い可能性があります'],
         ['^A blank line inside a record of "(.+)" - the record may have fewer values than the key block \\((\\d+)\\)$', '「$1」のレコード内に空行があります。レコードの値がキーブロック ($2) より少ない可能性があります'],
 

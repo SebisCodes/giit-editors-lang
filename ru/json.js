@@ -50,6 +50,8 @@ const translateFound = s => (s === 'the end of the text' ? 'конец текс�
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "Здесь не хватает значения",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Показать или скрыть боковую панель',
         'Examples': 'Примеры',
@@ -469,7 +471,6 @@ export default {
             'Строка, продолженная на следующей строке через \\, - это JSON5, а не обычный JSON',
         'This comment /* is never closed with */': 'Этот комментарий /* не закрыт с помощью */',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u нужны четыре шестнадцатеричные цифры, например \\u00e9',
-        'A line break inside a string must be written as \\n': 'Перенос строки внутри строки нужно записывать как \\n',
         'A tab inside a string must be written as \\t': 'Табуляцию внутри строки нужно записывать как \\t',
         'A control character inside a string must be written as \\u0000 … \\u001f':
             'Управляющий символ внутри строки нужно записывать как \\u0000 … \\u001f',
@@ -527,6 +528,13 @@ export default {
             'Кавычки и скобки сами закрываются вокруг выделения; Enter после <code>{</code> или <code>[</code> делает отступ следующей строки.',
     },
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "Эта строка не закрыта до конца строки - добавьте закрывающий символ $1 (перенос внутри строки пишется как \\n)"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON пишет $1 строчными буквами - замените «$2» на «$1»"],
+        ["^\"(.*)\" is not a JSON value - write null$", "«$1» не является значением JSON - пишите null"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "Перед этой «$2» не хватает «$1» - скобка «$3» в строке $4 не закрыта"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "У этой «$1» нет открывающей «$2» - удалите её"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "После ключа «$1» не хватает «:» и значения"],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$', (m, l, s, jl, d) => `${l} ${getPlural(l, 'строка', 'строки', 'строк')} · ${formatSize(s)}${jl || ''}${d === ' · JSON with comments' ? ' · JSON с комментариями' : d || ''}`],
         ['^([\\d,]+) bytes$', (m, b) => formatSize(m)],
@@ -547,11 +555,9 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'проблема схемы', 'проблемы схемы', 'проблем схемы')} · ${j} ${getPlural(j, 'замечание', 'замечания', 'замечаний')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Строка $1, столбец $2'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$', 'Ключ «$1» встречается в этом объекте дважды - большинство программ сохраняют только последний'],
         ['^This string is never closed - a (.) is missing$', 'Эта строка не закрыта - не хватает $1'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Неизвестная экранирующая последовательность $1 в строке - пишите \\\\ для обратной косой черты'],
-        ['^The text ends here - a value and a (.) are missing$', 'Текст заканчивается здесь - не хватает значения и $1'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$', 'Неожиданно: «$1» - строке нужны кавычки; другие значения - это числа, true, false или null'],
         ['^A value is expected here - found (.*)$', (m, f) => `Здесь ожидается значение - найдено: ${translateFound(f)}`],
         ['^This (.) is never closed - a (.) is missing$', 'Эта $1 не закрыта - не хватает $2'],

@@ -3,6 +3,7 @@
    the color picker and the messages. What all editors share is in
    common.js; how the dictionaries are used is described in i18n.js.
    Names of drawings and elements are kept as they are and shown in "…". */
+import XML_CHECK from './xmlcheck.js';
 
 /* Names of the element types (LABELS in app.js). */
 const LABEL = {
@@ -67,6 +68,12 @@ const translateDrawings = n => (n === '1' ? 'tekening' : 'tekeningen');
 
 export default {
     text: {
+        ...XML_CHECK.text,
+        /* Notes on the values of a drawing (svg-check.js) */
+        'viewBox needs four numbers: min-x min-y width height': 'viewBox heeft vier getallen nodig: min-x min-y width height',
+        'viewBox has a negative width or height - the drawing is not shown': 'viewBox heeft een negatieve breedte of hoogte - de tekening wordt niet getoond',
+        'points needs pairs of numbers - one number is left over': 'points heeft getallenparen nodig - er blijft één getal over',
+        'The path data must start with M or m': 'De padgegevens moeten beginnen met M of m',
         'Show or hide the side panel': 'Het zijpaneel tonen of verbergen',
         'Examples': 'Voorbeelden',
         'Template': 'Sjabloon',
@@ -138,7 +145,6 @@ export default {
         'Shrink': 'Verkleinen',
         'Drag to change the width of the code area': 'Sleep om de breedte van het codevak te wijzigen',
         'Drag to change the width': 'Sleep om de breedte te wijzigen',
-        'Error in the code.': 'Fout in de code.',
         'The preview shows the last working version.': 'Het voorbeeld toont de laatste werkende versie.',
         'The preview shows the last working version': 'Het voorbeeld toont de laatste werkende versie',
         'Add xmlns': 'xmlns toevoegen',
@@ -513,16 +519,27 @@ export default {
     },
 
     patterns: [
+        ...XML_CHECK.patterns,
+        /* Notes on the values of a drawing (svg-check.js) */
+        ['^<(\\S+)> is no SVG element - check its spelling$', '<$1> is geen SVG-element - controleer de spelling'],
+        ['^(\\S+) is no SVG attribute - check its spelling$', '$1 is geen SVG-attribuut - controleer de spelling'],
+        ['^(\\S+)="(.*)" is no length - write a number, e.g\\. 10 or 10px$', '$1="$2" is geen lengte - schrijf een getal, bijvoorbeeld 10 of 10px'],
+        ['^(\\S+)="(.*)" is negative - use 0 or more$', '$1="$2" is negatief - gebruik 0 of meer'],
+        ['^(\\S+)="(.*)" is no number$', '$1="$2" is geen getal'],
+        ['^(\\S+)="(.*)" is no color - write e\\.g\\. #1a73e8, red or none$', '$1="$2" is geen kleur - schrijf bijvoorbeeld #1a73e8, red of none'],
+        ['^"(.*)" is no number - points holds x,y pairs$', '"$1" is geen getal - points bevat x,y-paren'],
+        ['^"(.*)" is no path command - the path stops here$', '"$1" is geen padopdracht - het pad stopt hier'],
+        ['^(\\S) needs 1 number - the path stops here$', '$1 heeft 1 getal nodig - het pad stopt hier'],
+        ['^(\\S) needs (\\d+) numbers - the path stops here$', '$1 heeft $2 getallen nodig - het pad stopt hier'],
+        ['^The flags of (\\S) are 0 or 1 - the path stops here$', 'De vlaggen van $1 zijn 0 of 1 - het pad stopt hier'],
+        ['^"(.*)" is no number - the path stops here$', '"$1" is geen getal - het pad stopt hier'],
+        ['^No element has the id "(.*)" - check the name after #$', 'Geen element heeft de id "$1" - controleer de naam na #'],
         // Canvas hint with the grid
         ['^(.*?) ?Snapping to a ([\\d.]+) grid\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}Springt op een raster van ${n}.`],
         ['^(.*?) ?Snap: ([\\d.]+)\\.$', (m, h, n) => `${h ? (HINT[h] || h) + ' ' : ''}Uitlijnen: ${n}.`],
 
         // Code
         ['^(\\d+) lines · (.+)$', (m, n, s) => `${n} ${n === '1' ? 'regel' : 'regels'} · ${s}`],
-        ['^Line (\\d+), column (\\d+):$', (m, l, c) => `Regel ${l}, kolom ${c}:`],
-        ['^Line (\\d+):$', (m, l) => `Regel ${l}:`],
-        ['^Line (\\d+), column (\\d+): (.*)$', (m, l, c, t) => `Regel ${l}, kolom ${c}: ${CODE_ERROR[t] || t}`],
-        ['^Line (\\d+): (.*)$', (m, l, t) => `Regel ${l}: ${CODE_ERROR[t] || t}`],
         ['^File shrunk: (\\d+) → (\\d+) bytes$', 'Bestand verkleind: $1 → $2 bytes'],
 
         // Properties

@@ -24,6 +24,27 @@ const translateFound = s => (s === 'the end of the text' ? 'o fim do texto' : s 
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "Esta diretiva (%…) é desconhecida ou está escrita errado - a maioria dos arquivos não precisa de nenhuma",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "Uma âncora ou tag está antes do \"-\" ou do \"?\" - coloque-a depois",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "Uma lista ou mapeamento em bloco não pode ficar dentro de [ ] ou { } - escreva-o ali em estilo flow",
+        "A key that is a list or mapping becomes text in most programs": "Uma chave que é uma lista ou um mapeamento vira texto na maioria dos programas",
+        "The aliases expand to too many values": "Os aliases se expandem em valores demais",
+        "A \",\" or \":\" is missing between the entries": "Falta uma \",\" ou um \":\" entre as entradas",
+        "A space is missing after \":\" - write \"key: value\"": "Falta um espaço depois de \":\" - escreva \"chave: valor\"",
+        "A space is missing before # - a comment starts after a space": "Falta um espaço antes de # - um comentário começa depois de um espaço",
+        "A \"-\" is missing at the start of this item": "Falta um \"-\" no início deste item",
+        "A space is missing after the anchor or tag": "Falta um espaço depois da âncora ou da tag",
+        "A \":\" is missing after this key": "Falta um \":\" depois desta chave",
+        "The items of a list start in one column - line up this \"-\" with the one above": "Os itens de uma lista começam na mesma coluna - alinhe este \"-\" com o de cima",
+        "A line with --- is missing after the directives (%…)": "Falta uma linha com --- depois das diretivas (%…)",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "Uma âncora ou alias que termina com \":\" é ambíguo - coloque um espaço antes do \":\"",
+        "This tag is unknown - its value is read as it is written": "Esta tag é desconhecida - seu valor é lido como está escrito",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "O texto termina nas aspas antes deste trecho - escreva um ' dentro de '…' como '' e um \" dentro de \"…\" como \\\"",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "Esta linha está mais recuada que a linha de cima, cuja chave já tem um valor - alinhe-a com essa chave",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "Esta linha não tem \":\" - um mapeamento se escreve \"chave: valor\", uma lista \"- valor\"",
+        'A comma is missing between the entries': 'Falta uma vírgula entre as entradas',
+        'One comma too many - a value is missing here': 'Uma vírgula a mais - falta um valor aqui',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Mostrar ou ocultar o painel lateral',
         'Examples': 'Exemplos',
@@ -450,6 +471,10 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Escape desconhecido $1 em um texto - escreva \\\\ para uma barra invertida'],
+        ['^This (.) is never closed - a (.) is missing$', 'Este $1 nunca é fechado - falta um $2'],
+        ['^This string is never closed - a (.) is missing$', 'Este texto nunca é fechado - falta um $1'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', (m, l, kb) => `${l} ${getPlural(l, 'linha', 'linhas')} · ${kb}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} bytes`],
@@ -470,7 +495,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'aviso', 'avisos')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'problema de schema', 'problemas de schema')} · ${j} ${getPlural(j, 'aviso', 'avisos')}`.replaceAll('schema', 'esquema')],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'aviso', 'avisos')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Linha $1, coluna $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', 'A chave "$1" aparece duas vezes neste mapeamento - a maioria dos programas mantém só a última'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', 'O alias *$1 não tem uma âncora &$2 antes dele'],
         ['^The YAML parser stopped: (.*)$', 'O analisador YAML parou: $1'],

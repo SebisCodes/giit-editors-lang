@@ -528,6 +528,8 @@ export default {
             'Референс кредитора начинается с RF и двух контрольных цифр, от 5 до 25 символов',
         'The check digits of the creditor reference do not match': 'Контрольные цифры референса кредитора не совпадают',
         'The code has no content yet': 'У кода пока нет содержимого',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'Эта строка не соответствует формату «key: value», поэтому строки оформления над «---» читаются как содержимое - запишите её как key: value или поставьте # в начале для комментария',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'Это похоже на ссылку, но в ней есть пробел, поэтому она читается как текст - в адресе пишите пробел как %20',
         'The address contains spaces - encode them as %20': 'Адрес содержит пробелы - закодируйте их как %20',
         'The address has no https:// - some scanners show it as text instead of opening it':
             'В адресе нет https:// - некоторые сканеры показывают его как текст, а не открывают',
@@ -634,7 +636,6 @@ export default {
         ['^(\\d+) (?:line|lines) · (.+)$', (m, l, s) => `${l} ${getPlural(l, 'строка', 'строки', 'строк')} · ${formatSize(s)}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'ошибка', 'ошибки', 'ошибок')}`],
         ['^(· )?(\\d+) (?:note|notes)$', (m, p, k) => `${p || ''}${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
-        ['^Line (\\d+)$', 'Строка $1'],
 
         /* ---------- Check ---------- */
         ['^- repairs about (\\d+) %$', '- исправляет около $1 %'],
@@ -676,6 +677,10 @@ export default {
         ['^A logo takes away part of the code: error correction Q or H keeps it readable \\(now ([LMQH])\\)$',
             'Логотип закрывает часть кода: коррекция ошибок Q или H сохраняет его читаемым (сейчас $1)'],
         ['^Unknown key "(.+)" - it is kept, but has no effect$', 'Неизвестный ключ «$1» - он сохраняется, но ни на что не влияет'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', 'Неизвестный ключ «$1» - он ни на что не влияет; вы имели в виду «$2»?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '«$1» похоже на строку оформления, но за ней нет строки «---» - весь текст считается содержимым; добавьте строку «---» под строками оформления'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Начало «$1» не является датой - запишите его как YYYYMMDD или YYYYMMDDTHHMMSS'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Конец «$1» не является датой - запишите его как YYYYMMDD или YYYYMMDDTHHMMSS'],
         ['^"(.+)" is set twice - the last line counts$', '«$1» задан дважды - действует последняя строка'],
         ['^"(.+)" is not valid \\(([^()]+)\\) - the default is used$', (m, v, h) => `«${v}» - недопустимое значение (${translateHint(h)}) - используется значение по умолчанию`],
         ['^An IBAN of ([A-Z]{2}) has (\\d+) characters, this one (\\d+)$', (m, c, a, b) => `IBAN страны ${c} состоит из ${a} ${getPlural(a, 'символа', 'символов', 'символов')}, а этот - из ${b}`],

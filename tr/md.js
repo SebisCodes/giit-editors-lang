@@ -304,6 +304,8 @@ export default {
         'The document and its pictures are removed from this browser for good. Download it first if you want to keep a copy.': 'Belge ve resimleri bu tarayıcıdan kalıcı olarak kaldırılır. Bir kopyasını saklamak istiyorsanız önce indirin.',
         '$$ is never closed - add a line with $$ after the formula': '$$ hiç kapatılmamış - formülden sonra $$ içeren bir satır ekleyin',
         'Code': 'Kod',
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        "The comment <!-- is never closed - add -->": "<!-- yorumu hiç kapatılmamış - --> ekleyin",
     },
     html: {
         '<b>Export</b> also has <b>Open in another editor</b>: it converts the document and opens it as a new document there. Anything the other format cannot hold is listed first.':
@@ -342,6 +344,23 @@ export default {
             'Bir listede <kbd>Enter</kbd> sonraki öğeyi başlatır (<code>-</code>, <code>1.</code>, <code>- [ ]</code>, <code>&gt;</code>); boş bir öğede listeyi bitirir. <code>* _ ` ~ $ [ (</code> bir seçimin etrafında kendiliğinden kapanır.',
     },
     patterns: [
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        ["^The tag <(\\S+) is not ended with > before the next < - add >$", "<$1 etiketi sonraki < öncesinde > ile bitirilmemiş - > ekleyin"],
+        ["^The quote of (\\S+)=([\"\\'])… is never closed - add ([\"\\']) after the value$", "$1=$2… tırnağı hiç kapatılmamış - değerden sonra $3 ekleyin"],
+        ["^Text right after the closing quote of (\\S+) - add a space before the next attribute or remove a quote$", "$1 özniteliğinin kapanış tırnağından hemen sonra metin var - sonraki öznitelikten önce bir boşluk ekleyin veya bir tırnağı kaldırın"],
+        ["^The tag <(\\S+) is never closed with >$", "<$1 etiketi hiçbir zaman > ile kapatılmamış"],
+        ["^The attribute (\\S+) is given twice in <(\\S+)> - the browser uses the first one$", "$1 özniteliği <$2> içinde iki kez verilmiş - tarayıcı ilkini kullanır"],
+        ["^<(\\S+)\\/> - in HTML only void elements \\(like <br>\\) close themselves; add <\\/(\\S+)>$", "<$1/> - HTML’de yalnızca boş öğeler (<br> gibi) kendini kapatır; </$2> ekleyin"],
+        ["^<(\\S+)> is never closed - add <\\/(\\S+)>$", "<$1> hiç kapatılmamış - </$2> ekleyin"],
+        ["^<\\/(\\S+)> - <(\\S+)> has no end tag$", "</$1> - <$2> öğesinin bitiş etiketi yoktur"],
+        ["^<\\/(\\S+)> without an opening <(\\S+)>$", "Açan <$2> olmadan </$1>"],
+        ["^<(\\S+)> is not closed before <\\/(\\S+)> - add <\\/(\\S+)> first$", "<$1>, </$2> öncesinde kapatılmamış - önce </$3> ekleyin"],
+        ["^The (link|picture) (.+) is never closed - add \\) after the address$", (m, what, code) => `${what === 'link' ? 'Bağlantı' : 'Resim'} ${code} hiç kapatılmamış - adresten sonra ) ekleyin`],
+        ["^This (link|picture) is shown as text - write the address without spaces \\(a space as %20\\) or in <…>$", (m, what) => `Bu ${what === 'link' ? 'bağlantı' : 'resim'} metin olarak gösteriliyor - adresi boşluksuz (boşluğu %20 olarak) veya <…> içinde yazın`],
+        ["^The reference \\[(.+)\\] has no definition - add a line \\[(.+)\\]: address$", "[$1] başvurusunun tanımı yok - bir [$2]: adres satırı ekleyin"],
+        ["^This (\\$\\$?) starts math that is never closed - add (\\$\\$?) after the formula \\(or write \\\\\\$ for a dollar sign\\)$", (m, marker) => `Bu ${marker} hiç kapatılmayan bir formül başlatıyor - formülden sonra ${marker} ekleyin (veya dolar işareti için \\$ yazın)`],
+        ["^Add a space after (#+) to make this line a heading$", "Bu satırı başlık yapmak için $1 sonrasına bir boşluk ekleyin"],
+        ["^The separator line has (\\d+) (?:cell|cells), the header has (\\d+) - the table is shown as text; write one --- per column$", (m, k, h) => `Ayırıcı satırda ${k} hücre var, başlık satırında ${h} - tablo metin olarak gösteriliyor; her sütun için bir --- yazın`],
         ['^(\\d+) lines · ([\\d.]+ K?B) · (\\d+) (?:word|words)$', (m, l, kb, w) => `${l} satır · ${kb} · ${w} kelime`],
         ['^\\.md and (\\d+) (?:picture|pictures)$', (m, k) => `.md ve ${k} resim`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} bayt`],
@@ -349,7 +368,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} hata`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} not`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} not`],
-        ['^Line (\\d+)$', 'Satır $1'],
         ['^The preview failed: (.*)$', 'Önizleme başarısız oldu: $1'],
         ['^The preview stopped at an unexpected problem: (.*)$', 'Önizleme beklenmeyen bir sorunda durdu: $1'],
         ['^Picture "(.+)" not found - drag the picture into the editor \\(or add it in the Pictures tab\\)$', '“$1” resmi bulunamadı - resmi editöre sürükleyin (veya Resimler sekmesinde ekleyin)'],

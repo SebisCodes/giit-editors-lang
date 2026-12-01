@@ -6,6 +6,7 @@
    Turkish text. */
 
 import { formatTime, formatThousands } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* "1,234" -> "1.234" (Turkish thousands separator) */
 
@@ -21,6 +22,7 @@ const formatSize = s => s.replace(/^([\d,]+) bytes$/, (m, k) => `${formatThousan
 
 export default {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': 'Yan paneli göster veya gizle',
         'Examples': 'Örnekler',
         'Template': 'Şablon',
@@ -303,7 +305,6 @@ export default {
         '.xml downloaded': '.xml indirildi',
         'Add': 'Ekle',
         'Replace': 'Değiştir',
-        'The document is empty - an XML document needs one root element': 'Belge boş - bir XML belgesi bir kök öğe gerektirir',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written': 'DTD yüklenmedi: editör hiçbir zaman harici DTD’leri veya varlıkları okumaz, varlık başvuruları yazıldığı gibi kalır',
         'Entities of the DTD are not expanded: references to them stay as written': 'DTD’nin varlıkları genişletilmez: onlara yapılan başvurular yazıldığı gibi kalır',
     },
@@ -338,6 +339,7 @@ export default {
             'Satırları yorum satırına dönüştür veya yorumdan çıkar (<code>&lt;!-- --&gt;</code>)',
     },
     patterns: [
+        ...XML_CHECK.patterns,
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', 'Öğeler $1 düzeyden daha derin iç içe - düzenleyici en fazla $2 düzey okur'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$', (m, l, kb, e) => `${l} satır · ${kb}${e ? ` · ${e} öğe` : ''}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} bayt`],
@@ -351,14 +353,8 @@ export default {
         ['^(\\d+) (?:child element|child elements)$', (m, k) => `${k} alt öğe`],
         ['^(\\d+) (?:character|characters)$', (m, k) => `${k} karakter`],
         ['^ZIP downloaded with (\\d+) files$', '$1 dosya içeren ZIP indirildi'],
-        ['^(\\d+) (?:error|errors)$', (m, k) => `${k} hata`],
-        ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} not`],
-        ['^(\\d+) (?:note|notes)$', (m, k) => `${k} not`],
         ['^Line (\\d+):(\\d+)$', 'Satır $1:$2'],
-        ['^Not well-formed: (.*)$', 'İyi biçimli değil: $1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$', '“$1” ad alanı öneki bildirilmemiş - $2 ekleyin'],
         ['^The id "(.*)" is used twice$', '“$1” id’si iki kez kullanılmış'],
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$', '“$1” geçerli bir XML adı değil - adlar bir harf veya _ ile başlar ve boşluk içermez'],
         ['^The element already has an attribute "(.+)"$', 'Öğenin zaten “$1” özniteliği var'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', '“$1” özniteliği kaldırıldı - “Geri al” geri getirir'],
         ['^<(.+)> removed - "Undo" brings it back$', '<$1> kaldırıldı - “Geri al” geri getirir'],

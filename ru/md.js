@@ -382,6 +382,8 @@ export default {
         'Format': 'Формат',
         'Token': 'Токен',
         'Name': 'Имя',
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        "The comment <!-- is never closed - add -->": "Комментарий <!-- не закрыт - добавьте -->",
     },
     html: {
         '<b>Export</b> also has <b>Open in another editor</b>: it converts the document and opens it as a new document there. Anything the other format cannot hold is listed first.':
@@ -427,6 +429,23 @@ export default {
             '<kbd>Enter</kbd> в списке начинает следующий пункт (<code>-</code>, <code>1.</code>, <code>- [ ]</code>, <code>&gt;</code>); на пустом пункте список заканчивается. <code>* _ ` ~ $ [ (</code> сами закрываются вокруг выделения.',
     },
     patterns: [
+        /* ---------- Problems with their exact place (CSS, JavaScript, raw HTML, Markdown) ---------- */
+        ["^The tag <(\\S+) is not ended with > before the next < - add >$", "Тег <$1 не завершён символом > до следующего < - добавьте >"],
+        ["^The quote of (\\S+)=([\"\\'])… is never closed - add ([\"\\']) after the value$", "Кавычка в $1=$2… не закрыта - добавьте $3 после значения"],
+        ["^Text right after the closing quote of (\\S+) - add a space before the next attribute or remove a quote$", "Текст сразу после закрывающей кавычки атрибута $1 - добавьте пробел перед следующим атрибутом или удалите кавычку"],
+        ["^The tag <(\\S+) is never closed with >$", "Тег <$1 не закрыт символом >"],
+        ["^The attribute (\\S+) is given twice in <(\\S+)> - the browser uses the first one$", "Атрибут $1 указан в <$2> дважды - браузер использует первый"],
+        ["^<(\\S+)\\/> - in HTML only void elements \\(like <br>\\) close themselves; add <\\/(\\S+)>$", "<$1/> - в HTML сами закрываются только пустые элементы (как <br>); добавьте </$2>"],
+        ["^<(\\S+)> is never closed - add <\\/(\\S+)>$", "<$1> не закрыт - добавьте </$2>"],
+        ["^<\\/(\\S+)> - <(\\S+)> has no end tag$", "</$1> - у <$2> нет закрывающего тега"],
+        ["^<\\/(\\S+)> without an opening <(\\S+)>$", "</$1> без открывающего <$2>"],
+        ["^<(\\S+)> is not closed before <\\/(\\S+)> - add <\\/(\\S+)> first$", "<$1> не закрыт перед </$2> - сначала добавьте </$3>"],
+        ["^The (link|picture) (.+) is never closed - add \\) after the address$", (m, what, code) => `${what === 'link' ? 'Ссылка' : 'Изображение'} ${code} не ${what === 'link' ? 'закрыта' : 'закрыто'} - добавьте ) после адреса`],
+        ["^This (link|picture) is shown as text - write the address without spaces \\(a space as %20\\) or in <…>$", (m, what) => `${what === 'link' ? 'Эта ссылка показана' : 'Это изображение показано'} как текст - напишите адрес без пробелов (пробел как %20) или в <…>`],
+        ["^The reference \\[(.+)\\] has no definition - add a line \\[(.+)\\]: address$", "Для метки [$1] нет определения - добавьте строку [$2]: адрес"],
+        ["^This (\\$\\$?) starts math that is never closed - add (\\$\\$?) after the formula \\(or write \\\\\\$ for a dollar sign\\)$", (m, marker) => `Этот ${marker} начинает формулу, которая не закрыта - добавьте ${marker} после формулы (или напишите \\$ для знака доллара)`],
+        ["^Add a space after (#+) to make this line a heading$", "Добавьте пробел после $1, чтобы эта строка стала заголовком"],
+        ["^The separator line has (\\d+) (?:cell|cells), the header has (\\d+) - the table is shown as text; write one --- per column$", (m, k, h) => `В строке-разделителе ${k} ${getPlural(k, 'ячейка', 'ячейки', 'ячеек')}, а в заголовке ${h} - таблица показана как текст; напишите по одному --- на столбец`],
         /* ---------- Status lines ---------- */
         ['^(\\d+) lines · ([\\d.]+ K?B) · (\\d+) (?:word|words)$', (m, l, s, w) => `${l} ${getPlural(l, 'строка', 'строки', 'строк')} · ${formatSize(s)} · ${w} ${getPlural(w, 'слово', 'слова', 'слов')}`],
         ['^\\.md and (\\d+) (?:picture|pictures)$', (m, k) => `.md и ${k} ${getPlural(k, 'изображение', 'изображения', 'изображений')}`],
@@ -437,7 +456,6 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'ошибка', 'ошибки', 'ошибок')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
-        ['^Line (\\d+)$', 'Строка $1'],
         ['^The preview failed: (.*)$', 'Предпросмотр не удался: $1'],
         ['^The preview stopped at an unexpected problem: (.*)$', 'Предпросмотр остановлен из-за неожиданной проблемы: $1'],
         ['^Picture "(.+)" not found - drag the picture into the editor \\(or add it in the Pictures tab\\)$', 'Изображение «$1» не найдено - перетащите изображение в редактор (или добавьте его во вкладке «Изображения»)'],

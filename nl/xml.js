@@ -6,6 +6,7 @@
    Dutch text. */
 
 import { formatTime, formatSize, formatThousands, getPlural } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* "1,234" -> "1.234" (Dutch thousands separator) */
 
@@ -15,6 +16,7 @@ import { formatTime, formatSize, formatThousands, getPlural } from './format.js'
 
 export default {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': 'Het zijpaneel tonen of verbergen',
         'Examples': 'Voorbeelden',
         'Template': 'Sjabloon',
@@ -327,7 +329,6 @@ export default {
         'Replace': 'Vervangen',
 
         /* ---------- Problems (xml.js) ---------- */
-        'The document is empty - an XML document needs one root element': 'Het document is leeg - een XML-document heeft één wortelelement nodig',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written':
             'De DTD wordt niet geladen: de editor leest nooit externe DTD\'s of entiteiten, entiteitsverwijzingen blijven zoals ze geschreven zijn',
         'Entities of the DTD are not expanded: references to them stay as written': 'Entiteiten van de DTD worden niet uitgevouwen: verwijzingen ernaar blijven zoals ze geschreven zijn',
@@ -375,6 +376,7 @@ export default {
     },
 
     patterns: [
+        ...XML_CHECK.patterns,
         /* ---------- Status lines ---------- */
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', 'De elementen zijn meer dan $1 niveaus diep genest - de editor leest er hoogstens $2'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$', (m, l, kb, e) => `${l} ${getPlural(l, 'regel', 'regels')} · ${formatSize(kb)}${e ? ` · ${e} ${getPlural(e, 'element', 'elementen')}` : ''}`],
@@ -391,16 +393,10 @@ export default {
         ['^ZIP downloaded with (\\d+) files$', 'ZIP met $1 bestanden gedownload'],
 
         /* Problems above the code */
-        ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'fout', 'fouten')}`],
-        ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
-        ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
         ['^Line (\\d+):(\\d+)$', 'Regel $1:$2'],
-        ['^Not well-formed: (.*)$', 'Niet welgevormd: $1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$', 'Het naamruimteprefix "$1" is niet gedeclareerd - voeg $2 toe'],
         ['^The id "(.*)" is used twice$', 'De id "$1" wordt twee keer gebruikt'],
 
         /* ---------- Tree ---------- */
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$', '"$1" is geen geldige XML-naam - namen beginnen met een letter of _ en hebben geen spaties'],
         ['^The element already has an attribute "(.+)"$', 'Het element heeft al een attribuut "$1"'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', 'Attribuut "$1" verwijderd - "Ongedaan maken" haalt het terug'],
         ['^<(.+)> removed - "Undo" brings it back$', '<$1> verwijderd - "Ongedaan maken" haalt het terug'],

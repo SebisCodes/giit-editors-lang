@@ -24,6 +24,8 @@ const translateFound = s => (s === 'the end of the text' ? 'o fim do texto' : s 
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "A value is missing here": "Falta um valor aqui",
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Mostrar ou ocultar o painel lateral',
         'Examples': 'Exemplos',
@@ -413,7 +415,6 @@ export default {
         'A string continued on the next line with \\ is JSON5, not plain JSON': 'Um texto continuado na próxima linha com \\ é JSON5, não JSON puro',
         'This comment /* is never closed with */': 'Este comentário /* nunca é fechado com */',
         '\\u needs four hexadecimal digits, e.g. \\u00e9': '\\u precisa de quatro dígitos hexadecimais, p. ex. é',
-        'A line break inside a string must be written as \\n': 'Uma quebra de linha dentro de um texto deve ser escrita como \\n',
         'A tab inside a string must be written as \\t': 'Uma tabulação dentro de um texto deve ser escrita como \\t',
         'A control character inside a string must be written as \\u0000 … \\u001f': 'Um caractere de controle dentro de um texto deve ser escrito como \\u0000 … \\u001f',
         'A value is missing': 'Falta um valor',
@@ -465,6 +466,13 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ["^This string is not closed before the end of the line - add the closing (.) \\(a line break inside a string is written as \\\\n\\)$", "Este texto não é fechado antes do fim da linha - acrescente o $1 de fechamento (uma quebra de linha dentro de um texto se escreve \\n)"],
+        ["^JSON writes (true|false|null) in small letters - change \"(.*)\" to \"(?:true|false|null)\"$", "JSON escreve $1 em minúsculas - troque \"$2\" por \"$1\""],
+        ["^\"(.*)\" is not a JSON value - write null$", "\"$1\" não é um valor JSON - escreva null"],
+        ["^A \"(.)\" is missing before this \"(.)\" - the \"(.)\" on line (\\d+) is never closed$", "Falta um \"$1\" antes deste \"$2\" - o \"$3\" da linha $4 nunca é fechado"],
+        ["^This \"(.)\" has no opening \"(.)\" - remove it$", "Este \"$1\" não tem um \"$2\" de abertura - remova-o"],
+        ["^A \":\" and a value are missing after the key \"(.*)\"$", "Faltam um \":\" e um valor depois da chave \"$1\""],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)( · JSON Lines)?( · JSON5| · JSON with comments)?$', (m, l, kb, jl, d) => `${l} ${getPlural(l, 'linha', 'linhas')} · ${kb}${jl ? ' · JSON Lines' : ''}${d === ' · JSON with comments' ? ' · JSON com comentários' : d || ''}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} bytes`],
@@ -485,11 +493,9 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'aviso', 'avisos')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'problema de schema', 'problemas de schema')} · ${j} ${getPlural(j, 'aviso', 'avisos')}`.replaceAll('schema', 'esquema')],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'aviso', 'avisos')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Linha $1, coluna $2'],
         ['^The key "(.*)" is twice in this object - most programs keep only the last one$', 'A chave "$1" aparece duas vezes neste objeto - a maioria dos programas mantém só a última'],
         ['^This string is never closed - a (.) is missing$', 'Este texto nunca é fechado - falta um $1'],
         ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Escape desconhecido $1 em um texto - escreva \\\\ para uma barra invertida'],
-        ['^The text ends here - a value and a (.) are missing$', 'O texto termina aqui - faltam um valor e um $1'],
         ['^Unexpected "(.*)" - a string needs quotes; other values are numbers, true, false or null$', '"$1" inesperado - um texto precisa estar entre aspas; os outros valores são números, true, false ou null'],
         ['^A value is expected here - found (.*)$', (m, f) => `Um valor é esperado aqui - encontrado: ${translateFound(f)}`],
         ['^This (.) is never closed - a (.) is missing$', 'Este $1 nunca é fechado - falta um $2'],

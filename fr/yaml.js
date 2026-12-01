@@ -37,6 +37,27 @@ const translateFound = s => (s === 'the end of the text' ? 'la fin du texte' : s
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This directive (%…) is unknown or written wrongly - most files need none": "Cette directive (%…) est inconnue ou mal écrite - la plupart des fichiers n’en ont pas besoin",
+        "An anchor or tag stands before the \"-\" or \"?\" - put it after them": "Une ancre ou une balise se trouve avant le « - » ou le « ? » - placez-la après",
+        "A block list or mapping cannot stand inside [ ] or { } - write it in flow style there": "Une liste ou un dictionnaire en bloc ne peut pas se trouver dans [ ] ou { } - écrivez-le en style flux à cet endroit",
+        "A key that is a list or mapping becomes text in most programs": "Une clé qui est une liste ou un dictionnaire devient du texte dans la plupart des programmes",
+        "The aliases expand to too many values": "Les alias se développent en trop de valeurs",
+        "A \",\" or \":\" is missing between the entries": "Il manque une « , » ou un « : » entre les entrées",
+        "A space is missing after \":\" - write \"key: value\"": "Il manque une espace après « : » - écrivez « clé: valeur »",
+        "A space is missing before # - a comment starts after a space": "Il manque une espace avant # - un commentaire commence après une espace",
+        "A \"-\" is missing at the start of this item": "Il manque un « - » au début de cet élément",
+        "A space is missing after the anchor or tag": "Il manque une espace après l’ancre ou la balise",
+        "A \":\" is missing after this key": "Il manque un « : » après cette clé",
+        "The items of a list start in one column - line up this \"-\" with the one above": "Les éléments d’une liste commencent dans la même colonne - alignez ce « - » sur celui du dessus",
+        "A line with --- is missing after the directives (%…)": "Il manque une ligne --- après les directives (%…)",
+        "An anchor or alias that ends with \":\" is unclear - put a space before the \":\"": "Une ancre ou un alias qui se termine par « : » est ambigu - mettez une espace avant le « : »",
+        "This tag is unknown - its value is read as it is written": "Cette balise est inconnue - sa valeur est lue telle qu’elle est écrite",
+        "The string ends at the quote before this text - write a ' inside '…' as '', or a \" inside \"…\" as \\\"": "La chaîne se termine au guillemet qui précède ce texte - écrivez un ' dans '…' sous la forme '' et un \" dans \"…\" sous la forme \\\"",
+        "This line is indented deeper than the line above, whose key already has a value - line it up with that key": "Cette ligne est plus indentée que la ligne du dessus, dont la clé a déjà une valeur - alignez-la sur cette clé",
+        "This line has no \":\" - a mapping writes \"key: value\", a list \"- value\"": "Cette ligne n’a pas de « : » - un dictionnaire s’écrit « clé: valeur », une liste « - valeur »",
+        'A comma is missing between the entries': 'Il manque une virgule entre les entrées',
+        'One comma too many - a value is missing here': 'Une virgule de trop - il manque une valeur ici',
         /* ---------- Template placeholders (?template=): views of the tree, box, side panel ---------- */
         'Show or hide the side panel': 'Afficher ou masquer le panneau latéral',
         'Examples': 'Exemples',
@@ -463,6 +484,10 @@ export default {
     },
 
     patterns: [
+        /* ---------- Problems at their exact place ---------- */
+        ['^Unknown escape (\\\\.?) in a string - write \\\\\\\\ for a backslash$', 'Échappement inconnu $1 dans une chaîne - écrivez \\\\ pour une barre oblique inverse'],
+        ['^This (.) is never closed - a (.) is missing$', 'Ce $1 n’est jamais fermé - il manque un $2'],
+        ['^This string is never closed - a (.) is missing$', 'Cette chaîne n’est jamais fermée - il manque un $1'],
         /* ---------- Status lines ---------- */
         ['^(\\d+) (?:line|lines) · ([\\d.]+ K?B)$', (m, l, kb) => `${l} ${getPlural(l, 'ligne', 'lignes')} · ${formatSize(kb)}`],
         ['^([\\d,]+) bytes$', (m, b) => `${formatThousands(b)} octets`],
@@ -483,7 +508,6 @@ export default {
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'remarque', 'remarques')}`],
         ['^· (\\d+) (?:schema problem|schema problems) · (\\d+) (?:note|notes)$', (m, k, j) => `· ${k} ${getPlural(k, 'problème de schéma', 'problèmes de schéma')} · ${j} ${getPlural(j, 'remarque', 'remarques')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'remarque', 'remarques')}`],
-        ['^Line (\\d+), column (\\d+)$', 'Ligne $1, colonne $2'],
         ['^The key "(.*)" is twice in this mapping - most programs keep only the last one$', 'La clé « $1 » figure deux fois dans ce dictionnaire - la plupart des programmes ne gardent que la dernière'],
         ['^The alias \\*(.+) has no anchor &(.+) before it$', 'L’alias *$1 n’a pas d’ancre &$2 avant lui'],
         ['^The YAML parser stopped: (.*)$', 'L’analyseur YAML s’est arrêté : $1'],

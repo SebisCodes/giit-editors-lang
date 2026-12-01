@@ -336,8 +336,10 @@ export default {
         'Values that start or end with spaces lose them (and leading spaces change the indentation).': 'Waarden die met spaties beginnen of eindigen, verliezen die (en spaties vooraan wijzigen de inspringing).',
 
         /* ---------- Problems in the code ---------- */
-        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name': 'Een tab in de inspringing - SHLS telt alleen spaties, dus deze regel wordt als sectienaam gelezen',
-        'SHLS readers ignore this line - its indentation does not fit the key block': 'SHLS-lezers negeren deze regel - de inspringing past niet bij het sleutelblok',
+        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name; indent it with spaces': 'Een tab in de inspringing - SHLS telt alleen spaties, dus deze regel wordt als sectienaam gelezen; laat hem inspringen met spaties',
+        'A tab in the indentation - SHLS counts spaces only, so the tab is passed over; indent with spaces': 'Een tab in de inspringing - SHLS telt alleen spaties, dus de tab wordt overgeslagen; spring in met spaties',
+        'The first line is read as a section name, as SHLS strips the text - remove its indentation': 'De eerste regel wordt als sectienaam gelezen, omdat SHLS de witruimte aan het begin van de tekst weghaalt - haal de inspringing weg',
+        'SHLS readers ignore this line - its indentation differs from the values of its record; indent it like them': 'SHLS-lezers negeren deze regel - de inspringing wijkt af van die van de waarden van zijn record; laat hem net zo ver inspringen als zij',
 
         /* ---------- Single words ---------- */
         'Export': 'Exporteren',
@@ -401,14 +403,14 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'fout', 'fouten')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'opmerking', 'opmerkingen')}`],
-        ['^Line (\\d+)$', 'Regel $1'],
-        ['^Indented by (\\d+) (?:space|spaces) - not a whole level \\((\\d+) (?:space|spaces) per level\\)$', (m, k, l) => `${k} ${getPlural(k, 'spatie', 'spaties')} ingesprongen - geen heel niveau (${l} ${getPlural(l, 'spatie', 'spaties')} per niveau)`],
+        ['^Indented by (\\d+) (?:space|spaces) - not a whole level of (\\d+) spaces; indent by a multiple of (\\d+)$', (m, a, b, c) => `${a} ${getPlural(a, 'spatie', 'spaties')} ingesprongen - geen heel niveau van ${b} spaties; spring in met een veelvoud van ${c}`],
         ['^Indented (\\d+) levels deeper than the line above - one level at a time$', '$1 niveaus dieper ingesprongen dan de regel erboven - één niveau tegelijk'],
         ['^"(.+)" has no key block yet - these lines are read as its keys \\(the key block follows the section name directly\\)$', '"$1" heeft nog geen sleutelblok - deze regels worden als de sleutels gelezen (het sleutelblok volgt direct op de sectienaam)'],
         ['^The key "(.+)" is twice in the key block - only one of them keeps its values\\. Is the blank line between the key block and the records missing\\?$', 'De sleutel "$1" staat twee keer in het sleutelblok - maar één ervan behoudt zijn waarden. Ontbreekt de lege regel tussen het sleutelblok en de records?'],
         ['^"(.+)" looks like a value but stands in the key block - records follow the key block after exactly one blank line$', '"$1" lijkt een waarde maar staat in het sleutelblok - records volgen na precies één lege regel op het sleutelblok'],
         ['^(\\d+) blank lines after the key block of "(.+)" - exactly one belongs there$', '$1 lege regels na het sleutelblok van "$2" - daar hoort er precies één'],
-        ['^This record of "(.+)" has (\\d+) of (\\d+) values - its last keys are missing in the data$', 'Dit record van "$1" heeft $2 van $3 waarden - de laatste sleutels ontbreken in de gegevens'],
+        ['^This record of "(.+)" has (\\d+) of (\\d+) values - add the values of its last keys \\(- for an empty one\\)$', 'Dit record van "$1" heeft $2 van $3 waarden - vul de waarden van de laatste sleutels aan (- voor een lege waarde)'],
+        ['^The section "(.+)" has no key block - put its keys on the lines below it, indented, or indent this line if it is a value$', 'De sectie "$1" heeft geen sleutelblok - zet de sleutels ingesprongen op de regels eronder, of laat deze regel inspringen als het een waarde is'],
         ['^No blank line before this record of "(.+)" while the others have one - the record above may have more values than the key block \\((\\d+)\\)$', 'Geen lege regel vóór dit record van "$1", terwijl de andere er een hebben - het record erboven heeft misschien meer waarden dan het sleutelblok ($2)'],
         ['^A blank line inside a record of "(.+)" - the record may have fewer values than the key block \\((\\d+)\\)$', 'Een lege regel binnen een record van "$1" - het record heeft misschien minder waarden dan het sleutelblok ($2)'],
 

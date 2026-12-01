@@ -15,6 +15,11 @@ const SEPS = { comma: 'カンマ', semicolon: 'セミコロン', tab: 'タブ', 
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "この引用符は閉じられていません。ファイルの残りが 1 つのフィールドとして読み込まれます。フィールドの終わりに閉じ引用符を追加してください",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "フィールドの閉じ引用符の後にテキストがあります。引用符で囲んだフィールド内の引用符は 2 つ重ねて書きます (\"\")",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "引用符で始まらないフィールドの中に引用符があります。フィールドを引用符で囲み、この引用符を 2 つ重ねて書いてください (\"\")",
+        "An empty line is read as a row with one empty field - remove it": "空の行は空のフィールドが 1 つある行として読み込まれます。削除してください",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': 'サイドパネルを表示または非表示',
         'Examples': 'サンプル',
@@ -336,10 +341,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': 'ZIP をダウンロードしました: CSV、TSV、JSON、Markdown、HTML、XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field': 'この引用符は閉じられていません。ファイルの残りがすべて 1 つのフィールドになります',
-        'Text after the closing quote of a field': 'フィールドの閉じ引用符の後にテキストがあります',
-        'A quote inside a field that does not start with a quote': '引用符で始まらないフィールドの中に引用符があります',
-        'Empty line': '空の行',
 
         /* Short words of the interface that the German pack keeps as they are */
         'Code': 'コード',
@@ -392,7 +393,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', '$1 行'],
         ['^(\\d+) (?:error|errors)$', '$1 件のエラー'],
         ['^([\\d,]+) (?:note|notes)$', '$1 件の注意'],
-        ['^Line (\\d+)$', '$1 行目'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', 'フィールド $1 個 - ヘッダーは $2 個'],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', 'フィールド $1 個 - ほとんどの行は $2 個'],
         ['^Column (\\S+) has no name$', '列 $1 に名前がありません'],

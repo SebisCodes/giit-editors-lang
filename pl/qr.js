@@ -520,6 +520,8 @@ export default {
             'Numer referencyjny wierzyciela zaczyna się od RF i dwóch cyfr kontrolnych, od 5 do 25 znaków',
         'The check digits of the creditor reference do not match': 'Cyfry kontrolne numeru referencyjnego wierzyciela się nie zgadzają',
         'The code has no content yet': 'Kod nie ma jeszcze treści',
+        'This line is not "key: value", so the design lines above "---" are read as content - write it as key: value, or put # in front for a comment': 'Ten wiersz nie ma postaci „key: value”, więc wiersze wyglądu nad „---” są czytane jako treść - zapisz go jako key: value albo wstaw # na początku, aby był komentarzem',
+        'This looks like a link, but it holds a space, so it is read as text - write a space in an address as %20': 'To wygląda jak link, ale zawiera spację, więc jest czytane jako tekst - w adresie zapisz spację jako %20',
         'The address contains spaces - encode them as %20': 'Adres zawiera spacje - zakoduj je jako %20',
         'The address has no https:// - some scanners show it as text instead of opening it':
             'Adres nie ma https:// - niektóre skanery pokazują go jako tekst zamiast go otworzyć',
@@ -626,7 +628,6 @@ export default {
         ['^(\\d+) (?:line|lines) · (.+)$', (m, l, s) => `${l} ${getPlural(l, 'wiersz', 'wiersze', 'wierszy')} · ${formatSize(s)}`],
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'błąd', 'błędy', 'błędów')}`],
         ['^(· )?(\\d+) (?:note|notes)$', (m, p, k) => `${p || ''}${k} ${getPlural(k, 'uwaga', 'uwagi', 'uwag')}`],
-        ['^Line (\\d+)$', 'Wiersz $1'],
 
         /* ---------- Check ---------- */
         ['^- repairs about (\\d+) %$', '- naprawia ok. $1 %'],
@@ -668,6 +669,10 @@ export default {
         ['^A logo takes away part of the code: error correction Q or H keeps it readable \\(now ([LMQH])\\)$',
             'Logo zabiera część kodu: korekcja błędów Q lub H utrzymuje jego czytelność (teraz $1)'],
         ['^Unknown key "(.+)" - it is kept, but has no effect$', 'Nieznany klucz „$1” - zostaje zachowany, ale nic nie zmienia'],
+        ['^Unknown key "(.+)" - it has no effect; did you mean "(.+)"\\?$', 'Nieznany klucz „$1” - nic nie zmienia; czy chodziło o „$2”?'],
+        ['^"(.+)" looks like a design line, but no line "---" follows - the whole text is the content; add a line "---" below the design lines$', '„$1” wygląda jak wiersz wyglądu, ale nie następuje po nim wiersz „---” - cały tekst jest treścią; dodaj wiersz „---” pod wierszami wyglądu'],
+        ['^The start "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Początek „$1” nie jest datą - zapisz go jako YYYYMMDD lub YYYYMMDDTHHMMSS'],
+        ['^The end "(.+)" is not a date - write it as YYYYMMDD or YYYYMMDDTHHMMSS$', 'Koniec „$1” nie jest datą - zapisz go jako YYYYMMDD lub YYYYMMDDTHHMMSS'],
         ['^"(.+)" is set twice - the last line counts$', '„$1” jest ustawiony dwa razy - liczy się ostatni wiersz'],
         ['^"(.+)" is not valid \\(([^()]+)\\) - the default is used$', (m, v, h) => `„${v}” jest nieprawidłowe (${translateHint(h)}) - używana jest wartość domyślna`],
         ['^An IBAN of ([A-Z]{2}) has (\\d+) characters, this one (\\d+)$', (m, c, a, b) => `IBAN z ${c} ma ${a} ${getPlural(a, 'znak', 'znaki', 'znaków')}, ten ma ${b}`],

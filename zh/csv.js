@@ -18,6 +18,11 @@ const SEPS = { comma: '逗号', semicolon: '分号', tab: '制表符', pipe: '�
 
 export default {
     text: {
+        /* ---------- Problems at their exact place ---------- */
+        "This quote is never closed - the rest of the file is read as one field; add the closing quote where the field ends": "此引号没有闭合，文件其余部分会被读成一个字段；请在字段结束处补上结尾引号",
+        "Text after the closing quote of a field - a quote inside a quoted field is written twice (\"\")": "字段的结尾引号后面还有文本；带引号字段中的引号要写两次（\"\"）",
+        "A quote inside a field that does not start with a quote - put the field in quotes and write this quote twice (\"\")": "不以引号开头的字段中有引号；请给字段加上引号，并把这个引号写两次（\"\"）",
+        "An empty line is read as a row with one empty field - remove it": "空行会被读成只有一个空字段的行，请删除它",
         /* ---------- Template placeholders (?template=): views of the table, box, side panel ---------- */
         'Show or hide the side panel': '显示或隐藏侧边栏',
         'Examples': '示例',
@@ -348,10 +353,6 @@ export default {
         'ZIP downloaded: CSV, TSV, JSON, Markdown, HTML and XLSX': '已下载 ZIP：CSV、TSV、JSON、Markdown、HTML 和 XLSX',
 
         /* ---------- Problems ---------- */
-        'This quote is never closed - the rest of the file is one field': '此引号没有闭合，文件其余部分成了一个字段',
-        'Text after the closing quote of a field': '字段的结束引号后面还有文本',
-        'A quote inside a field that does not start with a quote': '字段中出现引号，但字段并非以引号开头',
-        'Empty line': '空行',
 
         /* Short words of the interface that other packs keep in English */
         'Code': '代码',
@@ -404,7 +405,6 @@ export default {
         ['^([\\d,]+) (?:row|rows)$', '$1 行'],
         ['^(\\d+) (?:error|errors)$', '$1 个错误'],
         ['^([\\d,]+) (?:note|notes)$', '$1 条提示'],
-        ['^Line (\\d+)$', '第 $1 行'],
         ['^(\\d+) (?:field|fields) - the header has (\\d+)$', '$1 个字段，表头有 $2 个'],
         ['^(\\d+) (?:field|fields) - most rows have (\\d+)$', '$1 个字段，大多数行有 $2 个'],
         ['^Column (\\S+) has no name$', '第 $1 列没有名称'],

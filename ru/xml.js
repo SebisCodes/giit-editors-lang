@@ -6,6 +6,7 @@
    Russian text. */
 
 import { formatTime, getPlural } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* Russian plural: getPlural(5, 'строка', 'строки', 'строк') -> 'строк' (1, 21 … / 2-4, 22-24 … / the rest) */
 
@@ -39,6 +40,7 @@ const formatSize = s => {
 
 export default {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': 'Показать или скрыть боковую панель',
         'Examples': 'Примеры',
         'Template': 'Шаблон',
@@ -379,8 +381,6 @@ export default {
         'Replace': 'Заменить',
 
         /* ---------- Problems (xml.js) ---------- */
-        'The document is empty - an XML document needs one root element':
-            'Документ пуст - документу XML нужен один корневой элемент',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written':
             'DTD не загружен: редактор никогда не читает внешние DTD или сущности, ссылки на сущности остаются как есть',
         'Entities of the DTD are not expanded: references to them stay as written':
@@ -430,6 +430,7 @@ export default {
             'Закомментировать строки или убрать комментарий (<code>&lt;!-- --&gt;</code>)',
     },
     patterns: [
+        ...XML_CHECK.patterns,
         /* ---------- Status lines ---------- */
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', 'Элементы вложены глубже $1 уровней - редактор читает не более $2'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$', (m, l, s, e) => `${l} ${getPlural(l, 'строка', 'строки', 'строк')} · ${formatSize(s)}${e ? ` · ${e} ${getPlural(e, 'элемент', 'элемента', 'элементов')}` : ''}`],
@@ -446,16 +447,10 @@ export default {
         ['^ZIP downloaded with (\\d+) files$', 'ZIP скачан, файлов: $1'],
 
         /* Problems above the code */
-        ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'ошибка', 'ошибки', 'ошибок')}`],
-        ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
-        ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'замечание', 'замечания', 'замечаний')}`],
         ['^Line (\\d+):(\\d+)$', 'Строка $1:$2'],
-        ['^Not well-formed: (.*)$', 'Некорректный XML: $1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$', 'Префикс пространства имён «$1» не объявлен - добавьте $2'],
         ['^The id "(.*)" is used twice$', 'id «$1» используется дважды'],
 
         /* ---------- Tree ---------- */
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$', '«$1» - недопустимое имя XML: имена начинаются с буквы или _ и не содержат пробелов'],
         ['^The element already has an attribute "(.+)"$', 'У элемента уже есть атрибут «$1»'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', 'Атрибут «$1» удалён - «Отменить» вернёт его'],
         ['^<(.+)> removed - "Undo" brings it back$', '<$1> удалён - «Отменить» вернёт его'],

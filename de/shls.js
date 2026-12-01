@@ -334,8 +334,10 @@ export default {
         'Values that start or end with spaces lose them (and leading spaces change the indentation).': 'Werte, die mit Leerzeichen beginnen oder enden, verlieren sie (und Leerzeichen am Anfang ändern die Einrückung).',
 
         /* ---------- Problems in the code ---------- */
-        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name': 'Ein Tabulator in der Einrückung - SHLS zählt nur Leerzeichen, darum wird diese Zeile als Abschnittsname gelesen',
-        'SHLS readers ignore this line - its indentation does not fit the key block': 'SHLS-Leser beachten diese Zeile nicht - ihre Einrückung passt nicht zum Schlüsselblock',
+        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name; indent it with spaces': 'Ein Tabulator in der Einrückung - SHLS zählt nur Leerzeichen, darum wird diese Zeile als Abschnittsname gelesen; rücke sie mit Leerzeichen ein',
+        'A tab in the indentation - SHLS counts spaces only, so the tab is passed over; indent with spaces': 'Ein Tabulator in der Einrückung - SHLS zählt nur Leerzeichen, darum wird der Tabulator übergangen; rücke mit Leerzeichen ein',
+        'The first line is read as a section name, as SHLS strips the text - remove its indentation': 'Die erste Zeile wird als Abschnittsname gelesen, weil SHLS den Text am Anfang und Ende kürzt - entferne ihre Einrückung',
+        'SHLS readers ignore this line - its indentation differs from the values of its record; indent it like them': 'SHLS-Leser beachten diese Zeile nicht - ihre Einrückung passt nicht zu den Werten ihres Datensatzes; rücke sie wie diese ein',
         /* ---------- Template placeholders (?template=) ---------- */
         'A line of section tags belongs between complete records': 'Eine Zeile mit Abschnitts-Tags der Vorlage gehört zwischen vollständige Datensätze',
         'A template stays as written - the encoder works on filled data': 'Eine Vorlage bleibt, wie sie ist - der Encoder arbeitet mit ausgefüllten Daten',
@@ -395,14 +397,14 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} Fehler`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'Hinweis', 'Hinweise')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'Hinweis', 'Hinweise')}`],
-        ['^Line (\\d+)$', 'Zeile $1'],
-        ['^Indented by (\\d+) (?:space|spaces) - not a whole level \\((\\d+) (?:space|spaces) per level\\)$', 'Um $1 Leerzeichen eingerückt - keine ganze Ebene ($2 Leerzeichen pro Ebene)'],
+        ['^Indented by (\\d+) (?:space|spaces) - not a whole level of (\\d+) spaces; indent by a multiple of (\\d+)$', 'Um $1 Leerzeichen eingerückt - keine ganze Ebene von $2 Leerzeichen; rücke um ein Vielfaches von $3 ein'],
         ['^Indented (\\d+) levels deeper than the line above - one level at a time$', 'Um $1 Ebenen tiefer eingerückt als die Zeile darüber - eine Ebene nach der anderen'],
         ['^"(.+)" has no key block yet - these lines are read as its keys \\(the key block follows the section name directly\\)$', '«$1» hat noch keinen Schlüsselblock - diese Zeilen werden als seine Schlüssel gelesen (der Schlüsselblock folgt direkt auf den Abschnittsnamen)'],
         ['^The key "(.+)" is twice in the key block - only one of them keeps its values\\. Is the blank line between the key block and the records missing\\?$', 'Der Schlüssel «$1» steht zweimal im Schlüsselblock - nur einer behält seine Werte. Fehlt die Leerzeile zwischen dem Schlüsselblock und den Datensätzen?'],
         ['^"(.+)" looks like a value but stands in the key block - records follow the key block after exactly one blank line$', '«$1» sieht wie ein Wert aus, steht aber im Schlüsselblock - Datensätze folgen nach genau einer Leerzeile auf den Schlüsselblock'],
         ['^(\\d+) blank lines after the key block of "(.+)" - exactly one belongs there$', '$1 Leerzeilen nach dem Schlüsselblock von «$2» - dorthin gehört genau eine'],
-        ['^This record of "(.+)" has (\\d+) of (\\d+) values - its last keys are missing in the data$', 'Dieser Datensatz von «$1» hat $2 von $3 Werten - seine letzten Schlüssel fehlen in den Daten'],
+        ['^This record of "(.+)" has (\\d+) of (\\d+) values - add the values of its last keys \\(- for an empty one\\)$', 'Dieser Datensatz von «$1» hat $2 von $3 Werten - ergänze die Werte seiner letzten Schlüssel (- für einen leeren Wert)'],
+        ['^The section "(.+)" has no key block - put its keys on the lines below it, indented, or indent this line if it is a value$', 'Der Abschnitt «$1» hat keinen Schlüsselblock - schreibe seine Schlüssel eingerückt in die Zeilen darunter, oder rücke diese Zeile ein, wenn sie ein Wert ist'],
         ['^No blank line before this record of "(.+)" while the others have one - the record above may have more values than the key block \\((\\d+)\\)$', 'Keine Leerzeile vor diesem Datensatz von «$1», die anderen haben eine - der Datensatz darüber hat vielleicht mehr Werte als der Schlüsselblock ($2)'],
         ['^A blank line inside a record of "(.+)" - the record may have fewer values than the key block \\((\\d+)\\)$', 'Eine Leerzeile in einem Datensatz von «$1» - der Datensatz hat vielleicht weniger Werte als der Schlüsselblock ($2)'],
 

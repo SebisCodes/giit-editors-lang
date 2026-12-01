@@ -340,8 +340,10 @@ export default {
         'Values that start or end with spaces lose them (and leading spaces change the indentation).': 'Los valores que empiezan o terminan con espacios los pierden (y los espacios iniciales cambian la sangría).',
 
         /* ---------- Problems in the code ---------- */
-        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name': 'Un tabulador en la sangría: SHLS solo cuenta espacios, así que esta línea se lee como nombre de sección',
-        'SHLS readers ignore this line - its indentation does not fit the key block': 'Los lectores de SHLS ignoran esta línea: su sangría no encaja con el bloque de claves',
+        'A tab in the indentation - SHLS counts spaces only, so this line is read as a section name; indent it with spaces': 'Un tabulador en la sangría: SHLS solo cuenta espacios, así que esta línea se lee como nombre de sección; sángrala con espacios',
+        'A tab in the indentation - SHLS counts spaces only, so the tab is passed over; indent with spaces': 'Un tabulador en la sangría: SHLS solo cuenta espacios, así que el tabulador se omite; usa espacios para la sangría',
+        'The first line is read as a section name, as SHLS strips the text - remove its indentation': 'La primera línea se lee como nombre de sección, porque SHLS quita los espacios al principio del texto: quita su sangría',
+        'SHLS readers ignore this line - its indentation differs from the values of its record; indent it like them': 'Los lectores de SHLS ignoran esta línea: su sangría es distinta de la de los valores de su registro; dale la misma sangría que a ellos',
         /* ---------- Template placeholders (?template=) ---------- */
         'A line of section tags belongs between complete records': 'Una línea de etiquetas de sección de la plantilla debe ir entre registros completos',
         'A template stays as written - the encoder works on filled data': 'Una plantilla permanece tal como está: el codificador trabaja con datos rellenados',
@@ -401,14 +403,14 @@ export default {
         ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'error', 'errores')}`],
         ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'aviso', 'avisos')}`],
         ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'aviso', 'avisos')}`],
-        ['^Line (\\d+)$', 'Línea $1'],
-        ['^Indented by (\\d+) (?:space|spaces) - not a whole level \\((\\d+) (?:space|spaces) per level\\)$', (m, a, b) => `Sangría de ${a} ${getPlural(a, 'espacio', 'espacios')}: no es un nivel entero (${b} ${getPlural(b, 'espacio', 'espacios')} por nivel)`],
+        ['^Indented by (\\d+) (?:space|spaces) - not a whole level of (\\d+) spaces; indent by a multiple of (\\d+)$', (m, a, b, c) => `Sangría de ${a} ${getPlural(a, 'espacio', 'espacios')}: no es un nivel entero de ${b} espacios; usa un múltiplo de ${c}`],
         ['^Indented (\\d+) levels deeper than the line above - one level at a time$', 'Sangría de $1 niveles más que la línea de encima: un nivel cada vez'],
         ['^"(.+)" has no key block yet - these lines are read as its keys \\(the key block follows the section name directly\\)$', '«$1» aún no tiene bloque de claves: estas líneas se leen como sus claves (el bloque de claves sigue directamente al nombre de la sección)'],
         ['^The key "(.+)" is twice in the key block - only one of them keeps its values\\. Is the blank line between the key block and the records missing\\?$', 'La clave «$1» está dos veces en el bloque de claves: solo una conserva sus valores. ¿Falta la línea en blanco entre el bloque de claves y los registros?'],
         ['^"(.+)" looks like a value but stands in the key block - records follow the key block after exactly one blank line$', '«$1» parece un valor pero está en el bloque de claves: los registros siguen al bloque de claves tras exactamente una línea en blanco'],
         ['^(\\d+) blank lines after the key block of "(.+)" - exactly one belongs there$', '$1 líneas en blanco tras el bloque de claves de «$2»: ahí va exactamente una'],
-        ['^This record of "(.+)" has (\\d+) of (\\d+) values - its last keys are missing in the data$', 'Este registro de «$1» tiene $2 de $3 valores: sus últimas claves faltan en los datos'],
+        ['^This record of "(.+)" has (\\d+) of (\\d+) values - add the values of its last keys \\(- for an empty one\\)$', 'Este registro de «$1» tiene $2 de $3 valores: añade los valores de sus últimas claves (- para un valor vacío)'],
+        ['^The section "(.+)" has no key block - put its keys on the lines below it, indented, or indent this line if it is a value$', 'La sección «$1» no tiene bloque de claves: escribe sus claves con sangría en las líneas de debajo, o pon sangría a esta línea si es un valor'],
         ['^No blank line before this record of "(.+)" while the others have one - the record above may have more values than the key block \\((\\d+)\\)$', 'No hay línea en blanco antes de este registro de «$1», y los demás la tienen: quizá el registro de encima tiene más valores que el bloque de claves ($2)'],
         ['^A blank line inside a record of "(.+)" - the record may have fewer values than the key block \\((\\d+)\\)$', 'Una línea en blanco dentro de un registro de «$1»: quizá el registro tiene menos valores que el bloque de claves ($2)'],
 

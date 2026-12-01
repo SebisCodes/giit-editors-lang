@@ -6,6 +6,7 @@
    Italian text. */
 
 import { formatTime, formatThousands, getPlural } from './format.js';
+import XML_CHECK from './xmlcheck.js';
 
 /* "1,234" -> "1.234" (Italian thousands separator) */
 
@@ -21,6 +22,7 @@ const formatSize = s => s.replace(/ bytes$/, ' byte');
 
 const dict = {
     text: {
+        ...XML_CHECK.text,
         'Show or hide the side panel': 'Mostra o nascondi il pannello laterale',
         'Examples': 'Esempi',
         'Template': 'Modello',
@@ -336,7 +338,6 @@ const dict = {
         'Replace': 'Sostituisci',
 
         /* ---------- Problems (xml.js) ---------- */
-        'The document is empty - an XML document needs one root element': 'Il documento è vuoto - un documento XML richiede un elemento radice',
         'The DTD is not loaded: the editor never reads external DTDs or entities, entity references stay as written':
             'La DTD non viene caricata: l\'editor non legge mai DTD o entità esterne, i riferimenti a entità restano come scritti',
         'Entities of the DTD are not expanded: references to them stay as written': 'Le entità della DTD non vengono espanse: i riferimenti a esse restano come scritti',
@@ -381,6 +382,7 @@ const dict = {
     },
 
     patterns: [
+        ...XML_CHECK.patterns,
         /* ---------- Status lines ---------- */
         ['^The elements are nested more than (\\d+) levels deep - the editor reads at most (\\d+)$', 'Gli elementi sono annidati per più di $1 livelli - l’editor ne legge al massimo $2'],
         ['^(\\d+) lines · ([\\d.]+ K?B)(?: · (\\d+) (?:element|elements))?$', (m, l, kb, e) => `${l} ${getPlural(l, 'riga', 'righe')} · ${kb}${e ? ` · ${e} ${getPlural(e, 'elemento', 'elementi')}` : ''}`],
@@ -397,16 +399,10 @@ const dict = {
         ['^ZIP downloaded with (\\d+) files$', 'ZIP scaricato con $1 file'],
 
         /* Problems above the code */
-        ['^(\\d+) (?:error|errors)$', (m, k) => `${k} ${getPlural(k, 'errore', 'errori')}`],
-        ['^· (\\d+) (?:note|notes)$', (m, k) => `· ${k} ${getPlural(k, 'nota', 'note')}`],
-        ['^(\\d+) (?:note|notes)$', (m, k) => `${k} ${getPlural(k, 'nota', 'note')}`],
         ['^Line (\\d+):(\\d+)$', 'Riga $1:$2'],
-        ['^Not well-formed: (.*)$', 'Non ben formato: $1'],
-        ['^The namespace prefix "(.+)" is not declared - add (.+)$', 'Il prefisso di namespace «$1» non è dichiarato - aggiungi $2'],
         ['^The id "(.*)" is used twice$', 'L\'id «$1» è usato due volte'],
 
         /* ---------- Tree ---------- */
-        ['^"(.*)" is not a valid XML name - names start with a letter or _ and have no spaces$', '«$1» non è un nome XML valido - i nomi iniziano con una lettera o _ e non hanno spazi'],
         ['^The element already has an attribute "(.+)"$', 'L\'elemento ha già un attributo «$1»'],
         ['^Attribute "(.+)" removed - "Undo" brings it back$', 'Attributo «$1» rimosso - «Annulla» lo ripristina'],
         ['^<(.+)> removed - "Undo" brings it back$', '<$1> rimosso - «Annulla» lo ripristina'],
