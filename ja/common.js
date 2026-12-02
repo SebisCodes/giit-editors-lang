@@ -81,6 +81,8 @@ export default {
             'エディターを開いたページが閉じられました。内容を失わないよう、図をダウンロードしてください',
         'The webhook from the page is not an https:// address - it is not used':
             'ページから渡された Webhook が https:// のアドレスではないため、使用されません',
+        'The document from the page was not opened: each of its files must be a data address of a type this editor keeps, under a file name, at most 100 files and 160 MB':
+            'ページから渡されたドキュメントは開かれませんでした。各ファイルを、このエディターが保持する種類のデータアドレスとしてファイル名に対応させ、最大 100 件、160 MB にしてください',
         'Please enter an https:// address (or http://localhost for testing)':
             'https:// のアドレスを入力してください (テスト用には http://localhost)',
         'Saved versions now go to your server': '今後、保存した版は自分のサーバーに送られます',

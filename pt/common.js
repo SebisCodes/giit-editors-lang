@@ -81,6 +81,8 @@ export default {
             'A página que abriu o editor foi fechada - baixe o desenho para não perder nada',
         'The webhook from the page is not an https:// address - it is not used':
             'O webhook da página não é um endereço https:// - ele não será usado',
+        'The document from the page was not opened: each of its files must be a data address of a type this editor keeps, under a file name, at most 100 files and 160 MB':
+            'O documento da página não foi aberto: cada um de seus arquivos deve ser um endereço de dados de um tipo que este editor mantém, associado a um nome de arquivo, com no máximo 100 arquivos e 160 MB',
         'Please enter an https:// address (or http://localhost for testing)':
             'Informe um endereço https:// (ou http://localhost para testes)',
         'Saved versions now go to your server': 'As versões salvas agora vão para o seu servidor',

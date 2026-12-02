@@ -81,6 +81,8 @@ export default {
             'De pagina die de editor heeft geopend, is gesloten - download de tekening zodat er niets verloren gaat',
         'The webhook from the page is not an https:// address - it is not used':
             'De webhook van de pagina is geen https://-adres - hij wordt niet gebruikt',
+        'The document from the page was not opened: each of its files must be a data address of a type this editor keeps, under a file name, at most 100 files and 160 MB':
+            'Het document van de pagina is niet geopend: elk bestand moet een data-adres zijn van een type dat deze editor bewaart, onder een bestandsnaam, met maximaal 100 bestanden en 160 MB',
         'Please enter an https:// address (or http://localhost for testing)':
             'Voer een https://-adres in (of http://localhost om te testen)',
         'Saved versions now go to your server': 'Opgeslagen versies gaan nu naar je server',

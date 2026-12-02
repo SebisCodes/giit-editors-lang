@@ -81,6 +81,8 @@ export default {
             '打开编辑器的页面已关闭，请下载绘图，以免丢失内容',
         'The webhook from the page is not an https:// address - it is not used':
             '页面提供的 Webhook 不是 https:// 地址，不会被使用',
+        'The document from the page was not opened: each of its files must be a data address of a type this editor keeps, under a file name, at most 100 files and 160 MB':
+            '页面提供的文档未打开：每个文件都必须是此编辑器保留的类型的数据地址，并以文件名关联，最多 100 个文件、160 MB',
         'Please enter an https:// address (or http://localhost for testing)':
             '请输入 https:// 地址（测试时可用 http://localhost）',
         'Saved versions now go to your server': '保存的版本现在会发送到你的服务器',

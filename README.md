@@ -48,6 +48,9 @@ server, put it next to the web roots of the sites.
 A new language is a new folder with all files of `en/` (and the `.js` files of `de/`), and its
 code in `PAGE_LANGUAGES` of `src/php/language.php` in the editors.
 
+On GitHub, `.github/workflows/check.yml` runs `tools/check_packs.py` at every push and pull
+request and checks that every JSON, JavaScript and Python file parses.
+
 ## License
 
 Apache License 2.0, see LICENSE and NOTICE.

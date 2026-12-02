@@ -81,6 +81,8 @@ export default {
             '편집기를 연 페이지가 닫혔습니다 - 잃어버리지 않도록 그림을 다운로드하세요',
         'The webhook from the page is not an https:// address - it is not used':
             '페이지의 웹훅이 https:// 주소가 아닙니다 - 사용하지 않습니다',
+        'The document from the page was not opened: each of its files must be a data address of a type this editor keeps, under a file name, at most 100 files and 160 MB':
+            '페이지의 문서를 열지 못했습니다 - 각 파일은 이 편집기가 보관하는 형식의 데이터 주소여야 하며, 파일 이름으로 지정하고 최대 100개, 160 MB까지 허용됩니다',
         'Please enter an https:// address (or http://localhost for testing)':
             'https:// 주소를 입력하세요(테스트용으로는 http://localhost)',
         'Saved versions now go to your server': '이제 저장한 버전이 내 서버로 전송됩니다',

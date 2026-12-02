@@ -81,6 +81,8 @@ export default {
             'Сторінку, що відкрила редактор, закрито - завантажте малюнок, щоб нічого не втратити',
         'The webhook from the page is not an https:// address - it is not used':
             'Вебхук від сторінки - не адреса https:// - його не використано',
+        'The document from the page was not opened: each of its files must be a data address of a type this editor keeps, under a file name, at most 100 files and 160 MB':
+            'Документ від сторінки не відкрито: кожен його файл має бути адресою даних типу, який зберігає цей редактор, зазначеною під назвою файлу; не більше 100 файлів та 160 MB',
         'Please enter an https:// address (or http://localhost for testing)':
             'Введіть адресу https:// (або http://localhost для тестів)',
         'Saved versions now go to your server': 'Збережені версії тепер надсилаються на ваш сервер',

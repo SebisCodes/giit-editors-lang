@@ -81,6 +81,8 @@ export default {
             'Editörü açan sayfa kapandı - hiçbir şey kaybolmaması için çizimi indirin',
         'The webhook from the page is not an https:// address - it is not used':
             'Sayfadan gelen webhook bir https:// adresi değil - kullanılmıyor',
+        'The document from the page was not opened: each of its files must be a data address of a type this editor keeps, under a file name, at most 100 files and 160 MB':
+            'Sayfadan gelen belge açılmadı: Dosyalarının her biri, bir dosya adı altında, bu editörün sakladığı bir türde veri adresi olmalı ve en fazla 100 dosya ve 160 MB olmalıdır',
         'Please enter an https:// address (or http://localhost for testing)':
             'Lütfen bir https:// adresi girin (test için http://localhost)',
         'Saved versions now go to your server': 'Kaydedilen sürümler artık sunucunuza gönderiliyor',
