@@ -1,8 +1,8 @@
 {
-  "title": "YAML-Editor online - prüfen & bearbeiten | giit.ch",
-  "description": "YAML einfügen, als Baum bearbeiten und Fehler finden. In JSON, TOML oder XML umwandeln. Kostenlos im Browser, ohne Anmeldung; Bearbeitung bleibt lokal.",
-  "og_title": "YAML-Editor online - prüfen & bearbeiten | giit.ch",
-  "og_description": "YAML einfügen, als Baum bearbeiten und Fehler finden. In JSON, TOML oder XML umwandeln. Kostenlos im Browser, ohne Anmeldung; Bearbeitung bleibt lokal.",
+  "title": "YAML-Editor online - bearbeiten und formatieren | giit.ch",
+  "description": "YAML im Baum bearbeiten, Fehler mit Zeile finden und die Datei formatieren. Kommentare bleiben. Kostenlos, ohne Anmeldung.",
+  "og_title": "YAML-Editor online - bearbeiten und formatieren | giit.ch",
+  "og_description": "YAML im Baum bearbeiten, Fehler mit Zeile finden und die Datei formatieren. Kommentare bleiben. Kostenlos, ohne Anmeldung.",
   "jsonld": {
     "@context": "https://schema.org",
     "@graph": [

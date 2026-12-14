@@ -1,8 +1,8 @@
 {
-  "title": "YAML Editor Online - Validate & Edit for Free | giit.ch",
-  "description": "Paste YAML, edit the tree and find errors. Convert to JSON, TOML or XML. Free, no sign-up; editing runs in your browser and keeps documents on your device.",
-  "og_title": "YAML Editor Online - Validate & Edit for Free | giit.ch",
-  "og_description": "Paste YAML, edit the tree and find errors. Convert to JSON, TOML or XML. Free, no sign-up; editing runs in your browser and keeps documents on your device.",
+  "title": "YAML Editor Online - Edit, Check and Format | giit.ch",
+  "description": "Edit YAML in a live tree, find errors by line and format your file. Comments stay. Free in your browser, no sign-up.",
+  "og_title": "YAML Editor Online - Edit, Check and Format | giit.ch",
+  "og_description": "Edit YAML in a live tree, find errors by line and format your file. Comments stay. Free in your browser, no sign-up.",
   "jsonld": {
     "@context": "https://schema.org",
     "@graph": [

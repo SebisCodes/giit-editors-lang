@@ -1,8 +1,8 @@
 {
-  "title": "JSON Editor Online - Free, No Sign-Up | giit.ch",
-  "description": "Paste JSON, edit the tree and find errors by line. Validate against a schema or convert to YAML, CSV and XML. Free, no sign-up; data stays in your browser.",
-  "og_title": "JSON Editor Online - Free, No Sign-Up | giit.ch",
-  "og_description": "Paste JSON, edit the tree and find errors by line. Validate against a schema or convert to YAML, CSV and XML. Free, no sign-up; data stays in your browser.",
+  "title": "JSON Editor Online - Tree View, Schema Check, Free | giit.ch",
+  "description": "Edit JSON as code or a tree, find errors by line and check it against a JSON Schema. Convert to YAML, CSV or XML. Free, no sign-up.",
+  "og_title": "JSON Editor Online - Tree View, Schema Check, Free | giit.ch",
+  "og_description": "Edit JSON as code or a tree, find errors by line and check it against a JSON Schema. Convert to YAML, CSV or XML. Free, no sign-up.",
   "jsonld": {
     "@context": "https://schema.org",
     "@graph": [

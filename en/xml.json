@@ -1,8 +1,8 @@
 {
-  "title": "XML Editor Online - Tree View, Free | giit.ch",
-  "description": "Open XML, edit it as a tree and find errors by line. Format your document and save it as XML. Free in your browser, with no sign-up.",
-  "og_title": "XML Editor Online - Tree View, Free | giit.ch",
-  "og_description": "Open XML, edit it as a tree and find errors by line. Format your document and save it as XML. Free in your browser, with no sign-up.",
+  "title": "XML Editor Online - Edit and Format XML Free | giit.ch",
+  "description": "Edit XML in a live tree or as code, format it and find well-formedness errors by line. Free in your browser, no sign-up.",
+  "og_title": "XML Editor Online - Edit and Format XML Free | giit.ch",
+  "og_description": "Edit XML in a live tree or as code, format it and find well-formedness errors by line. Free in your browser, no sign-up.",
   "jsonld": {
     "@context": "https://schema.org",
     "@graph": [

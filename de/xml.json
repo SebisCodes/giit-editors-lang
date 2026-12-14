@@ -1,8 +1,8 @@
 {
-  "title": "XML-Editor online - Baumansicht & Prüfung | giit.ch",
-  "description": "XML öffnen, im Baum bearbeiten und Fehler mit Zeile finden. Formatieren und als XML speichern. Kostenlos im Browser und ohne Anmeldung.",
-  "og_title": "XML-Editor online - Baumansicht & Prüfung | giit.ch",
-  "og_description": "XML öffnen, im Baum bearbeiten und Fehler mit Zeile finden. Formatieren und als XML speichern. Kostenlos im Browser und ohne Anmeldung.",
+  "title": "XML-Editor online - XML bearbeiten und formatieren | giit.ch",
+  "description": "XML im Baum oder als Code bearbeiten, formatieren und Fehler mit Zeile finden. Kostenlos im Browser und ohne Anmeldung.",
+  "og_title": "XML-Editor online - XML bearbeiten und formatieren | giit.ch",
+  "og_description": "XML im Baum oder als Code bearbeiten, formatieren und Fehler mit Zeile finden. Kostenlos im Browser und ohne Anmeldung.",
   "jsonld": {
     "@context": "https://schema.org",
     "@graph": [
